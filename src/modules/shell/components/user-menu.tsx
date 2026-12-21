@@ -18,7 +18,7 @@ import {
 } from '@/shared/ui/dropdown-menu';
 import { initials } from '@/shared/lib/initials';
 import { LocaleSwitcher } from './locale-switcher';
-import { ThemeButton } from './theme-button';
+import { ThemeButton } from '@/shared/ui/theme-button';
 
 export function UserMenu({ spaceId }: { spaceId: string }) {
   const tn = useTranslations('nav');

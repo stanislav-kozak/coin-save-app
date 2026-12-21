@@ -844,5 +844,254 @@
       "wholeSpace": "Інсайти рахуються по всьому простору, без фільтра гаманців.",
       "chooseModel": "Обрати модель"
     }
+  },
+  "landing": {
+    "meta": {
+      "title": "CoinSave — Free Shared Family Budget & Expense Tracker",
+      "description": "The free family budget app: everyone logs expenses from their phone and the budget updates for all in real time. Category limits, analytics, any currency.",
+      "ogAlt": "CoinSave — your family's money, finally on the same page"
+    },
+    "nav": {
+      "label": "Main",
+      "home": "CoinSave home",
+      "login": "Log in",
+      "start": "Start free",
+      "pages": {
+        "shared-family-budget": "Shared budget",
+        "spending-analytics": "Analytics",
+        "budget-limits": "Limits",
+        "multi-currency": "Currencies"
+      },
+      "menuOpen": "Open menu",
+      "menuClose": "Close menu",
+      "theme": "Theme"
+    },
+    "hero": {
+      "eyebrow": "Free family budget app",
+      "title": "Your family's money,",
+      "titleAccent": "finally on the same page",
+      "lead": "CoinSave is the free shared expense tracker for couples and families. Everyone logs spending from their own phone, and the budget updates for all of you in a second.",
+      "cta": "Start your family budget",
+      "secondary": "See how it works",
+      "note": "Free · No bank login · Installs on any phone",
+      "desktopAlt": "CoinSave dashboard on a laptop: December spending of ₴17,289 against ₴19,500 in limits, three wallets and six category cards with progress bars",
+      "phoneAlt": "CoinSave on a phone: the month's spending, wallets as circles and category tiles that fill up as money is spent"
+    },
+    "proof": {
+      "drag": "3-second logging",
+      "live": "Live for every member",
+      "currencies": "13 currencies",
+      "install": "Installs like an app"
+    },
+    "drag": {
+      "eyebrow": "Fast logging",
+      "title": "Log a purchase with one drag",
+      "lead": "Drag a wallet onto a category, type the amount — done. No forms, no menus. It takes about three seconds, so nobody “adds it later” and forgets.",
+      "p1": "Works with a finger on the phone and a mouse on a computer",
+      "p2": "The tile fills up as you spend, so everyone sees what's left",
+      "p3": "Prefer buttons? The big + is always one tap away",
+      "caption": "A real recording of CoinSave on a phone",
+      "videoLabel": "Video: dragging the Monobank wallet onto the Groceries tile opens a New expense form, and 640 is typed in"
+    },
+    "together": {
+      "eyebrow": "Made for two — or five",
+      "title": "Your partner pays. You see it a second later.",
+      "lead": "Invite your partner, parents or flatmates into one shared space. Every expense anyone adds appears on everyone's screen instantly — no syncing, no spreadsheet, no “did you pay the electricity?”",
+      "p1": "Invite anyone by email — there's no limit on members",
+      "p2": "Everyone adds, edits and sees the same numbers",
+      "p3": "Updates live on every phone and computer",
+      "p4": "Keep separate spaces for family, personal money or a trip",
+      "link": "How shared budgets work",
+      "membersAlt": "The Members card of a CoinSave space: Olena Kovalenko as owner, Mark Kovalenko as member, and a field to invite someone by email",
+      "phoneAlt": "CoinSave on a phone: category tiles and the latest transactions of the family space"
+    },
+    "analytics": {
+      "eyebrow": "Spending analytics",
+      "title": "See where the money went — at a glance",
+      "lead": "Pick a week, month, quarter or year and CoinSave does the maths: what you spent, what came in, how it compares with last time and which categories took the most.",
+      "p1": "Compare with the previous period, in per cent",
+      "p2": "Split by category, with every limit on one screen",
+      "p3": "Filter by wallet — just the card, just the cash",
+      "p4": "Export to CSV whenever you want the raw numbers",
+      "link": "Explore spending analytics",
+      "alt": "CoinSave analytics for December 2026: expenses ₴17,289, 8% less than last month, incomes ₴77,000, the split by category and each category's limit"
+    },
+    "limits": {
+      "eyebrow": "Monthly limits",
+      "title": "Know you're close before the month runs out",
+      "lead": "Give any category a monthly limit. Its bar turns amber as you get close and red when you go over — so the talk happens before the overspend, not after it.",
+      "link": "Set up budget limits",
+      "alt": "CoinSave category cards: Groceries at 77% of its ₴12,000 limit, Transport at 97% of ₴2,000 in amber, Restaurants and Entertainment under half"
+    },
+    "currencies": {
+      "eyebrow": "Any currency",
+      "title": "Cards, cash and savings — in any currency",
+      "lead": "Every wallet keeps its own currency — 13 are supported. Your totals, limits and charts are shown in the space's main currency, so the whole picture still adds up.",
+      "link": "Budgeting in several currencies",
+      "alt": "CoinSave wallets: Monobank and Cash in hryvnias, Savings of $4,850 in US dollars, each in its own currency"
+    },
+    "ai": {
+      "eyebrow": "AI insights",
+      "title": "Ask AI what your month looked like",
+      "lead": "One tap turns a period into a short, plain-language summary: what grew, what shrank and where to look. Bring your own OpenAI, Anthropic or Google key.",
+      "p1": "Only totals are sent — never notes, names or single purchases",
+      "p2": "Your key is stored encrypted and used only when you ask",
+      "p3": "Optional: everything else works without it"
+    },
+    "trust": {
+      "title": "Simple promises",
+      "freeTitle": "Free to use",
+      "free": "Sign up, invite your family and use every feature on this page — no card needed.",
+      "installTitle": "Installs like an app",
+      "install": "Add it to the home screen on iPhone, Android or a computer: full screen, its own icon, no app store.",
+      "dataTitle": "Your data stays yours",
+      "data": "We never sell your data. No bank login is ever asked for, and you can export your expenses any time.",
+      "privacyLink": "Privacy at a glance"
+    },
+    "faq": {
+      "title": "Questions families ask",
+      "free": {
+        "q": "Is CoinSave really free?",
+        "a": "Yes. Creating an account, inviting your family and using every feature on this page costs nothing. The only optional extra is AI insights, which use your own AI provider key — any AI usage is billed by that provider, not by us."
+      },
+      "bank": {
+        "q": "Do I need to connect my bank?",
+        "a": "No. CoinSave never asks for bank logins. You add expenses yourself — with one drag it takes a few seconds — so you decide exactly what the family sees."
+      },
+      "members": {
+        "q": "How many people can share one budget?",
+        "a": "As many as you like. There is no limit on the number of members in a space — invite your partner, kids, parents or flatmates by email."
+      },
+      "devices": {
+        "q": "Does it work on iPhone and Android?",
+        "a": "Yes. CoinSave runs in any modern browser and installs to the home screen like an app on iPhone, Android and desktop. Everyone sees the same budget, live."
+      },
+      "separate": {
+        "q": "Can I keep my personal money separate?",
+        "a": "Yes. Create as many spaces as you need — for example one shared family space and one just for you. Each space has its own wallets, categories and members."
+      },
+      "currencies": {
+        "q": "Which currencies are supported?",
+        "a": "Thirteen, including the US dollar, euro, British pound, Canadian and Australian dollar, Swiss franc, Polish zloty and Ukrainian hryvnia. Each wallet has its own currency, and totals are shown in your space's main currency."
+      },
+      "spreadsheet": {
+        "q": "Why not just use a spreadsheet?",
+        "a": "A spreadsheet needs one person to keep it up to date. With CoinSave everyone adds their own spending from their phone in seconds, limits warn you on their own, and the charts build themselves."
+      },
+      "data": {
+        "q": "What happens to my data?",
+        "a": "It is used only to run your budget. We never sell it, and you can export your expenses to CSV whenever you like."
+      }
+    },
+    "final": {
+      "title": "Get everyone on the same page",
+      "lead": "Create your family's space in under a minute. It's free.",
+      "cta": "Start your family budget"
+    },
+    "footer": {
+      "tagline": "The free shared budget for couples and families.",
+      "features": "Features",
+      "company": "CoinSave",
+      "privacy": "Privacy",
+      "login": "Log in",
+      "signup": "Sign up",
+      "copyright": "© {year} CoinSave"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "features": "Features"
+    },
+    "pages": {
+      "shared-family-budget": {
+        "nav": "Shared family budget",
+        "metaTitle": "Shared Family Budget App for Couples & Families | CoinSave",
+        "metaDescription": "Share one budget with your partner and family. Everyone logs expenses from their own phone and sees the same numbers live. Free, no bank login.",
+        "eyebrow": "Shared budget",
+        "title": "A shared family budget that everyone actually keeps up to date",
+        "lead": "Most family budgets fail for one reason: one person does all the tracking. CoinSave gives every member their own login on their own phone — and one budget you all see the same way.",
+        "b1Title": "One space, every member",
+        "b1": "Create a space for your family and invite members by email. There's no limit on how many people join. Everyone can add, edit and delete expenses; the owner manages who's in.",
+        "b2Title": "Live on every screen",
+        "b2": "When your partner pays for groceries, the expense appears on your phone a second later — with the category tile filling up and the month's total changing. No refresh, no syncing.",
+        "b3Title": "Separate spaces for separate money",
+        "b3": "Keep a shared space for the household and a private one for yourself, or add a space for a trip with friends. Switch between them from the header.",
+        "faq1q": "Can each person use their own phone?",
+        "faq1a": "Yes. Every member signs in with their own account on any phone or computer, and everyone sees the same live budget.",
+        "faq2q": "Can I remove someone from a space?",
+        "faq2a": "Yes. The space owner can remove members or cancel an invitation at any time from the space settings."
+      },
+      "spending-analytics": {
+        "nav": "Spending analytics",
+        "metaTitle": "Family Spending Analytics & Expense Reports | CoinSave",
+        "metaDescription": "See where your family's money goes: spending by category, comparison with last month, limits, wallet filters and CSV export. Free expense tracker.",
+        "eyebrow": "Spending analytics",
+        "title": "Spending analytics that show where the family's money goes",
+        "lead": "No formulas and no pivot tables. Pick a period and CoinSave shows what you spent, what came in and what changed since last time.",
+        "b1Title": "Week, month, quarter or year",
+        "b1": "Switch the period with one tap and step back through history. Totals for expenses, incomes and the balance come with the change from the previous period in per cent.",
+        "b2Title": "Split by category",
+        "b2": "A single bar shows how the period's spending splits between categories, and every category with a limit shows how much of it is used.",
+        "b3Title": "Your numbers, your way",
+        "b3": "Filter by wallet to see only the card or only the cash, export the period to CSV for your own spreadsheet, or ask AI for a short summary with your own key.",
+        "faq1q": "Can I see last year's spending?",
+        "faq1a": "Yes. Choose Year and step back with the arrows, or pick any month or quarter in the past.",
+        "faq2q": "Can I export my expenses?",
+        "faq2a": "Yes. Export CSV downloads every transaction of the selected period, ready for any spreadsheet."
+      },
+      "budget-limits": {
+        "nav": "Budget limits",
+        "metaTitle": "Monthly Budget Limits by Category, With Early Warnings | CoinSave",
+        "metaDescription": "Set monthly spending limits per category and see them fill up as the family spends. Amber when you're close, red when you're over. Free budget app.",
+        "eyebrow": "Budget limits",
+        "title": "Monthly budget limits by category — with an early warning",
+        "lead": "A limit is only useful if you notice it before the money is gone. In CoinSave every category shows its limit right where you log expenses.",
+        "b1Title": "A limit per category",
+        "b1": "Give Groceries, Restaurants or Transport a monthly limit — or leave a category without one. Each card shows what's spent and what's left.",
+        "b2Title": "Amber before red",
+        "b2": "As a category gets close to its limit its bar turns amber, and red when it's over. Everyone in the space sees the same warning at the same time.",
+        "b3Title": "The whole month on one line",
+        "b3": "The top of the home screen adds every limit up: how much of the month's total is used and how many days are left.",
+        "faq1q": "Do limits reset every month?",
+        "faq1a": "Yes. A limit is monthly: each new month starts from zero, and analytics keep the history of past months.",
+        "faq2q": "Are limits shared with everyone?",
+        "faq2a": "Yes. Limits belong to the space, so every member sees the same limits and progress."
+      },
+      "multi-currency": {
+        "nav": "Multiple currencies",
+        "metaTitle": "Multi-Currency Budget & Expense Tracker for Families | CoinSave",
+        "metaDescription": "Track wallets in dollars, euros, pounds and 10 more currencies in one family budget. Totals and analytics in your main currency. Free.",
+        "eyebrow": "Multiple currencies",
+        "title": "One budget for money in more than one currency",
+        "lead": "A card in one currency, savings in another, cash for a trip in a third — CoinSave keeps each wallet in its own currency and still adds the month up for you.",
+        "b1Title": "A currency per wallet",
+        "b1": "Choose from 13 currencies, including USD, EUR, GBP, CAD, AUD, CHF, PLN and UAH. Each wallet shows its balance in its own currency.",
+        "b2Title": "Totals in your main currency",
+        "b2": "Every space has a main currency. Spending from any wallet counts toward totals, limits and analytics in that currency, so you see one clear picture.",
+        "b3Title": "Move money between wallets",
+        "b3": "Transfers between wallets — even in different currencies — don't count as spending, so moving savings never spoils the month.",
+        "faq1q": "Which currencies can I use?",
+        "faq1a": "USD, EUR, GBP, PLN, CZK, CHF, CAD, AUD, JPY, TRY, RON, UAH and RUB.",
+        "faq2q": "Do transfers count as expenses?",
+        "faq2a": "No. A transfer moves money between your wallets and is left out of spending totals, categories and limits."
+      }
+    },
+    "privacy": {
+      "metaTitle": "Privacy at a Glance | CoinSave",
+      "metaDescription": "How CoinSave treats your data: what we store, what we never ask for, and the promise that we never sell your data.",
+      "title": "Privacy at a glance",
+      "lead": "CoinSave is a budget, not a data business. Here is what that means in practice.",
+      "storeTitle": "What we store",
+      "store": "Your name and email to sign you in, and the budget data you and your space members enter: wallets, categories, expenses, incomes and transfers.",
+      "neverTitle": "What we never ask for",
+      "never": "Bank logins, card numbers or access to your bank account. Every amount in CoinSave is typed in by you.",
+      "sellTitle": "We never sell your data",
+      "sell": "Your data is used only to run your budget. It is not sold or shared with advertisers.",
+      "cookiesTitle": "Cookies",
+      "cookies": "Only the cookies needed to keep you signed in, plus your language choice.",
+      "aiTitle": "AI insights",
+      "ai": "AI insights are optional. When you ask for them, the period's totals — never notes, names or single purchases — are sent to the AI provider you chose, with your own key. The key is stored encrypted.",
+      "exportTitle": "Your data, any time",
+      "export": "Export your expenses to CSV whenever you like. Space members see only the spaces they belong to."
+    }
   }
 }

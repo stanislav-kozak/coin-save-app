@@ -14,6 +14,10 @@
   --primary: #f97350;
   --primary-hover: #e55e3c;
   --primary-foreground: #ffffff;
+  /* Marketing pages: the accent deepened for WCAG AA (white text on it 5.2:1; as text on bg 5:1). */
+  --cta: #c2410c;
+  --cta-hover: #9a3412;
+  --primary-text: #c2410c;
   --success: #16a34a;
   --warning: #eab308;
   --caution: #f97316;
@@ -43,6 +47,9 @@
   --primary: #fb8a65;
   --primary-hover: #f97350;
   --primary-foreground: #ffffff;
+  --cta: #c2410c;
+  --cta-hover: #9a3412;
+  --primary-text: #fb8a65;
   --success: #4ade80;
   --warning: #facc15;
   --caution: #fb923c;
@@ -58,6 +65,9 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-primary-text: var(--primary-text);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-caution: var(--caution);
@@ -107,6 +117,11 @@
   --shadow-card-raised: 0 4px 16px rgb(28 25 23 / 0.12);
   --shadow-modal: 0 8px 32px rgb(28 25 23 / 0.16);
 
+  /* Marketing pages only: the landing's headline on wide screens. */
+  --text-hero: 52px;
+  --text-hero--line-height: 60px;
+  --text-hero--font-weight: 800;
+  --text-hero--letter-spacing: -0.02em;
   --text-display: 32px;
   --text-display--line-height: 40px;
   --text-display--font-weight: 700;
@@ -133,6 +148,30 @@
   --animate-brand-draw-loop: brand-draw-loop 1.6s cubic-bezier(0.3, 0.7, 0.3, 1) infinite;
   --animate-brand-pop-loop: brand-pop-loop 1.6s ease-out infinite;
   --animate-coin-rise: coin-rise 8s linear infinite;
+  /* Marketing hero, on first paint: text rises in a cascade (HeroIn), then the screenshots. */
+  --animate-hero-rise: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-hero-screen: hero-screen 1s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-hero-phone: hero-phone 1s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      translate: 0 20px;
+    }
+  }
+  @keyframes hero-screen {
+    from {
+      opacity: 0;
+      translate: 0 48px;
+      scale: 0.97;
+    }
+  }
+  @keyframes hero-phone {
+    from {
+      opacity: 0;
+      translate: 64px 24px;
+    }
+  }
 
   @keyframes brand-draw {
     from {
@@ -320,4 +359,24 @@
 /* Room under page content for the fixed mobile bottom nav (its height + the home indicator). */
 @utility pb-nav {
   padding-bottom: calc(--spacing(24) + env(safe-area-inset-bottom));
+}
+
+/* Marketing pages: content rises into view once as the page scrolls (Reveal + REVEAL_SCRIPT in
+   modules/landing). The script adds `html.reveal` only with motion allowed, so without it — no
+   JavaScript, reduced motion — nothing is ever hidden. */
+html.reveal [data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.reveal [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  translate: 0 32px;
+}
+html.reveal [data-reveal='left']:not([data-shown]) {
+  translate: -56px 0;
+}
+html.reveal [data-reveal='right']:not([data-shown]) {
+  translate: 56px 0;
 }

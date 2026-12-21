@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getLoginRedirect, getSignedInRedirect } from './route-access';
+import { getLandingRewrite, getLoginRedirect, getSignedInRedirect } from './route-access';
 
 describe('getLoginRedirect', () => {
   it('lets a request with a session through', () => {
@@ -50,5 +50,27 @@ describe('getSignedInRedirect', () => {
   it('lets an invitation link through without a session, so it can keep the token', () => {
     expect(getLoginRedirect('/uk/invitations/accept', false)).toBeNull();
     expect(getLoginRedirect('/invitations/accept', false)).toBeNull();
+  });
+});
+
+describe('the landing', () => {
+  it('lets a guest stay on the English home and the marketing pages', () => {
+    expect(getLoginRedirect('/', false)).toBeNull();
+    expect(getLoginRedirect('/en', false)).toBeNull();
+    expect(getLoginRedirect('/en/', false)).toBeNull();
+    expect(getLoginRedirect('/en/features/spending-analytics', false)).toBeNull();
+    expect(getLoginRedirect('/en/privacy', false)).toBeNull();
+  });
+
+  it("still sends a guest on another language's home to its login", () => {
+    expect(getLoginRedirect('/uk', false)).toBe('/uk/login');
+  });
+
+  it("serves the landing for a guest's /en only", () => {
+    expect(getLandingRewrite('/en', false)).toBe('/en/welcome');
+    expect(getLandingRewrite('/en/', false)).toBe('/en/welcome');
+    expect(getLandingRewrite('/en', true)).toBeNull();
+    expect(getLandingRewrite('/uk', false)).toBeNull();
+    expect(getLandingRewrite('/en/login', false)).toBeNull();
   });
 });

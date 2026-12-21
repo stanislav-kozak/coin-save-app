@@ -1,7 +1,11 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextRequest, NextResponse } from 'next/server';
 import { routing } from '@/shared/i18n/routing';
-import { getLoginRedirect, getSignedInRedirect } from '@/shared/lib/route-access';
+import {
+  getLandingRewrite,
+  getLoginRedirect,
+  getSignedInRedirect,
+} from '@/shared/lib/route-access';
 
 const intl = createMiddleware(routing);
 
@@ -13,6 +17,8 @@ export default function proxy(request: NextRequest) {
   const target =
     getLoginRedirect(pathname, hasSession) ?? getSignedInRedirect(pathname, hasSession);
   if (target) return NextResponse.redirect(new URL(target, request.url));
+  const landing = getLandingRewrite(pathname, hasSession);
+  if (landing) return NextResponse.rewrite(new URL(landing, request.url));
   return intl(withoutBrowserLanguage(request));
 }
 
