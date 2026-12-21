@@ -17,7 +17,11 @@ vi.mock('@/shared/i18n/navigation', () => ({
   ),
 }));
 
+const track = vi.fn();
+vi.mock('@/shared/lib/analytics', () => ({ track: (...a: unknown[]) => track(...a) }));
+
 beforeEach(() => {
+  track.mockReset();
   post.mockReset();
   replace.mockReset();
   push.mockReset();
@@ -44,6 +48,7 @@ describe('SignupForm', () => {
       body: { email: 'a@b.co', password: '12345678', locale: 'uk' }, // emails follow the UI language
     });
     expect(pendingEmail.get()).toBe('a@b.co');
+    expect(track).toHaveBeenCalledWith('sign_up', { method: 'email' }); // nothing personal
   });
 
   it('sends a trimmed name and email', async () => {
@@ -84,6 +89,7 @@ describe('SignupForm', () => {
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent('Цей email уже зареєстровано');
     expect(within(alert).getByRole('link', { name: 'Увійти' })).toHaveAttribute('href', '/login');
+    expect(track).not.toHaveBeenCalled();
   });
 
   it('explains a failed confirmation email and lets the user retry', async () => {

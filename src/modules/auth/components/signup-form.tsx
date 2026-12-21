@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
 import { Link, useRouter } from '@/shared/i18n/navigation';
 import type { Locale } from '@/shared/i18n/routing';
+import { track } from '@/shared/lib/analytics';
 import { getErrorCode } from '@/shared/lib/api-error';
 import { Button } from '@/shared/ui/button';
 import { FormField } from '@/shared/ui/form-field';
@@ -41,6 +42,7 @@ export function SignupForm() {
       // The account's (and its emails') language: the one the user is signing up in.
       await signup.mutateAsync({ email, password, locale, ...(name ? { name } : {}) });
       pendingEmail.set(email);
+      track('sign_up', { method: 'email' });
       router.push('/check-email');
     } catch {
       // shown below via signup.error
