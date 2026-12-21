@@ -4,14 +4,23 @@ import { Link } from '@/shared/i18n/navigation';
 import { cn } from '@/shared/lib/utils';
 import { Logo } from '@/shared/ui/logo';
 import { ThemeButton } from '@/shared/ui/theme-button';
-import { FEATURE_SLUGS } from '../lib/content';
+import { FEATURE_SLUGS, type FeatureSlug } from '../lib/content';
 import { CONTAINER, CtaLink } from './blocks';
 
-/** Header, main and footer shared by the landing, the feature pages and the privacy page. */
-export function MarketingShell({ children }: { children: ReactNode }) {
+/**
+ * Header, main and footer shared by the landing, the feature pages and the privacy page.
+ * `current`: the feature page being shown, marked in the header's page links.
+ */
+export function MarketingShell({
+  children,
+  current,
+}: {
+  children: ReactNode;
+  current?: FeatureSlug;
+}) {
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <MarketingHeader />
+      <MarketingHeader current={current} />
       <main id="main" className="flex-1">
         {children}
       </main>
@@ -20,7 +29,7 @@ export function MarketingShell({ children }: { children: ReactNode }) {
   );
 }
 
-function MarketingHeader() {
+function MarketingHeader({ current }: { current?: FeatureSlug }) {
   const t = useTranslations('landing.nav');
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/85 pt-safe backdrop-blur">
@@ -28,18 +37,23 @@ function MarketingHeader() {
         <Link href="/" aria-label={t('home')} className="rounded-control">
           <Logo />
         </Link>
-        {/* A plain link: on the landing itself it only scrolls (a router navigation to the
-            rewritten `/en` would drop the hash). */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- see above */}
-        <a
-          href="/en#features"
-          className="ml-auto hidden rounded-control px-2 py-1 text-body text-muted-foreground hover:text-foreground md:block"
-        >
-          {t('features')}
-        </a>
+        {/* The feature pages; on phones they are in the footer. */}
+        <ul className="ml-auto hidden items-center gap-1 lg:flex">
+          {FEATURE_SLUGS.map((slug) => (
+            <li key={slug}>
+              <Link
+                href={`/features/${slug}`}
+                aria-current={slug === current ? 'page' : undefined}
+                className="rounded-control px-3 py-2 text-body text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:bg-primary/10 aria-[current=page]:font-medium aria-[current=page]:text-primary-text"
+              >
+                {t(`pages.${slug}`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <Link
           href="/login"
-          className="ml-auto rounded-control px-2 py-1 text-body font-medium text-foreground hover:text-primary-text md:ml-0"
+          className="ml-auto rounded-control px-2 py-1 text-body font-medium whitespace-nowrap text-foreground hover:text-primary-text lg:ml-2"
         >
           {t('login')}
         </Link>

@@ -21,7 +21,7 @@ export function FeaturePage({ slug }: { slug: FeatureSlug }) {
   const shots = FEATURE_SHOTS[slug];
 
   return (
-    <MarketingShell>
+    <MarketingShell current={slug}>
       <JsonLd
         data={breadcrumbs([
           { name: t('breadcrumb.home'), path: '/en' },

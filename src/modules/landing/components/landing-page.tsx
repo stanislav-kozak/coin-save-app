@@ -80,7 +80,7 @@ export function LandingPage() {
       </section>
 
       {/* What you get, in four words each */}
-      <section aria-label={t('nav.features')} className="border-y border-border bg-card">
+      <section aria-label={t('footer.features')} className="border-y border-border bg-card">
         <ul className={cn(CONTAINER, 'grid grid-cols-2 gap-6 py-8 md:grid-cols-4')}>
           {(
             [
@@ -99,27 +99,25 @@ export function LandingPage() {
       </section>
 
       {/* The drag, recorded on a real phone */}
-      <div id="features" className="scroll-mt-16">
-        <div id="how" className="scroll-mt-16">
-          <FeatureRow
-            id="drag-title"
-            eyebrow={t('drag.eyebrow')}
-            title={t('drag.title')}
-            lead={t('drag.lead')}
-            media={
-              <figure className="flex flex-col items-center gap-3">
-                <PhoneFrame className="w-64 md:w-72">
-                  <DragVideo label={t('drag.videoLabel')} />
-                </PhoneFrame>
-                <figcaption className="text-caption text-muted-foreground">
-                  {t('drag.caption')}
-                </figcaption>
-              </figure>
-            }
-          >
-            <CheckList items={[t('drag.p1'), t('drag.p2'), t('drag.p3')]} />
-          </FeatureRow>
-        </div>
+      <div id="how" className="scroll-mt-16">
+        <FeatureRow
+          id="drag-title"
+          eyebrow={t('drag.eyebrow')}
+          title={t('drag.title')}
+          lead={t('drag.lead')}
+          media={
+            <figure className="flex flex-col items-center gap-3">
+              <PhoneFrame className="w-64 md:w-72">
+                <DragVideo label={t('drag.videoLabel')} />
+              </PhoneFrame>
+              <figcaption className="text-caption text-muted-foreground">
+                {t('drag.caption')}
+              </figcaption>
+            </figure>
+          }
+        >
+          <CheckList items={[t('drag.p1'), t('drag.p2'), t('drag.p3')]} />
+        </FeatureRow>
       </div>
 
       <div className="bg-card">

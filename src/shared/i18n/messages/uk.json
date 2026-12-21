@@ -854,9 +854,14 @@
     "nav": {
       "label": "Main",
       "home": "CoinSave home",
-      "features": "Features",
       "login": "Log in",
-      "start": "Start free"
+      "start": "Start free",
+      "pages": {
+        "shared-family-budget": "Shared budget",
+        "spending-analytics": "Analytics",
+        "budget-limits": "Limits",
+        "multi-currency": "Currencies"
+      }
     },
     "hero": {
       "eyebrow": "Free family budget app",

@@ -91,6 +91,19 @@ describe('FeaturePage', () => {
     const types = jsonLd(container).map((d) => d['@type']);
     expect(types).toEqual(['BreadcrumbList', 'FAQPage']);
   });
+
+  it('marks its own link in the header page navigation', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    render(wrap(<FeaturePage slug="budget-limits" />));
+    const header = screen.getByRole('navigation', { name: 'Main' });
+    expect(within(header).getByRole('link', { name: 'Limits' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(within(header).getByRole('link', { name: 'Analytics' })).not.toHaveAttribute(
+      'aria-current',
+    );
+  });
 });
 
 describe('DragVideo', () => {
