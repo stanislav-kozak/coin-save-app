@@ -197,9 +197,11 @@ function InsightsError({
         <Button variant="secondary" size="s" onClick={onRetry}>
           {t('retry')}
         </Button>
-        {code === 'AI_INVALID_API_KEY' ? (
+        {code === 'AI_INVALID_API_KEY' || code === 'AI_MODEL_NOT_FOUND' ? (
           <Button asChild variant="ghost" size="s">
-            <Link href={keyLink}>{t('replaceKey')}</Link>
+            <Link href={keyLink}>
+              {code === 'AI_INVALID_API_KEY' ? t('replaceKey') : t('chooseModel')}
+            </Link>
           </Button>
         ) : null}
       </div>

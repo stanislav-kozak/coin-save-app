@@ -122,6 +122,23 @@ describe('AiInsightsCard', () => {
     expect(await screen.findByText('Кафе зросло на 15%')).toBeInTheDocument();
   });
 
+  it('sends to the profile to choose another model when the provider has none such', async () => {
+    post.mockResolvedValueOnce({
+      error: {
+        statusCode: 400,
+        code: 'AI_MODEL_NOT_FOUND',
+        message: 'x',
+        details: { provider: 'OPENAI', model: 'gpt-5-mini', providerStatus: 404 },
+      },
+    });
+    renderWithProviders(card());
+    expect(await screen.findByRole('alert')).toHaveTextContent('Провайдер не знайшов цю модель');
+    expect(screen.getByRole('link', { name: 'Обрати модель' })).toHaveAttribute(
+      'href',
+      '/s/s1/profile#ai-title',
+    );
+  });
+
   it('tells our own rate limit apart from the provider limiting the key', async () => {
     post.mockResolvedValueOnce({ error: { statusCode: 429, code: 'HTTP_ERROR', message: 'x' } });
     const { rerender } = renderWithProviders(card());
