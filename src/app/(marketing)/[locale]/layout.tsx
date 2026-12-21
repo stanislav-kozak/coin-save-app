@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { MarketingProviders } from '@/modules/landing';
 import { SITE_URL } from '@/shared/constants/site';
+import { cn } from '@/shared/lib/utils';
 import { LANDING_LOCALE } from '@/shared/lib/route-access';
 import '../../globals.css';
 
@@ -42,7 +43,14 @@ export default async function MarketingLayout({ children, params }: LayoutProps<
   };
 
   return (
-    <html lang={locale} className={inter.variable} suppressHydrationWarning>
+    // In-page links (Features, See how it works) glide to their section; reduced motion jumps.
+    // `data-scroll-behavior`: page-to-page navigations still start at the top at once (Next 16).
+    <html
+      lang={locale}
+      className={cn(inter.variable, 'motion-safe:scroll-smooth')}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>
         <NextIntlClientProvider messages={clientMessages}>
           <MarketingProviders>{children}</MarketingProviders>
