@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithProviders } from '@/test-utils/render';
 import { AnalyticsPage } from './analytics-page';
@@ -9,6 +10,9 @@ vi.mock('next/navigation', () => ({ useSearchParams: () => search }));
 vi.mock('@/shared/i18n/navigation', () => ({
   usePathname: () => '/s/s1/analytics',
   useRouter: () => ({ replace: vi.fn() }),
+  Link: ({ href, children }: { href: string; children: ReactNode }) => (
+    <a href={href}>{children}</a>
+  ),
 }));
 const get = vi.fn();
 vi.mock('@/shared/lib/api-client', () => ({ api: { GET: (...a: unknown[]) => get(...a) } }));
@@ -138,6 +142,11 @@ describe('AnalyticsPage', () => {
     expect(within(list).getByText('Сьогодні')).toBeInTheDocument();
     expect(within(list).getAllByText('Family Card').length).toBeGreaterThan(0);
     expect(within(list).getByText('Дохід')).toBeInTheDocument();
+    // The advisor analyses the period on screen.
+    const advisor = screen.getByRole('link', { name: 'AI-порадник' });
+    expect(advisor.getAttribute('href')).toMatch(
+      /^\/s\/s1\/advisor\?from=\d{4}-\d{2}-01&to=\d{4}-\d{2}-\d{2}$/,
+    );
   });
 
   it('hides limits outside month periods', async () => {
