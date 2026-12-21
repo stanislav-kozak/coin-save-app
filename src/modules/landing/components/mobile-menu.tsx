@@ -3,6 +3,7 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import { Link } from '@/shared/i18n/navigation';
+import { cn } from '@/shared/lib/utils';
 import { ThemeButton } from '@/shared/ui/theme-button';
 
 type Labels = { open: string; close: string; login: string; theme: string };
@@ -44,10 +45,17 @@ export function MobileMenu({
       >
         {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
       </button>
+      {/* Stays mounted so it can fade and slide both ways; closed, it is inert and invisible
+          (visibility flips only after the fade), so nothing in it can be reached. */}
       <div
         id={panelId}
-        hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-border bg-background shadow-modal"
+        inert={!open}
+        aria-hidden={!open}
+        className={cn(
+          'absolute inset-x-0 top-full border-b border-border bg-background shadow-modal',
+          'transition-[opacity,translate,visibility] duration-200 ease-out motion-reduce:transition-none',
+          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0',
+        )}
       >
         <ul className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-4 md:px-8">
           {pages.map(({ href, label }) => (
