@@ -6,12 +6,14 @@ const KNOWN_CODES = new Set<string>(Object.keys(messages.errors));
 
 /** Key under `errors.*` to show for an API error; never the backend's raw message. */
 export function getErrorCode(error: unknown): ErrorMessageKey {
-  // Throttled responses carry a generic code (HTTP_ERROR); the status is what the user needs to know.
+  // Our own throttling carries a generic code (HTTP_ERROR); the status is what the user needs to know.
+  // A specific 429 (an AI provider limiting the user's key: AI_RATE_LIMITED) keeps its own text.
   if (
     typeof error === 'object' &&
     error !== null &&
     'statusCode' in error &&
-    error.statusCode === 429
+    error.statusCode === 429 &&
+    !('code' in error && error.code === 'AI_RATE_LIMITED')
   ) {
     return 'TOO_MANY_REQUESTS';
   }

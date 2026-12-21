@@ -21,7 +21,11 @@ export function SettingsSection({
         tone === 'danger' ? 'border-destructive/40' : 'border-border',
       )}
     >
-      <h2 id={`${id}-title`} className={cn('text-h2', tone === 'danger' && 'text-destructive')}>
+      <h2
+        id={`${id}-title`}
+        // Linked to (`#ai-title`): clear the sticky header when scrolled to.
+        className={cn('scroll-mt-24 text-h2', tone === 'danger' && 'text-destructive')}
+      >
         {title}
       </h2>
       {children}

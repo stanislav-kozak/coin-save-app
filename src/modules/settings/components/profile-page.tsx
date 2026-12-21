@@ -1,9 +1,11 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { AiSettings } from '@/modules/ai';
 import { AccountSection } from './account-section';
 import { PreferencesSection } from './preferences-section';
 import { SecuritySection } from './security-section';
+import { SettingsSection } from './settings-section';
 
 /** The user's own settings (no Figma frame yet; the same cards as the space settings). */
 export function ProfilePage() {
@@ -13,6 +15,9 @@ export function ProfilePage() {
       <h1 className="text-h1">{t('title')}</h1>
       <AccountSection />
       <PreferencesSection />
+      <SettingsSection id="ai" title={t('ai')}>
+        <AiSettings />
+      </SettingsSection>
       <SecuritySection />
     </main>
   );
