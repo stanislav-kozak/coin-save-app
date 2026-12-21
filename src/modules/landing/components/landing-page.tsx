@@ -231,7 +231,7 @@ export function LandingPage() {
         <TextLink href="/features/multi-currency">{t('currencies.link')}</TextLink>
       </FeatureRow>
 
-      {/* AI: a text band, no screenshot (a real run is billed to the key's owner) */}
+      {/* AI advisor: a text band, no screenshot (a real run is billed to the key's owner) */}
       <section aria-labelledby="ai-title" className="py-16 md:py-24">
         <div
           className={cn(
@@ -257,7 +257,7 @@ export function LandingPage() {
             >
               <Sparkles className="size-6" />
             </span>
-            <CheckList items={[t('ai.p1'), t('ai.p2'), t('ai.p3')]} />
+            <CheckList items={[t('ai.p1'), t('ai.p2'), t('ai.p3'), t('ai.p4')]} />
           </Reveal>
         </div>
       </section>
