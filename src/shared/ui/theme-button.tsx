@@ -7,6 +7,7 @@ import { useSyncExternalStore } from 'react';
 
 const noopSubscribe = () => () => {};
 
+/** The round light/dark switch (app header, auth pages, marketing pages). */
 export function ThemeButton() {
   const t = useTranslations('shell');
   const { resolvedTheme, setTheme } = useTheme();

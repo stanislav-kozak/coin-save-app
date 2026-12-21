@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from '@/shared/i18n/navigation';
 import { cn } from '@/shared/lib/utils';
 import { Logo } from '@/shared/ui/logo';
+import { ThemeButton } from '@/shared/ui/theme-button';
 import { FEATURE_SLUGS } from '../lib/content';
 import { CONTAINER, CtaLink } from './blocks';
 
@@ -27,18 +28,22 @@ function MarketingHeader() {
         <Link href="/" aria-label={t('home')} className="rounded-control">
           <Logo />
         </Link>
-        <Link
-          href="/#features"
+        {/* A plain link: on the landing itself it only scrolls (a router navigation to the
+            rewritten `/en` would drop the hash). */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- see above */}
+        <a
+          href="/en#features"
           className="ml-auto hidden rounded-control px-2 py-1 text-body text-muted-foreground hover:text-foreground md:block"
         >
           {t('features')}
-        </Link>
+        </a>
         <Link
           href="/login"
           className="ml-auto rounded-control px-2 py-1 text-body font-medium text-foreground hover:text-primary-text md:ml-0"
         >
           {t('login')}
         </Link>
+        <ThemeButton />
         <CtaLink href="/signup" size="m">
           {t('start')}
         </CtaLink>

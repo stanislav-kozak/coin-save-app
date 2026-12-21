@@ -5,24 +5,25 @@ import { DRAG_VIDEO } from '../lib/content';
 
 /**
  * The real drag recording: loaded only when it nears the screen, played while visible, paused off
- * screen. With reduced motion it stays on its poster (the first frame).
+ * screen. With reduced motion it shows only its poster (the first frame).
  */
 export function DragVideo({ label }: { label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = ref.current;
-    if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!video) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // React does not reliably render the `muted` attribute; autoplay needs the property.
     video.muted = true;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          video.preload = 'auto';
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        if (!entry.isIntersecting) return video.pause();
+        // Nothing is fetched until the video nears the screen, not even its poster.
+        video.poster = DRAG_VIDEO.poster;
+        if (still) return;
+        video.preload = 'auto';
+        video.play().catch(() => {});
       },
       { rootMargin: '200px' },
     );
@@ -38,7 +39,6 @@ export function DragVideo({ label }: { label: string }) {
       loop
       playsInline
       preload="none"
-      poster={DRAG_VIDEO.poster}
       width={DRAG_VIDEO.width}
       height={DRAG_VIDEO.height}
       className="block h-auto w-full"

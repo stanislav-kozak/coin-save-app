@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { Inter } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/shared/i18n/routing';
 import { SITE_URL } from '@/shared/constants/site';
 import { AppProviders } from '@/shared/providers/app-providers';
-import '../globals.css';
+import '../../globals.css';
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter' });
 
@@ -41,11 +41,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // The marketing copy belongs to the (marketing) pages only: keep it out of the app's client payload.
+  const clientMessages = Object.fromEntries(
+    Object.entries(await getMessages()).filter(([namespace]) => namespace !== 'landing'),
+  );
 
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <AppProviders>{children}</AppProviders>
         </NextIntlClientProvider>
       </body>

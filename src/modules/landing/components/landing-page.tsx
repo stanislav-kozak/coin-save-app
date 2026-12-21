@@ -65,15 +65,15 @@ export function LandingPage() {
           <BrowserFrame
             image={SHOTS.desktopDashboard}
             alt={t('hero.desktopAlt')}
-            sizes="(min-width: 1152px) 1088px, 92vw"
-            priority
+            sizes="(min-width: 1152px) 1088px, (min-width: 768px) 92vw, 60vw"
+            eager="lcp"
             className="mr-[18%] md:mr-24"
           />
           <PhoneShot
             image={SHOTS.mobileHome}
             alt={t('hero.phoneAlt')}
             sizes="(min-width: 768px) 240px, 34vw"
-            priority
+            eager
             className="absolute right-4 bottom-0 w-[34%] md:right-8 md:w-60"
           />
         </div>
@@ -98,28 +98,28 @@ export function LandingPage() {
         </ul>
       </section>
 
-      <div id="features" className="scroll-mt-16" />
-
       {/* The drag, recorded on a real phone */}
-      <div id="how" className="scroll-mt-16">
-        <FeatureRow
-          id="drag-title"
-          eyebrow={t('drag.eyebrow')}
-          title={t('drag.title')}
-          lead={t('drag.lead')}
-          media={
-            <figure className="flex flex-col items-center gap-3">
-              <PhoneFrame className="w-64 md:w-72">
-                <DragVideo label={t('drag.videoLabel')} />
-              </PhoneFrame>
-              <figcaption className="text-caption text-muted-foreground">
-                {t('drag.caption')}
-              </figcaption>
-            </figure>
-          }
-        >
-          <CheckList items={[t('drag.p1'), t('drag.p2'), t('drag.p3')]} />
-        </FeatureRow>
+      <div id="features" className="scroll-mt-16">
+        <div id="how" className="scroll-mt-16">
+          <FeatureRow
+            id="drag-title"
+            eyebrow={t('drag.eyebrow')}
+            title={t('drag.title')}
+            lead={t('drag.lead')}
+            media={
+              <figure className="flex flex-col items-center gap-3">
+                <PhoneFrame className="w-64 md:w-72">
+                  <DragVideo label={t('drag.videoLabel')} />
+                </PhoneFrame>
+                <figcaption className="text-caption text-muted-foreground">
+                  {t('drag.caption')}
+                </figcaption>
+              </figure>
+            }
+          >
+            <CheckList items={[t('drag.p1'), t('drag.p2'), t('drag.p3')]} />
+          </FeatureRow>
+        </div>
       </div>
 
       <div className="bg-card">

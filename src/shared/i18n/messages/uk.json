@@ -964,7 +964,7 @@
       },
       "currencies": {
         "q": "Which currencies are supported?",
-        "a": "Thirteen, including the US dollar, euro, British pound, Canadian and Australian dollar, Swiss franc, Polish złoty and Ukrainian hryvnia. Each wallet has its own currency, and totals are shown in your space's main currency."
+        "a": "Thirteen, including the US dollar, euro, British pound, Canadian and Australian dollar, Swiss franc, Polish zloty and Ukrainian hryvnia. Each wallet has its own currency, and totals are shown in your space's main currency."
       },
       "spreadsheet": {
         "q": "Why not just use a spreadsheet?",

@@ -2,7 +2,7 @@ import { SpaceSwitcher } from '@/modules/spaces';
 import { HeaderBrand } from './header-brand';
 import { HeaderNav } from './header-nav';
 import { LocaleSwitcher } from './locale-switcher';
-import { ThemeButton } from './theme-button';
+import { ThemeButton } from '@/shared/ui/theme-button';
 import { UserMenu } from './user-menu';
 
 /** Figma 10:176 (desktop) / 10:177 (mobile). Connection status dot arrives with realtime. */

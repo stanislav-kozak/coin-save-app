@@ -46,8 +46,9 @@ Feature-based (модульна), див. специфікацію §3.5:
 
 ```
 src/
-  app/[locale]/(auth)/    ← login, signup, verify, reset — тонкий шар роутингу
-  app/[locale]/(app)/     ← захищені сторінки
+  app/(app)/[locale]/         ← застосунок: свій root layout з AppProviders; (auth)/ — login, signup, verify, reset
+  app/(marketing)/[locale]/   ← публічний лендінг, сторінки фіч, privacy (лише en): легкий root layout без даних
+  modules/landing/            ← лендінг; медіа — реальні знімки застосунку (docs/superpowers/landing-capture.js)
   modules/<feature>/      ← auth, spaces, wallets, categories, expenses, recurring, analytics
     { components/, hooks/, api/, types/, index.ts }
   shared/

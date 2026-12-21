@@ -7,13 +7,14 @@ export function BrowserFrame({
   image,
   alt,
   sizes,
-  priority = false,
+  eager = false,
   className,
 }: {
   image: StaticImageData;
   alt: string;
   sizes: string;
-  priority?: boolean;
+  /** Above the fold: load at once; `lcp` preloads it from the head (the page's one LCP image). */
+  eager?: boolean | 'lcp';
   className?: string;
 }) {
   return (
@@ -32,7 +33,7 @@ export function BrowserFrame({
         src={image}
         alt={alt}
         sizes={sizes}
-        priority={priority}
+        {...(eager === 'lcp' ? { preload: true } : { loading: eager ? 'eager' : 'lazy' })}
         placeholder="blur"
         className="h-auto w-full"
       />
@@ -58,13 +59,14 @@ export function PhoneShot({
   image,
   alt,
   sizes,
-  priority = false,
+  eager = false,
   className,
 }: {
   image: StaticImageData;
   alt: string;
   sizes: string;
-  priority?: boolean;
+  /** Above the fold: load at once; `lcp` preloads it from the head (the page's one LCP image). */
+  eager?: boolean;
   className?: string;
 }) {
   return (
@@ -73,7 +75,7 @@ export function PhoneShot({
         src={image}
         alt={alt}
         sizes={sizes}
-        priority={priority}
+        loading={eager ? 'eager' : 'lazy'}
         placeholder="blur"
         className="h-auto w-full"
       />
