@@ -6,6 +6,7 @@ import { Logo } from '@/shared/ui/logo';
 import { ThemeButton } from '@/shared/ui/theme-button';
 import { FEATURE_SLUGS, type FeatureSlug } from '../lib/content';
 import { CONTAINER, CtaLink } from './blocks';
+import { MobileMenu } from './mobile-menu';
 
 /**
  * Header, main and footer shared by the landing, the feature pages and the privacy page.
@@ -53,14 +54,29 @@ function MarketingHeader({ current }: { current?: FeatureSlug }) {
         </ul>
         <Link
           href="/login"
-          className="ml-auto rounded-control px-2 py-1 text-body font-medium whitespace-nowrap text-foreground hover:text-primary-text lg:ml-2"
+          className="ml-2 hidden rounded-control px-2 py-1 text-body font-medium whitespace-nowrap text-foreground hover:text-primary-text lg:block"
         >
           {t('login')}
         </Link>
-        <ThemeButton />
-        <CtaLink href="/signup" size="m">
+        <span className="hidden lg:contents">
+          <ThemeButton />
+        </span>
+        <CtaLink href="/signup" size="m" className="ml-auto lg:ml-0">
           {t('start')}
         </CtaLink>
+        <MobileMenu
+          pages={FEATURE_SLUGS.map((slug) => ({
+            href: `/features/${slug}`,
+            label: t(`pages.${slug}`),
+          }))}
+          current={current && `/features/${current}`}
+          labels={{
+            open: t('menuOpen'),
+            close: t('menuClose'),
+            login: t('login'),
+            theme: t('theme'),
+          }}
+        />
       </nav>
     </header>
   );

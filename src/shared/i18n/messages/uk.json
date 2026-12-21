@@ -861,7 +861,10 @@
         "spending-analytics": "Analytics",
         "budget-limits": "Limits",
         "multi-currency": "Currencies"
-      }
+      },
+      "menuOpen": "Open menu",
+      "menuClose": "Close menu",
+      "theme": "Theme"
     },
     "hero": {
       "eyebrow": "Free family budget app",
