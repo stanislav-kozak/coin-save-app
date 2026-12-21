@@ -10,7 +10,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { cn } from '@/shared/lib/utils';
 import { FAQ_KEYS, SHOTS } from '../lib/content';
-import { faqPage, softwareApplication } from '../lib/json-ld';
+import { faqPage, softwareApplication, webSite } from '../lib/json-ld';
 import {
   CONTAINER,
   CheckList,
@@ -34,6 +34,7 @@ export function LandingPage() {
 
   return (
     <MarketingShell>
+      <JsonLd data={webSite()} />
       <JsonLd data={softwareApplication(t('meta.description'))} />
       <JsonLd data={faqPage(faq)} />
 

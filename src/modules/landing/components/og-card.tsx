@@ -1,3 +1,5 @@
+import { BRAND_NAME } from '@/shared/constants/site';
+
 /* The social preview image (next/og renders it to PNG with Satori: inline styles only, no CSS
    variables — so the design system's light-theme values are spelled out here). */
 const BG = '#fdfbf9';
@@ -38,7 +40,7 @@ export function OgCard({ eyebrow, title, note }: { eyebrow: string; title: strin
           />
           <circle cx="32" cy="32" r="8" fill={COIN} />
         </svg>
-        <span style={{ fontSize: 40, fontWeight: 700 }}>CoinSave</span>
+        <span style={{ fontSize: 40, fontWeight: 700 }}>{BRAND_NAME}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <span style={{ fontSize: 30, color: ACCENT, fontWeight: 600 }}>{eyebrow}</span>

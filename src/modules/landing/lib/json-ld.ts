@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/shared/constants/site';
+import { BRAND_ALIASES, BRAND_NAME, SITE_URL } from '@/shared/constants/site';
 
 type Faq = { q: string; a: string }[];
 
@@ -7,7 +7,8 @@ export function softwareApplication(description: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'CoinSave',
+    name: BRAND_NAME,
+    alternateName: BRAND_ALIASES,
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Web, iOS, Android',
     url: `${SITE_URL}/en`,
@@ -17,10 +18,22 @@ export function softwareApplication(description: string) {
   };
 }
 
+/** The site's name in search results (Google «site names»): only on the home page. */
+export function webSite() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: BRAND_NAME,
+    alternateName: BRAND_ALIASES,
+    url: `${SITE_URL}/en`,
+  };
+}
+
 export function organization() {
   return {
     '@type': 'Organization',
-    name: 'CoinSave',
+    name: BRAND_NAME,
+    alternateName: BRAND_ALIASES,
     url: `${SITE_URL}/en`,
     logo: `${SITE_URL}/apple-icon`,
   };
