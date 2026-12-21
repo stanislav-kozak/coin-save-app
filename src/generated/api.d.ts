@@ -703,6 +703,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ai/providers/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AiController_updateProvider"];
+        trace?: never;
+    };
     "/api/ai/test": {
         parameters: {
             query?: never;
@@ -743,7 +759,7 @@ export interface components {
          * @description Stable machine-readable code; localize on the client
          * @enum {string}
          */
-        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
+        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_MODEL_NOT_FOUND" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
         ErrorResponseDto: {
             /** @example 404 */
             statusCode: number;
@@ -1346,6 +1362,24 @@ export interface components {
         };
         /** @enum {string} */
         AiProvider: "OPENAI" | "ANTHROPIC" | "GOOGLE" | "OLLAMA";
+        AiModelOptionDto: {
+            /** @example gpt-5.4-mini */
+            id: string;
+            /** @description Exactly one per provider */
+            isDefault: boolean;
+            /**
+             * Format: decimal
+             * @description USD per 1M input tokens; null when unknown, 0 for OLLAMA
+             * @example 1250.5
+             */
+            inputPerMTok: string | null;
+            /**
+             * Format: decimal
+             * @description USD per 1M output tokens; null when unknown, 0 for OLLAMA
+             * @example 1250.5
+             */
+            outputPerMTok: string | null;
+        };
         AiProviderStatusDto: {
             provider: components["schemas"]["AiProvider"];
             /** @description false for OLLAMA, the free model hosted with the app */
@@ -1362,6 +1396,8 @@ export interface components {
              * @example claude-haiku-5-5
              */
             model: string;
+            /** @description Models to offer in a picker, in display order, the default first. `model` may be one outside this list */
+            models: components["schemas"]["AiModelOptionDto"][];
         };
         /** @enum {string} */
         AiKeyProvider: "ANTHROPIC" | "OPENAI" | "GOOGLE";
@@ -1373,6 +1409,13 @@ export interface components {
              * @example claude-sonnet-5-5
              */
             model?: string | null;
+        };
+        UpdateAiProviderDto: {
+            /**
+             * @description Model id for this provider's stored key; null resets to the default. Ids outside `models` are accepted: check them with POST /ai/test
+             * @example gpt-6.1-terra
+             */
+            model: string | null;
         };
         AiTestRequestDto: {
             /** @description Omit to use the key saved last, or the free local model when there is none */
@@ -4400,6 +4443,58 @@ export interface operations {
             };
         };
     };
+    AiController_updateProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: components["schemas"]["AiKeyProvider"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAiProviderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiProviderStatusDto"];
+                };
+            };
+            /** @description Codes: VALIDATION_ERROR */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_PROVIDER_KEY_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
     AiController_test: {
         parameters: {
             query?: never;
@@ -4421,7 +4516,7 @@ export interface operations {
                     "application/json": components["schemas"]["AiCompletionResponseDto"];
                 };
             };
-            /** @description Codes: VALIDATION_ERROR, AI_PROVIDER_NOT_CONFIGURED, AI_INVALID_API_KEY */
+            /** @description Codes: VALIDATION_ERROR, AI_PROVIDER_NOT_CONFIGURED, AI_INVALID_API_KEY, AI_MODEL_NOT_FOUND */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -4482,7 +4577,7 @@ export interface operations {
                     "application/json": components["schemas"]["AiCompletionResponseDto"];
                 };
             };
-            /** @description Codes: VALIDATION_ERROR, INVALID_PERIOD, AI_PROVIDER_NOT_CONFIGURED, AI_INVALID_API_KEY */
+            /** @description Codes: VALIDATION_ERROR, INVALID_PERIOD, AI_PROVIDER_NOT_CONFIGURED, AI_INVALID_API_KEY, AI_MODEL_NOT_FOUND */
             400: {
                 headers: {
                     [name: string]: unknown;

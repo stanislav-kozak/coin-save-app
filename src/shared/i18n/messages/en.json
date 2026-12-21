@@ -803,8 +803,7 @@
       "privacy": "Only category totals and limits are sent to the model — no notes, members or individual entries.",
       "whereToGet": "Where to get a key",
       "keyLabel": "API key",
-      "modelLabel": "Model (optional)",
-      "chooseModel": "Choose a model",
+      "modelLabel": "Model",
       "keyHint": "Key …{hint}",
       "save": "Save",
       "saving": "Saving…",
@@ -819,12 +818,13 @@
       "keyTooShort": "The key is too short — make sure you copied all of it",
       "keyTooLong": "The key is too long — 512 characters at most",
       "keySpaces": "A key can't contain spaces",
-      "modelTooLong": "100 characters at most",
       "local": {
         "title": "Free local model",
         "available": "Available without a key · answers slower, up to 1.5 min",
         "unavailable": "Not available on this server"
-      }
+      },
+      "modelOption": "{model} · {input} / {output} per 1M tokens",
+      "modelDefault": "{label} — default"
     },
     "insights": {
       "button": "AI insights",

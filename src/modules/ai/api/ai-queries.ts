@@ -31,11 +31,28 @@ export function useSetAiKey() {
     }: {
       provider: AiKeyProvider;
       apiKey: string;
-      model?: string;
+      /** `null`: the provider's default (also resets a model chosen before). */
+      model?: string | null;
     }) => {
       const { data, error } = await api.PUT('/api/ai/providers/{provider}/key', {
         params: { path: { provider } },
-        body: { apiKey, ...(model ? { model } : {}) },
+        body: { apiKey, ...(model !== undefined ? { model } : {}) },
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: (status) => replaceStatus(queryClient, status),
+  });
+}
+
+/** Another model for a saved key (`null`: back to the provider's default), without the key again. */
+export function useSetAiModel() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ provider, model }: { provider: AiKeyProvider; model: string | null }) => {
+      const { data, error } = await api.PATCH('/api/ai/providers/{provider}', {
+        params: { path: { provider } },
+        body: { model },
       });
       if (error) throw error;
       return data;

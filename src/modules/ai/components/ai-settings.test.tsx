@@ -6,23 +6,46 @@ import { AiSettings } from './ai-settings';
 
 const get = vi.fn();
 const put = vi.fn();
+const patch = vi.fn();
 const post = vi.fn();
 const del = vi.fn();
 vi.mock('@/shared/lib/api-client', () => ({
   api: {
     GET: (...a: unknown[]) => get(...a),
     PUT: (...a: unknown[]) => put(...a),
+    PATCH: (...a: unknown[]) => patch(...a),
     POST: (...a: unknown[]) => post(...a),
     DELETE: (...a: unknown[]) => del(...a),
   },
 }));
 
+type Model = {
+  id: string;
+  isDefault: boolean;
+  inputPerMTok: string | null;
+  outputPerMTok: string | null;
+};
+const MODELS: Record<string, Model[]> = {
+  ANTHROPIC: [
+    { id: 'claude-haiku-5-5', isDefault: true, inputPerMTok: '0.10', outputPerMTok: '0.50' },
+    { id: 'claude-sonnet-5-5', isDefault: false, inputPerMTok: '2', outputPerMTok: '10' },
+  ],
+  OPENAI: [
+    { id: 'gpt-5.4-mini', isDefault: true, inputPerMTok: '0.75', outputPerMTok: '4.50' },
+    { id: 'gpt-6.1-terra', isDefault: false, inputPerMTok: null, outputPerMTok: null },
+  ],
+  GOOGLE: [
+    { id: 'gemini-3.8-flash', isDefault: true, inputPerMTok: '1.50', outputPerMTok: '7.50' },
+  ],
+  OLLAMA: [{ id: 'gemma3:1b', isDefault: true, inputPerMTok: '0', outputPerMTok: '0' }],
+};
 type Status = {
   provider: 'ANTHROPIC' | 'OPENAI' | 'GOOGLE' | 'OLLAMA';
   requiresKey: boolean;
   available: boolean;
   keyHint: string | null;
   model: string;
+  models: Model[];
 };
 const status = (provider: Status['provider'], model: string, over: Partial<Status> = {}) => ({
   provider,
@@ -30,6 +53,7 @@ const status = (provider: Status['provider'], model: string, over: Partial<Statu
   available: false,
   keyHint: null,
   model,
+  models: MODELS[provider],
   ...over,
 });
 let providers: Status[];
@@ -45,10 +69,10 @@ const completion = {
 };
 
 beforeEach(() => {
-  for (const m of [get, put, post, del]) m.mockReset();
+  for (const m of [get, put, patch, post, del]) m.mockReset();
   providers = [
     status('ANTHROPIC', 'claude-haiku-5-5'),
-    status('OPENAI', 'gpt-5-mini', { available: true, keyHint: 'x9Qz' }),
+    status('OPENAI', 'gpt-5.4-mini', { available: true, keyHint: 'x9Qz' }),
     status('GOOGLE', 'gemini-3.8-flash'),
     status('OLLAMA', 'gemma3:1b'),
   ];
@@ -62,9 +86,20 @@ beforeEach(() => {
         ...providers.find((p) => p.provider === params.path.provider),
         available: true,
         keyHint: 'abcd',
-        ...('model' in body ? { model: body.model } : {}),
+        ...('model' in body && body.model ? { model: body.model } : {}),
       },
     }),
+  );
+  patch.mockImplementation(
+    async (
+      _p: string,
+      { params, body }: { params: { path: { provider: string } }; body: { model: string | null } },
+    ) => {
+      const current = providers.find((p) => p.provider === params.path.provider)!;
+      return {
+        data: { ...current, model: body.model ?? current.models.find((m) => m.isDefault)!.id },
+      };
+    },
   );
   post.mockResolvedValue({ data: completion });
   del.mockResolvedValue({ data: undefined });
@@ -92,7 +127,8 @@ describe('AiSettings', () => {
   it('shows a saved key only by its last characters, with its model', async () => {
     renderWithProviders(<AiSettings />);
     const openai = await row('OpenAI (ChatGPT)');
-    expect(within(openai).getByText('Ключ …x9Qz · gpt-5-mini')).toBeInTheDocument();
+    expect(within(openai).getByText('Ключ …x9Qz')).toBeInTheDocument();
+    expect(within(openai).getByLabelText('Модель')).toHaveValue('gpt-5.4-mini');
     expect(within(openai).queryByLabelText('API-ключ')).not.toBeInTheDocument();
     const anthropic = await row('Anthropic (Claude)');
     expect(within(anthropic).getByRole('link', { name: /Де взяти ключ/ })).toHaveAttribute(
@@ -110,31 +146,86 @@ describe('AiSettings', () => {
     await vi.waitFor(() =>
       expect(put).toHaveBeenCalledWith('/api/ai/providers/{provider}/key', {
         params: { path: { provider: 'ANTHROPIC' } },
-        body: { apiKey: 'sk-ant-12345678' },
+        body: { apiKey: 'sk-ant-12345678', model: null },
       }),
     );
     expect(post).toHaveBeenCalledWith('/api/ai/test', { body: { provider: 'ANTHROPIC' } });
     expect(await within(anthropic).findByRole('status')).toHaveTextContent(
       'Ключ працює · відповідь за 1,2 с',
     );
-    expect(within(anthropic).getByText('Ключ …abcd · claude-haiku-5-5')).toBeInTheDocument();
+    expect(within(anthropic).getByText('Ключ …abcd')).toBeInTheDocument();
   });
 
-  it('sends a chosen model with the key', async () => {
+  it('offers the models with their prices, the default marked, for a new key', async () => {
     renderWithProviders(<AiSettings />);
     const user = userEvent.setup();
-    const google = await row('Google (Gemini)');
-    await user.type(within(google).getByLabelText('API-ключ'), 'AIza12345678');
-    await user.click(within(google).getByRole('button', { name: 'Вказати модель' }));
-    const model = within(google).getByLabelText("Модель (необов'язково)");
-    expect(model).toHaveAttribute('placeholder', 'gemini-3.8-flash');
-    await user.type(model, 'gemini-3.8-pro');
-    await user.click(within(google).getByRole('button', { name: 'Зберегти' }));
+    const anthropic = await row('Anthropic (Claude)');
+    const model = within(anthropic).getByLabelText('Модель');
+    expect(model).toHaveValue('claude-haiku-5-5');
+    expect(
+      within(model)
+        .getAllByRole('option')
+        .map((o) => o.textContent?.replace(/\s/g, ' ')),
+    ).toEqual([
+      'claude-haiku-5-5 · 0,10 $ / 0,50 $ за 1M токенів — за замовчуванням',
+      'claude-sonnet-5-5 · 2,00 $ / 10,00 $ за 1M токенів',
+    ]);
+    await user.type(within(anthropic).getByLabelText('API-ключ'), 'sk-ant-12345678');
+    await user.selectOptions(model, 'claude-sonnet-5-5');
+    await user.click(within(anthropic).getByRole('button', { name: 'Зберегти' }));
     await vi.waitFor(() =>
       expect(put).toHaveBeenCalledWith('/api/ai/providers/{provider}/key', {
-        params: { path: { provider: 'GOOGLE' } },
-        body: { apiKey: 'AIza12345678', model: 'gemini-3.8-pro' },
+        params: { path: { provider: 'ANTHROPIC' } },
+        body: { apiKey: 'sk-ant-12345678', model: 'claude-sonnet-5-5' },
       }),
+    );
+  });
+
+  it('changes the model of a saved key without the key, and checks it', async () => {
+    renderWithProviders(<AiSettings />);
+    const user = userEvent.setup();
+    const openai = await row('OpenAI (ChatGPT)');
+    const model = within(openai).getByLabelText('Модель');
+    // No known price: just the name.
+    expect(within(model).getByRole('option', { name: 'gpt-6.1-terra' })).toBeInTheDocument();
+    await user.selectOptions(model, 'gpt-6.1-terra');
+    await vi.waitFor(() =>
+      expect(patch).toHaveBeenCalledWith('/api/ai/providers/{provider}', {
+        params: { path: { provider: 'OPENAI' } },
+        body: { model: 'gpt-6.1-terra' },
+      }),
+    );
+    await vi.waitFor(() =>
+      expect(post).toHaveBeenCalledWith('/api/ai/test', { body: { provider: 'OPENAI' } }),
+    );
+    expect(model).toHaveValue('gpt-6.1-terra');
+    // Back to the default: sent as null, so the key follows the provider's default.
+    await user.selectOptions(model, 'gpt-5.4-mini');
+    await vi.waitFor(() =>
+      expect(patch).toHaveBeenLastCalledWith('/api/ai/providers/{provider}', {
+        params: { path: { provider: 'OPENAI' } },
+        body: { model: null },
+      }),
+    );
+  });
+
+  it('keeps a model the user chose that is no longer on the list', async () => {
+    providers[1] = { ...providers[1], model: 'gpt-5-mini' };
+    renderWithProviders(<AiSettings />);
+    const openai = await row('OpenAI (ChatGPT)');
+    expect(within(openai).getByLabelText('Модель')).toHaveValue('gpt-5-mini');
+  });
+
+  it('says when the provider has no such model', async () => {
+    post.mockResolvedValue({
+      error: { statusCode: 400, code: 'AI_MODEL_NOT_FOUND', message: 'x', details: {} },
+    });
+    renderWithProviders(<AiSettings />);
+    const user = userEvent.setup();
+    const openai = await row('OpenAI (ChatGPT)');
+    await user.click(within(openai).getByRole('button', { name: 'Перевірити' }));
+    expect(await within(openai).findByRole('alert')).toHaveTextContent(
+      'Провайдер не знайшов цю модель',
     );
   });
 
@@ -177,7 +268,7 @@ describe('AiSettings', () => {
     await user.type(within(openai).getByLabelText('API-ключ'), 'sk-proj-87654321');
     await user.click(within(openai).getByRole('button', { name: 'Зберегти' }));
     await vi.waitFor(() => expect(put).toHaveBeenCalled());
-    expect(await within(openai).findByText('Ключ …abcd · gpt-5-mini')).toBeInTheDocument();
+    expect(await within(openai).findByText('Ключ …abcd')).toBeInTheDocument();
   });
 
   it('removes a key after asking', async () => {
