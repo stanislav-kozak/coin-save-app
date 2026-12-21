@@ -148,6 +148,30 @@
   --animate-brand-draw-loop: brand-draw-loop 1.6s cubic-bezier(0.3, 0.7, 0.3, 1) infinite;
   --animate-brand-pop-loop: brand-pop-loop 1.6s ease-out infinite;
   --animate-coin-rise: coin-rise 8s linear infinite;
+  /* Marketing hero, on first paint: text rises in a cascade (HeroIn), then the screenshots. */
+  --animate-hero-rise: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-hero-screen: hero-screen 1s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-hero-phone: hero-phone 1s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      translate: 0 20px;
+    }
+  }
+  @keyframes hero-screen {
+    from {
+      opacity: 0;
+      translate: 0 48px;
+      scale: 0.97;
+    }
+  }
+  @keyframes hero-phone {
+    from {
+      opacity: 0;
+      translate: 64px 24px;
+    }
+  }
 
   @keyframes brand-draw {
     from {

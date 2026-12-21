@@ -7,7 +7,7 @@ import { CONTAINER, CtaLink, Eyebrow, Faq, JsonLd, SectionTitle } from './blocks
 import { BrowserFrame, PhoneShot } from './frames';
 import { FinalCta } from './landing-page';
 import { MarketingShell } from './marketing-shell';
-import { Reveal } from './reveal';
+import { HeroIn, Reveal } from './reveal';
 
 const BLOCKS = ['b1', 'b2', 'b3'] as const;
 type Block = (typeof BLOCKS)[number];
@@ -33,32 +33,40 @@ export function FeaturePage({ slug }: { slug: FeatureSlug }) {
 
       <section aria-labelledby="page-title" className="pt-10 pb-12 md:pt-16 md:pb-20">
         <div className={cn(CONTAINER, 'flex flex-col gap-5')}>
-          <nav aria-label={t('breadcrumb.features')}>
-            <ol className="flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
-              <li>
-                <Link href="/" className="hover:text-foreground">
-                  {t('breadcrumb.home')}
-                </Link>
-              </li>
-              <li aria-hidden>/</li>
-              <li aria-current="page" className="text-foreground">
-                {p('nav')}
-              </li>
-            </ol>
-          </nav>
-          <Eyebrow>{p('eyebrow')}</Eyebrow>
-          <h1
-            id="page-title"
-            className="max-w-3xl text-display text-balance text-foreground md:text-hero"
-          >
-            {p('title')}
-          </h1>
-          <p className="max-w-2xl text-body text-muted-foreground md:text-h2 md:font-normal">
-            {p('lead')}
-          </p>
-          <CtaLink href="/signup" className="self-start">
-            {t('hero.cta')}
-          </CtaLink>
+          <HeroIn step={0}>
+            <nav aria-label={t('breadcrumb.features')}>
+              <ol className="flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
+                <li>
+                  <Link href="/" className="hover:text-foreground">
+                    {t('breadcrumb.home')}
+                  </Link>
+                </li>
+                <li aria-hidden>/</li>
+                <li aria-current="page" className="text-foreground">
+                  {p('nav')}
+                </li>
+              </ol>
+            </nav>
+          </HeroIn>
+          <HeroIn step={1}>
+            <Eyebrow>{p('eyebrow')}</Eyebrow>
+          </HeroIn>
+          <HeroIn step={2}>
+            <h1
+              id="page-title"
+              className="max-w-3xl text-display text-balance text-foreground md:text-hero"
+            >
+              {p('title')}
+            </h1>
+          </HeroIn>
+          <HeroIn step={3}>
+            <p className="max-w-2xl text-body text-muted-foreground md:text-h2 md:font-normal">
+              {p('lead')}
+            </p>
+          </HeroIn>
+          <HeroIn step={4} className="self-start">
+            <CtaLink href="/signup">{t('hero.cta')}</CtaLink>
+          </HeroIn>
         </div>
       </section>
 
@@ -155,8 +163,12 @@ export function PrivacyPage() {
     <MarketingShell>
       <article className={cn(CONTAINER, 'flex max-w-3xl flex-col gap-8 py-12 md:py-20')}>
         <header className="flex flex-col gap-4">
-          <h1 className="text-display text-foreground md:text-hero">{t('title')}</h1>
-          <p className="text-body text-muted-foreground md:text-h2 md:font-normal">{t('lead')}</p>
+          <HeroIn step={0}>
+            <h1 className="text-display text-foreground md:text-hero">{t('title')}</h1>
+          </HeroIn>
+          <HeroIn step={1}>
+            <p className="text-body text-muted-foreground md:text-h2 md:font-normal">{t('lead')}</p>
+          </HeroIn>
         </header>
         {items.map((k) => (
           <section key={k} aria-labelledby={`${k}-title`} className="flex flex-col gap-2">

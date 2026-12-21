@@ -25,7 +25,7 @@ import {
 import { DragVideo } from './drag-video';
 import { BrowserFrame, PhoneFrame, PhoneShot } from './frames';
 import { MarketingShell } from './marketing-shell';
-import { Reveal } from './reveal';
+import { HeroIn, Reveal } from './reveal';
 
 /** The public home for guests (`/en`): variant B «Family story», with real captures of the app. */
 export function LandingPage() {
@@ -40,17 +40,23 @@ export function LandingPage() {
       {/* Hero */}
       <section aria-labelledby="hero-title" className="overflow-hidden pt-12 md:pt-20">
         <div className={cn(CONTAINER, 'flex flex-col items-center gap-6 text-center')}>
-          <Eyebrow>{t('hero.eyebrow')}</Eyebrow>
-          <h1
-            id="hero-title"
-            className="max-w-3xl text-display text-balance text-foreground md:text-hero"
-          >
-            {t('hero.title')} <span className="text-primary-text">{t('hero.titleAccent')}</span>
-          </h1>
-          <p className="max-w-2xl text-body text-muted-foreground md:text-h2 md:font-normal">
-            {t('hero.lead')}
-          </p>
-          <div className="flex flex-col items-center gap-3 sm:flex-row">
+          <HeroIn step={0}>
+            <Eyebrow>{t('hero.eyebrow')}</Eyebrow>
+          </HeroIn>
+          <HeroIn step={1}>
+            <h1
+              id="hero-title"
+              className="max-w-3xl text-display text-balance text-foreground md:text-hero"
+            >
+              {t('hero.title')} <span className="text-primary-text">{t('hero.titleAccent')}</span>
+            </h1>
+          </HeroIn>
+          <HeroIn step={2}>
+            <p className="max-w-2xl text-body text-muted-foreground md:text-h2 md:font-normal">
+              {t('hero.lead')}
+            </p>
+          </HeroIn>
+          <HeroIn step={3} className="flex flex-col items-center gap-3 sm:flex-row">
             <CtaLink href="/signup">{t('hero.cta')}</CtaLink>
             <a
               href="#how"
@@ -58,8 +64,10 @@ export function LandingPage() {
             >
               {t('hero.secondary')}
             </a>
-          </div>
-          <p className="text-caption text-muted-foreground">{t('hero.note')}</p>
+          </HeroIn>
+          <HeroIn step={4}>
+            <p className="text-caption text-muted-foreground">{t('hero.note')}</p>
+          </HeroIn>
         </div>
 
         <div className={cn(CONTAINER, 'relative mt-12 pb-10 md:mt-16 md:pb-16')}>
@@ -68,14 +76,14 @@ export function LandingPage() {
             alt={t('hero.desktopAlt')}
             sizes="(min-width: 1152px) 1088px, (min-width: 768px) 92vw, 60vw"
             eager="lcp"
-            className="mr-[18%] md:mr-24"
+            className="mr-[18%] motion-safe:animate-hero-screen md:mr-24"
           />
           <PhoneShot
             image={SHOTS.mobileHome}
             alt={t('hero.phoneAlt')}
             sizes="(min-width: 768px) 240px, 34vw"
             eager
-            className="absolute right-4 bottom-0 w-[34%] md:right-8 md:w-60"
+            className="absolute right-4 bottom-0 w-[34%] motion-safe:animate-hero-phone md:right-8 md:w-60"
           />
         </div>
       </section>
