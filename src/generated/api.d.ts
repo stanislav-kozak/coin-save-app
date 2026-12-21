@@ -744,7 +744,101 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /**
+         * @deprecated
+         * @description Superseded by the advisor chat (POST /spaces/{spaceId}/ai/conversations); kept until the frontend moves.
+         */
         post: operations["AiInsightsController_insights"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/spaces/{spaceId}/ai/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AiAdvisorController_list"];
+        put?: never;
+        /**
+         * Start an advisor chat with an analysis of the period
+         * @description Streams the answer as server-sent events (`text/event-stream`); read it
+         *     with fetch() and a stream reader (EventSource cannot POST). Events, each
+         *     `event: <name>` + `data: <JSON>`:
+         *     - `start` AiStreamStartEventDto, first;
+         *     - `text` AiStreamTextEventDto, the next piece of the answer;
+         *     - `action` AiActionDto, a proposed change (enable its button after `done`);
+         *     - `done` AiCompletionResponseDto (full text, tokens, cost), last;
+         *     - `error` ErrorResponseDto, last, instead of `done`: nothing was saved.
+         *     Errors before the stream starts (no key, bad period) are plain JSON
+         *     responses with the status codes listed.
+         */
+        post: operations["AiAdvisorController_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/spaces/{spaceId}/ai/conversations/{conversationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AiAdvisorController_get"];
+        put?: never;
+        post?: never;
+        delete: operations["AiAdvisorController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/spaces/{spaceId}/ai/conversations/{conversationId}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask a follow-up question
+         * @description Streams the answer as server-sent events (`text/event-stream`); read it
+         *     with fetch() and a stream reader (EventSource cannot POST). Events, each
+         *     `event: <name>` + `data: <JSON>`:
+         *     - `start` AiStreamStartEventDto, first;
+         *     - `text` AiStreamTextEventDto, the next piece of the answer;
+         *     - `action` AiActionDto, a proposed change (enable its button after `done`);
+         *     - `done` AiCompletionResponseDto (full text, tokens, cost), last;
+         *     - `error` ErrorResponseDto, last, instead of `done`: nothing was saved.
+         *     Errors before the stream starts (no key, bad period) are plain JSON
+         *     responses with the status codes listed.
+         */
+        post: operations["AiAdvisorController_ask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/spaces/{spaceId}/ai/conversations/{conversationId}/actions/{actionId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AiAdvisorController_apply"];
         delete?: never;
         options?: never;
         head?: never;
@@ -759,7 +853,7 @@ export interface components {
          * @description Stable machine-readable code; localize on the client
          * @enum {string}
          */
-        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_MODEL_NOT_FOUND" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
+        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_MODEL_NOT_FOUND" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "AI_CONVERSATION_NOT_FOUND" | "AI_ACTION_NOT_FOUND" | "AI_ACTION_ALREADY_APPLIED" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
         ErrorResponseDto: {
             /** @example 404 */
             statusCode: number;
@@ -848,6 +942,11 @@ export interface components {
             slug: string;
             ownerId: string;
             primaryCurrency: string;
+            /**
+             * @description ISO 3166-1 alpha-2, null when not set
+             * @example UA
+             */
+            country: string | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -863,6 +962,11 @@ export interface components {
             name: string;
             slug: string;
             primaryCurrency: string;
+            /**
+             * @description ISO 3166-1 alpha-2, null when not set
+             * @example UA
+             */
+            country: string | null;
             /** @description Caller's role */
             role: components["schemas"]["Role"];
             /** Format: date-time */
@@ -876,6 +980,11 @@ export interface components {
              * @enum {string}
              */
             primaryCurrency?: "USD" | "EUR" | "GBP" | "PLN" | "CZK" | "CHF" | "CAD" | "AUD" | "JPY" | "TRY" | "RON" | "UAH" | "RUB";
+            /**
+             * @description ISO 3166-1 alpha-2 country where the space spends; AI advice uses it for local prices. null clears it.
+             * @example UA
+             */
+            country?: string | null;
             name?: string;
         };
         MemberResponseDto: {
@@ -1448,6 +1557,105 @@ export interface components {
              * @example Europe/Kyiv
              */
             tz: string;
+            /** @description Omit to use the key saved last, or the free local model when there is none */
+            provider?: components["schemas"]["AiProvider"];
+        };
+        AiStreamStartEventDto: {
+            conversationId: string;
+            messageId: string;
+        };
+        AiStreamTextEventDto: {
+            delta: string;
+        };
+        /** @enum {string} */
+        AiActionType: "SET_LIMIT" | "SPLIT_CATEGORY";
+        /** @enum {string} */
+        AiActionStatus: "PENDING" | "APPLIED";
+        AiSplitPartDto: {
+            name: string;
+            /**
+             * Format: decimal
+             * @description In `currency`
+             * @example 1250.5
+             */
+            monthlyLimit: string | null;
+        };
+        AiActionDto: {
+            id: string;
+            type: components["schemas"]["AiActionType"];
+            status: components["schemas"]["AiActionStatus"];
+            /** @description null when the category was deleted since */
+            categoryId: string | null;
+            /** @description The category name when it was proposed */
+            categoryName: string;
+            /** @description One sentence, in the answer language */
+            reason: string;
+            /**
+             * @description Currency of the limits
+             * @example UAH
+             */
+            currency: string;
+            /**
+             * Format: decimal
+             * @description SET_LIMIT: the proposed limit; null for SPLIT_CATEGORY
+             * @example 1250.5
+             */
+            monthlyLimit: string | null;
+            /**
+             * Format: decimal
+             * @description SET_LIMIT: the limit when proposed (null = none)
+             * @example 1250.5
+             */
+            previousLimit: string | null;
+            /** @description SPLIT_CATEGORY: categories to create; empty for SET_LIMIT */
+            categories: components["schemas"]["AiSplitPartDto"][];
+            /** Format: date-time */
+            appliedAt: string | null;
+        };
+        AiConversationDto: {
+            id: string;
+            /** @example 2026-12-01 */
+            periodFrom: string;
+            /** @example 2026-12-31 */
+            periodTo: string;
+            /** @example Europe/Kyiv */
+            timeZone: string;
+            /** @description Start of the first answer, for the list */
+            preview: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        /** @enum {string} */
+        AiMessageRole: "USER" | "ASSISTANT";
+        AiMessageDto: {
+            id: string;
+            role: components["schemas"]["AiMessageRole"];
+            /** @description Plain text, bullets start with "- " */
+            content: string;
+            actions: components["schemas"]["AiActionDto"][];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AiConversationDetailDto: {
+            id: string;
+            /** @example 2026-12-01 */
+            periodFrom: string;
+            /** @example 2026-12-31 */
+            periodTo: string;
+            /** @example Europe/Kyiv */
+            timeZone: string;
+            /** @description Start of the first answer, for the list */
+            preview: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            messages: components["schemas"]["AiMessageDto"][];
+        };
+        AiAskRequestDto: {
+            content: string;
             /** @description Omit to use the key saved last, or the free local model when there is none */
             provider?: components["schemas"]["AiProvider"];
         };
@@ -4624,6 +4832,334 @@ export interface operations {
             };
             /** @description Codes: CURRENCY_API_UNAVAILABLE */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAdvisorController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiConversationDto"][];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAdvisorController_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiInsightsRequestDto"];
+            };
+        };
+        responses: {
+            /** @description Server-sent events, see the description */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description Codes: VALIDATION_ERROR, INVALID_PERIOD, AI_PROVIDER_NOT_CONFIGURED */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: CURRENCY_API_UNAVAILABLE */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAdvisorController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiConversationDetailDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAdvisorController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAdvisorController_ask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiAskRequestDto"];
+            };
+        };
+        responses: {
+            /** @description Server-sent events, see the description */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description Codes: VALIDATION_ERROR, INVALID_PERIOD, AI_PROVIDER_NOT_CONFIGURED */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: CURRENCY_API_UNAVAILABLE */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAdvisorController_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                conversationId: string;
+                actionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiActionDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_ACTION_NOT_FOUND, CATEGORY_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_ACTION_ALREADY_APPLIED, CATEGORY_NAME_TAKEN */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

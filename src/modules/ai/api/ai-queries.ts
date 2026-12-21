@@ -1,12 +1,11 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { api } from '@/shared/lib/api-client';
-import { userTimeZone } from '@/shared/lib/periods';
-import type { AiCompletion, AiKeyProvider, AiProvider, AiProviderStatus } from '../lib/providers';
+import type { AiKeyProvider, AiProvider, AiProviderStatus } from '../lib/providers';
 
 /** The user's AI providers: keys belong to the user, not a space, so the key has no spaceId. */
 export const AI_PROVIDERS_KEY = ['ai-providers'] as const;
 
-async function fetchProviders(): Promise<AiProviderStatus[]> {
+export async function fetchProviders(): Promise<AiProviderStatus[]> {
   const { data, error } = await api.GET('/api/ai/providers');
   if (error) throw error;
   return data;
@@ -98,33 +97,3 @@ export const isNoProviderError = (error: unknown) =>
   error !== null &&
   'code' in error &&
   error.code === 'AI_PROVIDER_NOT_CONFIGURED';
-
-/**
- * Insights for one period. Every request is billed to the user's key, so it never runs by itself:
- * `enabled: false`, started by `refetch()`, and kept for the session (no realtime invalidation).
- * The providers are checked first, so a user with no key is sent to add one without a request.
- */
-export function useAiInsights(spaceId: string, period: { from: string; to: string }) {
-  const queryClient = useQueryClient();
-  const { from, to } = period;
-  return useQuery<AiCompletion>({
-    queryKey: ['ai-insights', spaceId, from, to],
-    queryFn: async () => {
-      const providers = await queryClient.fetchQuery({
-        queryKey: AI_PROVIDERS_KEY,
-        queryFn: fetchProviders,
-      });
-      if (!providers.some((p) => p.available)) throw NO_AI_PROVIDER;
-      const { data, error } = await api.POST('/api/spaces/{spaceId}/ai/insights', {
-        params: { path: { spaceId } },
-        body: { from, to, tz: userTimeZone() },
-      });
-      if (error) throw error;
-      return data;
-    },
-    enabled: false,
-    retry: false,
-    staleTime: Infinity,
-    gcTime: Infinity,
-  });
-}

@@ -66,7 +66,10 @@
     "AI_RATE_LIMITED": "The provider is limiting this key for now. Try again a bit later.",
     "AI_PROVIDER_ERROR": "The AI provider isn't responding right now. Try again in a minute.",
     "AI_PROVIDER_KEY_NOT_FOUND": "This key has already been removed.",
-    "AI_MODEL_NOT_FOUND": "The provider couldn't find this model. Choose another one in your profile."
+    "AI_MODEL_NOT_FOUND": "The provider couldn't find this model. Choose another one in your profile.",
+    "AI_CONVERSATION_NOT_FOUND": "Chat not found — it may have been deleted.",
+    "AI_ACTION_ALREADY_APPLIED": "This suggestion is already applied.",
+    "AI_ACTION_NOT_FOUND": "This suggestion is gone."
   },
   "auth": {
     "brand": {
@@ -826,23 +829,52 @@
       "modelOption": "{model} · {input} / {output} per 1M tokens",
       "modelDefault": "{label} — default"
     },
-    "insights": {
-      "button": "AI insights",
-      "title": "AI insights",
-      "close": "Close AI insights",
-      "idle": "AI will look at this period's spending and point out what's worth noticing.",
-      "analyze": "Analyze the period",
-      "loading": "Analyzing your spending…",
-      "slow": "The local model can take up to 1.5 min",
-      "refresh": "Refresh",
+    "advisor": {
+      "title": "AI advisor",
+      "open": "AI advisor",
+      "chats": "Chats",
+      "backToChats": "Back to chats",
+      "newAnalysis": "New analysis",
+      "newText": "AI looks at the spending for a period and suggests what to change.",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "analyze": "Analyze",
+      "emptyTitle": "No chats yet",
+      "emptyText": "Ask AI to analyze a month of spending — it will point out where you can save.",
+      "listError": "Couldn’t load the chats",
+      "pickChat": "Pick a chat on the left or start a new analysis.",
+      "deleteChat": "Delete chat",
+      "deleteTitle": "Delete this chat?",
+      "deleteText": "The chat and its suggestions will be gone for good. Changes already applied to categories stay.",
+      "deleteConfirm": "Delete",
+      "notFound": "Chat not found — it may have been deleted.",
+      "you": "You",
+      "advisor": "Advisor",
+      "placeholder": "Ask about your spending…",
+      "send": "Send",
+      "stop": "Stop",
+      "counter": "{count} / {max}",
+      "thinking": "Analyzing your spending…",
+      "slow": "An answer can take up to 1.5 min",
+      "stopped": "Answer stopped — nothing was saved.",
       "retry": "Try again",
       "noProvider": "To use AI, add your own API key.",
       "addKey": "Add a key",
       "replaceKey": "Replace the key",
+      "chooseModel": "Choose a model",
       "free": "free",
-      "privacy": "Only category totals are sent to the model — no notes, members or individual entries.",
-      "wholeSpace": "Insights cover the whole space, without the wallet filter.",
-      "chooseModel": "Choose a model"
+      "privacy": "Only category totals and limits go to the model — no notes, members or single records.",
+      "countryHint": "Set the space’s country — advice will take local prices into account.",
+      "countryLink": "Set the country",
+      "action": {
+        "setLimit": "Limit for “{category}”: {limit} (was {previous})",
+        "setLimitNew": "Limit for “{category}”: {limit} (no limit now)",
+        "split": "Split “{category}” → {parts}",
+        "apply": "Apply",
+        "applying": "Applying…",
+        "applied": "Applied",
+        "categoryDeleted": "Category deleted"
+      }
     }
   },
   "landing": {
