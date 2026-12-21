@@ -14,6 +14,10 @@
   --primary: #f97350;
   --primary-hover: #e55e3c;
   --primary-foreground: #ffffff;
+  /* Marketing pages: the accent deepened for WCAG AA (white text on it 5.2:1; as text on bg 5:1). */
+  --cta: #c2410c;
+  --cta-hover: #9a3412;
+  --primary-text: #c2410c;
   --success: #16a34a;
   --warning: #eab308;
   --caution: #f97316;
@@ -43,6 +47,9 @@
   --primary: #fb8a65;
   --primary-hover: #f97350;
   --primary-foreground: #ffffff;
+  --cta: #c2410c;
+  --cta-hover: #9a3412;
+  --primary-text: #fb8a65;
   --success: #4ade80;
   --warning: #facc15;
   --caution: #fb923c;
@@ -58,6 +65,9 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-primary-text: var(--primary-text);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-caution: var(--caution);
@@ -107,6 +117,11 @@
   --shadow-card-raised: 0 4px 16px rgb(28 25 23 / 0.12);
   --shadow-modal: 0 8px 32px rgb(28 25 23 / 0.16);
 
+  /* Marketing pages only: the landing's headline on wide screens. */
+  --text-hero: 52px;
+  --text-hero--line-height: 60px;
+  --text-hero--font-weight: 800;
+  --text-hero--letter-spacing: -0.02em;
   --text-display: 32px;
   --text-display--line-height: 40px;
   --text-display--font-weight: 700;

@@ -28,3 +28,20 @@ describe('proxy — language', () => {
     expect(res.headers.get('location')).toBeNull();
   });
 });
+
+describe('proxy — landing', () => {
+  it('shows a guest the landing on /en, without changing the address', () => {
+    const res = visit('/en');
+    expect(res.headers.get('location')).toBeNull();
+    expect(new URL(res.headers.get('x-middleware-rewrite') ?? '').pathname).toBe('/en/welcome');
+  });
+
+  it('sends a guest from / to /en (the landing), not to the login', () => {
+    expect(target(visit('/'))).toBe('/en');
+  });
+
+  it('opens the app as before for a signed-in user', () => {
+    const res = visit('/en', { cookie: 'session=1' });
+    expect(res.headers.get('x-middleware-rewrite') ?? '').not.toContain('/welcome');
+  });
+});

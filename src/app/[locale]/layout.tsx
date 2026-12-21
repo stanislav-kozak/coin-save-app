@@ -4,12 +4,15 @@ import { Inter } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { routing } from '@/shared/i18n/routing';
+import { SITE_URL } from '@/shared/constants/site';
 import { AppProviders } from '@/shared/providers/app-providers';
 import '../globals.css';
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
+  // Canonical URLs and social images resolve against the public origin.
+  metadataBase: new URL(SITE_URL),
   title: 'CoinSaveKeeper',
   // Home-screen app on iPhone (the icon is app/apple-icon.tsx).
   appleWebApp: { capable: true, title: 'CoinSave', statusBarStyle: 'default' },
