@@ -412,6 +412,9 @@
       "title": "Space",
       "name": "Name",
       "currency": "Primary currency",
+      "country": "Country",
+      "countryNotSet": "Not set",
+      "countryHint": "The AI advisor takes local prices into account. If not set, it guesses from the currency.",
       "save": "Save changes",
       "saved": "Saved",
       "validation": {

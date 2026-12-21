@@ -848,6 +848,11 @@ export interface components {
             slug: string;
             ownerId: string;
             primaryCurrency: string;
+            /**
+             * @description ISO 3166-1 alpha-2, null when not set
+             * @example UA
+             */
+            country: string | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -863,6 +868,11 @@ export interface components {
             name: string;
             slug: string;
             primaryCurrency: string;
+            /**
+             * @description ISO 3166-1 alpha-2, null when not set
+             * @example UA
+             */
+            country: string | null;
             /** @description Caller's role */
             role: components["schemas"]["Role"];
             /** Format: date-time */
@@ -876,6 +886,11 @@ export interface components {
              * @enum {string}
              */
             primaryCurrency?: "USD" | "EUR" | "GBP" | "PLN" | "CZK" | "CHF" | "CAD" | "AUD" | "JPY" | "TRY" | "RON" | "UAH" | "RUB";
+            /**
+             * @description ISO 3166-1 alpha-2 country where the space spends; AI advice uses it for local prices. null clears it.
+             * @example UA
+             */
+            country?: string | null;
             name?: string;
         };
         MemberResponseDto: {

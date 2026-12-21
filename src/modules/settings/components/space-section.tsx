@@ -2,10 +2,11 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { useSpace, useSpaces, useUpdateSpace } from '@/modules/spaces';
+import { countryName, countryOptions } from '@/shared/constants/countries';
 import { SUPPORTED_CURRENCIES, currencyLabel, type Currency } from '@/shared/constants/currencies';
 import { getErrorCode } from '@/shared/lib/api-error';
 import { Button } from '@/shared/ui/button';
@@ -20,20 +21,26 @@ import { SettingsSection } from './settings-section';
 const schema = z.object({
   name: z.string().trim().min(1, { error: 'nameRequired' }).max(100, { error: 'nameTooLong' }),
   currency: z.enum(SUPPORTED_CURRENCIES),
+  // '' = not set; the select only offers codes the backend accepts.
+  country: z.string(),
 });
 type Values = z.output<typeof schema>;
-type Changes = { name?: string; primaryCurrency?: Currency };
+type Changes = { name?: string; primaryCurrency?: Currency; country?: string | null };
 
 const SELECT =
   'h-10 w-full rounded-control border border-input bg-card px-3 text-field md:text-body text-foreground outline-none focus-visible:border-primary';
 
-/** «Простір»: the owner renames it and changes its primary currency (re-converted on the server). */
+/**
+ * «Простір»: the owner renames it, changes its primary currency (re-converted on the server)
+ * and sets the country it spends in (the AI advisor uses it for local prices).
+ */
 export function SpaceSection({ spaceId }: { spaceId: string }) {
   const t = useTranslations('settings.space');
   const tc = useTranslations('common');
   const space = useSpace(spaceId);
   const spaces = useSpaces();
   const role = useMyRole(spaceId);
+  const locale = useLocale();
   const failed = (space.isError && !space.isFetching) || (spaces.isError && !spaces.isFetching);
   return (
     <SettingsSection id="space" title={t('title')}>
@@ -62,6 +69,12 @@ export function SpaceSection({ spaceId }: { spaceId: string }) {
             <dt className="text-caption text-muted-foreground">{t('currency')}</dt>
             <dd className="text-body">{space.data.primaryCurrency}</dd>
           </div>
+          <div>
+            <dt className="text-caption text-muted-foreground">{t('country')}</dt>
+            <dd className="text-body">
+              {space.data.country ? countryName(space.data.country, locale) : t('countryNotSet')}
+            </dd>
+          </div>
         </dl>
       )}
     </SettingsSection>
@@ -73,25 +86,31 @@ function SpaceForm({
   space,
 }: {
   spaceId: string;
-  space: { name: string; primaryCurrency: string };
+  space: { name: string; primaryCurrency: string; country: string | null };
 }) {
   const t = useTranslations('settings.space');
   const te = useTranslations('errors');
   const locale = useLocale();
   const update = useUpdateSpace(spaceId);
+  const countries = useMemo(() => countryOptions(locale), [locale]);
   const [saved, setSaved] = useState(false);
   // A currency change re-converts the whole history on the server: ask first (backend contract).
   const [pending, setPending] = useState<Changes | null>(null);
   const { register, handleSubmit, formState, control } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { name: space.name, currency: space.primaryCurrency as Currency },
+    defaultValues: {
+      name: space.name,
+      currency: space.primaryCurrency as Currency,
+      country: space.country ?? '',
+    },
   });
-  const [name, currency] = useWatch({ control, name: ['name', 'currency'] });
-  const changes = (values: { name: string; currency: Currency }): Changes => ({
+  const [name, currency, country] = useWatch({ control, name: ['name', 'currency', 'country'] });
+  const changes = (values: Values): Changes => ({
     ...(values.name.trim() !== space.name ? { name: values.name.trim() } : {}),
     ...(values.currency !== space.primaryCurrency ? { primaryCurrency: values.currency } : {}),
+    ...(values.country !== (space.country ?? '') ? { country: values.country || null } : {}),
   });
-  const changed = Object.keys(changes({ name, currency })).length > 0;
+  const changed = Object.keys(changes({ name, currency, country })).length > 0;
   const nameError = formState.errors.name?.message;
 
   const apply = async (body: Changes) => {
@@ -140,6 +159,24 @@ function SpaceForm({
           ))}
         </select>
       </FormField>
+      {/* Its own row: the save button stays under the currency, below the hint. */}
+      <div className="grid gap-4 md:col-span-2 md:grid-cols-2">
+        <FormField id="space-country" label={t('country')} hint={t('countryHint')}>
+          <select
+            id="space-country"
+            className={SELECT}
+            aria-describedby="space-country-hint"
+            {...register('country')}
+          >
+            <option value="">{t('countryNotSet')}</option>
+            {countries.map(({ code, name: label }) => (
+              <option key={code} value={code}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </FormField>
+      </div>
       {update.error && !pending ? (
         <p role="alert" className="text-caption text-destructive md:col-span-2">
           {te(getErrorCode(update.error))}
