@@ -25,7 +25,11 @@ const members = [
   { membershipId: 'm2', userId: 'u2', email: 'maria@x.y', name: 'Марія', role: 'MEMBER' },
 ];
 
-function serve(role: 'OWNER' | 'MEMBER', me = role === 'OWNER' ? 'u1' : 'u2') {
+function serve(
+  role: 'OWNER' | 'MEMBER',
+  me = role === 'OWNER' ? 'u1' : 'u2',
+  country: string | null = null,
+) {
   api.GET.mockImplementation(async (path: string) => {
     if (path === '/api/auth/me') return { data: { id: me, email: 'me@x.y', name: null } };
     if (path.endsWith('/members')) return { data: members };
@@ -35,8 +39,10 @@ function serve(role: 'OWNER' | 'MEMBER', me = role === 'OWNER' ? 'u1' : 'u2') {
       };
     if (path.endsWith('/wallets') || path.endsWith('/categories')) return { data: [] };
     if (path === '/api/spaces')
-      return { data: [{ id: 'sp1', name: 'Family', primaryCurrency: 'UAH', role }] };
-    return { data: { id: 'sp1', name: 'Family', primaryCurrency: 'UAH', ownerId: 'u1' } };
+      return { data: [{ id: 'sp1', name: 'Family', primaryCurrency: 'UAH', country, role }] };
+    return {
+      data: { id: 'sp1', name: 'Family', primaryCurrency: 'UAH', country, ownerId: 'u1' },
+    };
   });
 }
 
@@ -101,6 +107,43 @@ describe('Settings — space management', () => {
     );
   });
 
+  it('sets the country without asking, since nothing is re-converted', async () => {
+    serve('OWNER');
+    renderWithProviders(<SettingsPage spaceId="sp1" />);
+    const user = userEvent.setup();
+    await screen.findByDisplayValue('Family');
+    const country = screen.getByLabelText('Країна');
+    expect(country).toHaveValue('');
+    expect(country).toHaveAccessibleDescription(/AI-порадник/);
+    await user.selectOptions(country, 'UA');
+    expect(within(country).getByRole('option', { selected: true })).toHaveTextContent('Україна');
+    await user.click(within(section('Простір')).getByRole('button', { name: 'Зберегти зміни' }));
+    await vi.waitFor(() =>
+      expect(api.PATCH).toHaveBeenCalledWith('/api/spaces/{spaceId}', {
+        params: { path: { spaceId: 'sp1' } },
+        body: { country: 'UA' },
+      }),
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('clears the country with null', async () => {
+    serve('OWNER', 'u1', 'PL');
+    renderWithProviders(<SettingsPage spaceId="sp1" />);
+    const user = userEvent.setup();
+    await screen.findByDisplayValue('Family');
+    const country = screen.getByLabelText('Країна');
+    expect(country).toHaveValue('PL');
+    await user.selectOptions(country, '');
+    await user.click(within(section('Простір')).getByRole('button', { name: 'Зберегти зміни' }));
+    await vi.waitFor(() =>
+      expect(api.PATCH).toHaveBeenCalledWith('/api/spaces/{spaceId}', {
+        params: { path: { spaceId: 'sp1' } },
+        body: { country: null },
+      }),
+    );
+  });
+
   it('keeps the old currency and says why when rates are unavailable', async () => {
     serve('OWNER');
     api.PATCH.mockResolvedValue({
@@ -122,6 +165,8 @@ describe('Settings — space management', () => {
     renderWithProviders(<SettingsPage spaceId="sp1" />);
     expect(await within(section('Простір')).findByText('Family')).toBeInTheDocument();
     expect(screen.queryByDisplayValue('Family')).toBeNull();
+    expect(within(section('Простір')).getByText('Не вказано')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Країна')).toBeNull();
     await within(section('Учасники')).findByText('Марія');
     expect(screen.queryByRole('button', { name: /^Прибрати:/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /^Відкликати:/ })).toBeNull();
