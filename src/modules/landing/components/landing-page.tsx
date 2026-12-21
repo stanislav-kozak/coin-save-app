@@ -57,7 +57,9 @@ export function LandingPage() {
             </p>
           </HeroIn>
           <HeroIn step={3} className="flex flex-col items-center gap-3 sm:flex-row">
-            <CtaLink href="/signup">{t('hero.cta')}</CtaLink>
+            <CtaLink href="/signup" data-cta="hero">
+              {t('hero.cta')}
+            </CtaLink>
             <a
               href="#how"
               className="inline-flex h-12 items-center rounded-control px-4 text-body font-medium text-foreground hover:text-primary-text"
@@ -317,7 +319,9 @@ export function FinalCta() {
           {t('title')}
         </h2>
         <p className="text-body text-glyph-light/80 md:text-h2 md:font-normal">{t('lead')}</p>
-        <CtaLink href="/signup">{t('cta')}</CtaLink>
+        <CtaLink href="/signup" data-cta="final">
+          {t('cta')}
+        </CtaLink>
       </Reveal>
     </section>
   );

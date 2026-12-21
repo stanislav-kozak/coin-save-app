@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from '@/shared/i18n/navigation';
 import { cn } from '@/shared/lib/utils';
 import { Logo } from '@/shared/ui/logo';
+import { CookieSettingsButton } from '@/shared/ui/analytics';
 import { ThemeButton } from '@/shared/ui/theme-button';
 import { FEATURE_SLUGS, type FeatureSlug } from '../lib/content';
 import { CONTAINER, CtaLink } from './blocks';
@@ -62,7 +63,7 @@ function MarketingHeader({ current }: { current?: FeatureSlug }) {
         <span className="hidden lg:contents">
           <ThemeButton />
         </span>
-        <CtaLink href="/signup" size="m" className="ml-auto lg:ml-0">
+        <CtaLink href="/signup" size="m" className="ml-auto lg:ml-0" data-cta="header">
           {t('start')}
         </CtaLink>
         <MobileMenu
@@ -113,9 +114,10 @@ function MarketingFooter() {
           <Link href="/login" className={linkClass}>
             {t('footer.login')}
           </Link>
-          <Link href="/signup" className={linkClass}>
+          <Link href="/signup" className={linkClass} data-cta="footer">
             {t('footer.signup')}
           </Link>
+          <CookieSettingsButton className={cn(linkClass, 'text-left')} />
         </nav>
       </div>
       <p className={cn(CONTAINER, 'pb-10 text-caption text-muted-foreground')}>

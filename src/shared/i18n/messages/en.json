@@ -1087,11 +1087,19 @@
       "sellTitle": "We never sell your data",
       "sell": "Your data is used only to run your budget. It is not sold or shared with advertisers.",
       "cookiesTitle": "Cookies",
-      "cookies": "Only the cookies needed to keep you signed in, plus your language choice.",
+      "cookies": "The cookies needed to keep you signed in and remember your language. And, only if you allow it, Google Analytics cookies that count visits to these public pages — nothing from inside the app is sent to Google, and nothing is used for ads.",
       "aiTitle": "AI insights",
       "ai": "AI insights are optional. When you ask for them, the period's totals — never notes, names or single purchases — are sent to the AI provider you chose, with your own key. The key is stored encrypted.",
       "exportTitle": "Your data, any time",
       "export": "Export your expenses to CSV whenever you like. Space members see only the spaces they belong to."
     }
+  },
+  "consent": {
+    "title": "Cookie consent",
+    "text": "We use Google Analytics cookies to count visits to this site — only if you allow it.",
+    "privacy": "Privacy",
+    "accept": "Accept",
+    "decline": "Decline",
+    "settings": "Cookie settings"
   }
 }

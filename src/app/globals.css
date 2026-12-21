@@ -380,3 +380,9 @@ html.reveal [data-reveal='left']:not([data-shown]) {
 html.reveal [data-reveal='right']:not([data-shown]) {
   translate: 56px 0;
 }
+
+/* Consent banner: in the HTML for everyone, hidden before the first paint once a choice is stored
+   (CONSENT_SCRIPT); «Cookie settings» reopens it (data-open). */
+html[data-consent-chosen] [data-consent-banner]:not([data-open]) {
+  display: none;
+}

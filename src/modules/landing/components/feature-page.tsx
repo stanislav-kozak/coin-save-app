@@ -6,6 +6,7 @@ import { breadcrumbs, faqPage } from '../lib/json-ld';
 import { CONTAINER, CtaLink, Eyebrow, Faq, JsonLd, SectionTitle } from './blocks';
 import { BrowserFrame, PhoneShot } from './frames';
 import { FinalCta } from './landing-page';
+import { CookieSettingsButton } from '@/shared/ui/analytics';
 import { MarketingShell } from './marketing-shell';
 import { HeroIn, Reveal } from './reveal';
 
@@ -65,7 +66,9 @@ export function FeaturePage({ slug }: { slug: FeatureSlug }) {
             </p>
           </HeroIn>
           <HeroIn step={4} className="self-start">
-            <CtaLink href="/signup">{t('hero.cta')}</CtaLink>
+            <CtaLink href="/signup" data-cta="feature">
+              {t('hero.cta')}
+            </CtaLink>
           </HeroIn>
         </div>
       </section>
@@ -176,6 +179,9 @@ export function PrivacyPage() {
               {t(`${k}Title`)}
             </h2>
             <p className="text-body text-muted-foreground">{t(k)}</p>
+            {k === 'cookies' && (
+              <CookieSettingsButton className="self-start text-body font-medium text-primary-text hover:underline" />
+            )}
           </section>
         ))}
       </article>

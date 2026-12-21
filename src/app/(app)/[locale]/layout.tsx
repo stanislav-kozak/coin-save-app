@@ -6,6 +6,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/shared/i18n/routing';
 import { SITE_URL } from '@/shared/constants/site';
 import { AppProviders } from '@/shared/providers/app-providers';
+import { CONSENT_SCRIPT } from '@/shared/lib/analytics';
 import '../../globals.css';
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter' });
@@ -48,6 +49,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
 
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
+      <head>
+        {/* Hides the server-rendered consent banner (auth pages) for visitors who already chose. */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_SCRIPT }} />
+      </head>
       <body>
         <NextIntlClientProvider messages={clientMessages}>
           <AppProviders>{children}</AppProviders>
