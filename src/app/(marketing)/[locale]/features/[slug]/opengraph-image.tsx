@@ -5,7 +5,7 @@ import { LANDING_LOCALE } from '@/shared/lib/route-access';
 
 export const size = OG_SIZE;
 export const contentType = 'image/png';
-export const alt = 'CoinSave';
+export const alt = 'CoinSaveKeeper';
 export const generateStaticParams = () =>
   FEATURE_SLUGS.map((slug) => ({ locale: LANDING_LOCALE, slug }));
 

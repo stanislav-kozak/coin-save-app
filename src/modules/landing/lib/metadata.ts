@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { BRAND_NAME } from '@/shared/constants/site';
 import { LANDING_LOCALE } from '@/shared/lib/route-access';
 import type { FeatureSlug } from './content';
 
@@ -10,7 +11,7 @@ function page(path: string, title: string, description: string): Metadata {
     alternates: { canonical: path },
     openGraph: {
       type: 'website',
-      siteName: 'CoinSave',
+      siteName: BRAND_NAME,
       locale: 'en_US',
       url: path,
       title,

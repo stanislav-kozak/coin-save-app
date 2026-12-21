@@ -847,13 +847,13 @@
   },
   "landing": {
     "meta": {
-      "title": "CoinSave — Free Shared Family Budget & Expense Tracker",
+      "title": "CoinSaveKeeper — Free Shared Family Budget & Expense Tracker",
       "description": "The free family budget app: everyone logs expenses from their phone and the budget updates for all in real time. Category limits, analytics, any currency.",
-      "ogAlt": "CoinSave — your family's money, finally on the same page"
+      "ogAlt": "CoinSaveKeeper — your family's money, finally on the same page"
     },
     "nav": {
       "label": "Main",
-      "home": "CoinSave home",
+      "home": "CoinSaveKeeper home",
       "login": "Log in",
       "start": "Start free",
       "pages": {
@@ -870,12 +870,12 @@
       "eyebrow": "Free family budget app",
       "title": "Your family's money,",
       "titleAccent": "finally on the same page",
-      "lead": "CoinSave is the free shared expense tracker for couples and families. Everyone logs spending from their own phone, and the budget updates for all of you in a second.",
+      "lead": "CoinSaveKeeper is the free shared expense tracker for couples and families. Everyone logs spending from their own phone, and the budget updates for all of you in a second.",
       "cta": "Start your family budget",
       "secondary": "See how it works",
       "note": "Free · No bank login · Installs on any phone",
-      "desktopAlt": "CoinSave dashboard on a laptop: December spending of ₴17,289 against ₴19,500 in limits, three wallets and six category cards with progress bars",
-      "phoneAlt": "CoinSave on a phone: the month's spending, wallets as circles and category tiles that fill up as money is spent"
+      "desktopAlt": "CoinSaveKeeper dashboard on a laptop: December spending of ₴17,289 against ₴19,500 in limits, three wallets and six category cards with progress bars",
+      "phoneAlt": "CoinSaveKeeper on a phone: the month's spending, wallets as circles and category tiles that fill up as money is spent"
     },
     "proof": {
       "drag": "3-second logging",
@@ -890,7 +890,7 @@
       "p1": "Works with a finger on the phone and a mouse on a computer",
       "p2": "The tile fills up as you spend, so everyone sees what's left",
       "p3": "Prefer buttons? The big + is always one tap away",
-      "caption": "A real recording of CoinSave on a phone",
+      "caption": "A real recording of CoinSaveKeeper on a phone",
       "videoLabel": "Video: dragging the Monobank wallet onto the Groceries tile opens a New expense form, and 640 is typed in"
     },
     "together": {
@@ -902,33 +902,33 @@
       "p3": "Updates live on every phone and computer",
       "p4": "Keep separate spaces for family, personal money or a trip",
       "link": "How shared budgets work",
-      "membersAlt": "The Members card of a CoinSave space: Olena Kovalenko as owner, Mark Kovalenko as member, and a field to invite someone by email",
-      "phoneAlt": "CoinSave on a phone: category tiles and the latest transactions of the family space"
+      "membersAlt": "The Members card of a CoinSaveKeeper space: Olena Kovalenko as owner, Mark Kovalenko as member, and a field to invite someone by email",
+      "phoneAlt": "CoinSaveKeeper on a phone: category tiles and the latest transactions of the family space"
     },
     "analytics": {
       "eyebrow": "Spending analytics",
       "title": "See where the money went — at a glance",
-      "lead": "Pick a week, month, quarter or year and CoinSave does the maths: what you spent, what came in, how it compares with last time and which categories took the most.",
+      "lead": "Pick a week, month, quarter or year and CoinSaveKeeper does the maths: what you spent, what came in, how it compares with last time and which categories took the most.",
       "p1": "Compare with the previous period, in per cent",
       "p2": "Split by category, with every limit on one screen",
       "p3": "Filter by wallet — just the card, just the cash",
       "p4": "Export to CSV whenever you want the raw numbers",
       "link": "Explore spending analytics",
-      "alt": "CoinSave analytics for December 2026: expenses ₴17,289, 8% less than last month, incomes ₴77,000, the split by category and each category's limit"
+      "alt": "CoinSaveKeeper analytics for December 2026: expenses ₴17,289, 8% less than last month, incomes ₴77,000, the split by category and each category's limit"
     },
     "limits": {
       "eyebrow": "Monthly limits",
       "title": "Know you're close before the month runs out",
       "lead": "Give any category a monthly limit. Its bar turns amber as you get close and red when you go over — so the talk happens before the overspend, not after it.",
       "link": "Set up budget limits",
-      "alt": "CoinSave category cards: Groceries at 77% of its ₴12,000 limit, Transport at 97% of ₴2,000 in amber, Restaurants and Entertainment under half"
+      "alt": "CoinSaveKeeper category cards: Groceries at 77% of its ₴12,000 limit, Transport at 97% of ₴2,000 in amber, Restaurants and Entertainment under half"
     },
     "currencies": {
       "eyebrow": "Any currency",
       "title": "Cards, cash and savings — in any currency",
       "lead": "Every wallet keeps its own currency — 13 are supported. Your totals, limits and charts are shown in the space's main currency, so the whole picture still adds up.",
       "link": "Budgeting in several currencies",
-      "alt": "CoinSave wallets: Monobank and Cash in hryvnias, Savings of $4,850 in US dollars, each in its own currency"
+      "alt": "CoinSaveKeeper wallets: Monobank and Cash in hryvnias, Savings of $4,850 in US dollars, each in its own currency"
     },
     "ai": {
       "eyebrow": "AI insights",
@@ -951,12 +951,12 @@
     "faq": {
       "title": "Questions families ask",
       "free": {
-        "q": "Is CoinSave really free?",
+        "q": "Is CoinSaveKeeper really free?",
         "a": "Yes. Creating an account, inviting your family and using every feature on this page costs nothing. The only optional extra is AI insights, which use your own AI provider key — any AI usage is billed by that provider, not by us."
       },
       "bank": {
         "q": "Do I need to connect my bank?",
-        "a": "No. CoinSave never asks for bank logins. You add expenses yourself — with one drag it takes a few seconds — so you decide exactly what the family sees."
+        "a": "No. CoinSaveKeeper never asks for bank logins. You add expenses yourself — with one drag it takes a few seconds — so you decide exactly what the family sees."
       },
       "members": {
         "q": "How many people can share one budget?",
@@ -964,7 +964,7 @@
       },
       "devices": {
         "q": "Does it work on iPhone and Android?",
-        "a": "Yes. CoinSave runs in any modern browser and installs to the home screen like an app on iPhone, Android and desktop. Everyone sees the same budget, live."
+        "a": "Yes. CoinSaveKeeper runs in any modern browser and installs to the home screen like an app on iPhone, Android and desktop. Everyone sees the same budget, live."
       },
       "separate": {
         "q": "Can I keep my personal money separate?",
@@ -976,7 +976,7 @@
       },
       "spreadsheet": {
         "q": "Why not just use a spreadsheet?",
-        "a": "A spreadsheet needs one person to keep it up to date. With CoinSave everyone adds their own spending from their phone in seconds, limits warn you on their own, and the charts build themselves."
+        "a": "A spreadsheet needs one person to keep it up to date. With CoinSaveKeeper everyone adds their own spending from their phone in seconds, limits warn you on their own, and the charts build themselves."
       },
       "data": {
         "q": "What happens to my data?",
@@ -991,11 +991,11 @@
     "footer": {
       "tagline": "The free shared budget for couples and families.",
       "features": "Features",
-      "company": "CoinSave",
+      "company": "CoinSaveKeeper",
       "privacy": "Privacy",
       "login": "Log in",
       "signup": "Sign up",
-      "copyright": "© {year} CoinSave"
+      "copyright": "© {year} CoinSaveKeeper"
     },
     "breadcrumb": {
       "home": "Home",
@@ -1004,11 +1004,11 @@
     "pages": {
       "shared-family-budget": {
         "nav": "Shared family budget",
-        "metaTitle": "Shared Family Budget App for Couples & Families | CoinSave",
+        "metaTitle": "Shared Family Budget App for Couples & Families | CoinSaveKeeper",
         "metaDescription": "Share one budget with your partner and family. Everyone logs expenses from their own phone and sees the same numbers live. Free, no bank login.",
         "eyebrow": "Shared budget",
         "title": "A shared family budget that everyone actually keeps up to date",
-        "lead": "Most family budgets fail for one reason: one person does all the tracking. CoinSave gives every member their own login on their own phone — and one budget you all see the same way.",
+        "lead": "Most family budgets fail for one reason: one person does all the tracking. CoinSaveKeeper gives every member their own login on their own phone — and one budget you all see the same way.",
         "b1Title": "One space, every member",
         "b1": "Create a space for your family and invite members by email. There's no limit on how many people join. Everyone can add, edit and delete expenses; the owner manages who's in.",
         "b2Title": "Live on every screen",
@@ -1022,11 +1022,11 @@
       },
       "spending-analytics": {
         "nav": "Spending analytics",
-        "metaTitle": "Family Spending Analytics & Expense Reports | CoinSave",
+        "metaTitle": "Family Spending Analytics & Expense Reports | CoinSaveKeeper",
         "metaDescription": "See where your family's money goes: spending by category, comparison with last month, limits, wallet filters and CSV export. Free expense tracker.",
         "eyebrow": "Spending analytics",
         "title": "Spending analytics that show where the family's money goes",
-        "lead": "No formulas and no pivot tables. Pick a period and CoinSave shows what you spent, what came in and what changed since last time.",
+        "lead": "No formulas and no pivot tables. Pick a period and CoinSaveKeeper shows what you spent, what came in and what changed since last time.",
         "b1Title": "Week, month, quarter or year",
         "b1": "Switch the period with one tap and step back through history. Totals for expenses, incomes and the balance come with the change from the previous period in per cent.",
         "b2Title": "Split by category",
@@ -1040,11 +1040,11 @@
       },
       "budget-limits": {
         "nav": "Budget limits",
-        "metaTitle": "Monthly Budget Limits by Category, With Early Warnings | CoinSave",
+        "metaTitle": "Monthly Budget Limits by Category, With Early Warnings | CoinSaveKeeper",
         "metaDescription": "Set monthly spending limits per category and see them fill up as the family spends. Amber when you're close, red when you're over. Free budget app.",
         "eyebrow": "Budget limits",
         "title": "Monthly budget limits by category — with an early warning",
-        "lead": "A limit is only useful if you notice it before the money is gone. In CoinSave every category shows its limit right where you log expenses.",
+        "lead": "A limit is only useful if you notice it before the money is gone. In CoinSaveKeeper every category shows its limit right where you log expenses.",
         "b1Title": "A limit per category",
         "b1": "Give Groceries, Restaurants or Transport a monthly limit — or leave a category without one. Each card shows what's spent and what's left.",
         "b2Title": "Amber before red",
@@ -1058,11 +1058,11 @@
       },
       "multi-currency": {
         "nav": "Multiple currencies",
-        "metaTitle": "Multi-Currency Budget & Expense Tracker for Families | CoinSave",
+        "metaTitle": "Multi-Currency Budget & Expense Tracker for Families | CoinSaveKeeper",
         "metaDescription": "Track wallets in dollars, euros, pounds and 10 more currencies in one family budget. Totals and analytics in your main currency. Free.",
         "eyebrow": "Multiple currencies",
         "title": "One budget for money in more than one currency",
-        "lead": "A card in one currency, savings in another, cash for a trip in a third — CoinSave keeps each wallet in its own currency and still adds the month up for you.",
+        "lead": "A card in one currency, savings in another, cash for a trip in a third — CoinSaveKeeper keeps each wallet in its own currency and still adds the month up for you.",
         "b1Title": "A currency per wallet",
         "b1": "Choose from 13 currencies, including USD, EUR, GBP, CAD, AUD, CHF, PLN and UAH. Each wallet shows its balance in its own currency.",
         "b2Title": "Totals in your main currency",
@@ -1076,14 +1076,14 @@
       }
     },
     "privacy": {
-      "metaTitle": "Privacy at a Glance | CoinSave",
-      "metaDescription": "How CoinSave treats your data: what we store, what we never ask for, and the promise that we never sell your data.",
+      "metaTitle": "Privacy at a Glance | CoinSaveKeeper",
+      "metaDescription": "How CoinSaveKeeper treats your data: what we store, what we never ask for, and the promise that we never sell your data.",
       "title": "Privacy at a glance",
-      "lead": "CoinSave is a budget, not a data business. Here is what that means in practice.",
+      "lead": "CoinSaveKeeper is a budget, not a data business. Here is what that means in practice.",
       "storeTitle": "What we store",
       "store": "Your name and email to sign you in, and the budget data you and your space members enter: wallets, categories, expenses, incomes and transfers.",
       "neverTitle": "What we never ask for",
-      "never": "Bank logins, card numbers or access to your bank account. Every amount in CoinSave is typed in by you.",
+      "never": "Bank logins, card numbers or access to your bank account. Every amount in CoinSaveKeeper is typed in by you.",
       "sellTitle": "We never sell your data",
       "sell": "Your data is used only to run your budget. It is not sold or shared with advertisers.",
       "cookiesTitle": "Cookies",

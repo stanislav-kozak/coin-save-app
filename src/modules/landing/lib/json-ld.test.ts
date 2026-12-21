@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { breadcrumbs, faqPage, serializeJsonLd, softwareApplication } from './json-ld';
+import { breadcrumbs, faqPage, serializeJsonLd, softwareApplication, webSite } from './json-ld';
 
 describe('json-ld', () => {
   it('describes the app as a free finance application', () => {
@@ -10,6 +10,19 @@ describe('json-ld', () => {
       offers: { price: '0' },
       url: 'https://app.coinsavekeeper.com/en',
     });
+  });
+
+  it('names the site CoinSaveKeeper, with the spellings people search for', () => {
+    const site = webSite();
+    expect(site).toMatchObject({
+      '@type': 'WebSite',
+      name: 'CoinSaveKeeper',
+      url: 'https://app.coinsavekeeper.com/en',
+    });
+    expect(site.alternateName).toEqual(
+      expect.arrayContaining(['CoinSave Keeper', 'Coin Save Keeper']),
+    );
+    expect(softwareApplication('x')).toMatchObject({ name: 'CoinSaveKeeper' });
   });
 
   it('turns questions into a FAQPage', () => {
