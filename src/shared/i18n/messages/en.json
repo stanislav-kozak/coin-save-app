@@ -60,7 +60,12 @@
     "TRANSFER_SAME_WALLET": "You can't transfer to the same wallet",
     "TRANSFER_AMOUNT_MISMATCH": "Both wallets use the same currency — the received amount must match",
     "TRANSFER_NOT_FOUND": "Transfer not found — it may have been deleted",
-    "EXPENSE_IS_TRANSFER": "This is a transfer — edit it in the transfer dialog"
+    "EXPENSE_IS_TRANSFER": "This is a transfer — edit it in the transfer dialog",
+    "AI_PROVIDER_NOT_CONFIGURED": "To use AI, add your own API key in your profile.",
+    "AI_INVALID_API_KEY": "The provider rejected the key. Check it or paste a new one.",
+    "AI_RATE_LIMITED": "The provider is limiting this key for now. Try again a bit later.",
+    "AI_PROVIDER_ERROR": "The AI provider isn't responding right now. Try again in a minute.",
+    "AI_PROVIDER_KEY_NOT_FOUND": "This key has already been removed."
   },
   "auth": {
     "brand": {
@@ -578,7 +583,8 @@
       "hint": "We'll email you a link to set a new password.",
       "changePassword": "Change password",
       "sent": "We sent a link to change your password to {email}"
-    }
+    },
+    "ai": "AI"
   },
   "toasts": {
     "expenseAdded": "Expense added",
@@ -783,5 +789,58 @@
       "health": "Health"
     },
     "dark": "Dark icon"
+  },
+  "ai": {
+    "providers": {
+      "ANTHROPIC": "Anthropic (Claude)",
+      "OPENAI": "OpenAI (ChatGPT)",
+      "GOOGLE": "Google (Gemini)",
+      "OLLAMA": "Local model"
+    },
+    "settings": {
+      "intro": "Add your own AI provider key: requests are billed to you directly by the provider. The key is stored encrypted and never shown anywhere.",
+      "privacy": "Only category totals and limits are sent to the model — no notes, members or individual entries.",
+      "whereToGet": "Where to get a key",
+      "keyLabel": "API key",
+      "modelLabel": "Model (optional)",
+      "chooseModel": "Choose a model",
+      "keyHint": "Key …{hint}",
+      "save": "Save",
+      "saving": "Saving…",
+      "test": "Check",
+      "testing": "Checking…",
+      "replace": "Replace",
+      "delete": "Remove",
+      "working": "The key works · answered in {duration}",
+      "deleteTitle": "Remove the {provider} key?",
+      "deleteText": "AI requests through this key will stop working. You can add it again any time.",
+      "keyRequired": "Paste your key",
+      "keyTooShort": "The key is too short — make sure you copied all of it",
+      "keyTooLong": "The key is too long — 512 characters at most",
+      "keySpaces": "A key can't contain spaces",
+      "modelTooLong": "100 characters at most",
+      "local": {
+        "title": "Free local model",
+        "available": "Available without a key · answers slower, up to 1.5 min",
+        "unavailable": "Not available on this server"
+      }
+    },
+    "insights": {
+      "button": "AI insights",
+      "title": "AI insights",
+      "close": "Close AI insights",
+      "idle": "AI will look at this period's spending and point out what's worth noticing.",
+      "analyze": "Analyze the period",
+      "loading": "Analyzing your spending…",
+      "slow": "The local model can take up to 1.5 min",
+      "refresh": "Refresh",
+      "retry": "Try again",
+      "noProvider": "To use AI, add your own API key.",
+      "addKey": "Add a key",
+      "replaceKey": "Replace the key",
+      "free": "free",
+      "privacy": "Only category totals are sent to the model — no notes, members or individual entries.",
+      "wholeSpace": "Insights cover the whole space, without the wallet filter."
+    }
   }
 }

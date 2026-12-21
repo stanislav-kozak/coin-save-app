@@ -24,4 +24,10 @@ describe('getErrorCode', () => {
       getErrorCode({ statusCode: 429, code: 'HTTP_ERROR', message: 'ThrottlerException' }),
     ).toBe('TOO_MANY_REQUESTS');
   });
+
+  it("keeps an AI provider's own rate limit apart from ours", () => {
+    expect(getErrorCode({ statusCode: 429, code: 'AI_RATE_LIMITED', message: 'x' })).toBe(
+      'AI_RATE_LIMITED',
+    );
+  });
 });
