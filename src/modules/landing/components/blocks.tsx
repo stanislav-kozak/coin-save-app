@@ -3,6 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { Link } from '@/shared/i18n/navigation';
 import { cn } from '@/shared/lib/utils';
 import { serializeJsonLd } from '../lib/json-ld';
+import { Reveal } from './reveal';
 
 export const CONTAINER = 'mx-auto w-full max-w-6xl px-4 md:px-8';
 
@@ -93,13 +94,20 @@ export function FeatureRow({
   return (
     <section aria-labelledby={id} className="py-16 md:py-24">
       <div className={cn(CONTAINER, 'grid items-center gap-10 md:grid-cols-2 md:gap-16')}>
-        <div className={cn('flex flex-col gap-4', reverse && 'md:order-2')}>
+        <Reveal className={cn('flex flex-col gap-4', reverse && 'md:order-2')}>
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionTitle id={id}>{title}</SectionTitle>
           <p className="text-body text-muted-foreground md:text-h2 md:font-normal">{lead}</p>
           {children && <div className="mt-2 flex flex-col gap-6">{children}</div>}
-        </div>
-        <div className={cn(reverse && 'md:order-1')}>{media}</div>
+        </Reveal>
+        {/* The picture slides in from its own side, a beat after the text. */}
+        <Reveal
+          from={reverse ? 'left' : 'right'}
+          delay={150}
+          className={cn(reverse && 'md:order-1')}
+        >
+          {media}
+        </Reveal>
       </div>
     </section>
   );
@@ -109,20 +117,19 @@ export function FeatureRow({
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="flex flex-col gap-3">
-      {items.map(({ q, a }) => (
-        <details
-          key={q}
-          className="group rounded-card border border-border bg-card px-5 shadow-card open:pb-5"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-body font-medium text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
-            {q}
-            <ChevronDown
-              aria-hidden
-              className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-            />
-          </summary>
-          <p className="text-body text-muted-foreground">{a}</p>
-        </details>
+      {items.map(({ q, a }, i) => (
+        <Reveal key={q} delay={Math.min(i, 5) * 60}>
+          <details className="group rounded-card border border-border bg-card px-5 shadow-card open:pb-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-body font-medium text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
+              {q}
+              <ChevronDown
+                aria-hidden
+                className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <p className="text-body text-muted-foreground">{a}</p>
+          </details>
+        </Reveal>
       ))}
     </div>
   );

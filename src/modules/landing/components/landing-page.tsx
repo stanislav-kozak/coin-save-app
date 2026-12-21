@@ -25,6 +25,7 @@ import {
 import { DragVideo } from './drag-video';
 import { BrowserFrame, PhoneFrame, PhoneShot } from './frames';
 import { MarketingShell } from './marketing-shell';
+import { Reveal } from './reveal';
 
 /** The public home for guests (`/en`): variant B «Family story», with real captures of the app. */
 export function LandingPage() {
@@ -89,10 +90,15 @@ export function LandingPage() {
               [Globe, 'currencies'],
               [Smartphone, 'install'],
             ] as const
-          ).map(([Icon, key]) => (
-            <li key={key} className="flex items-center gap-3 text-body font-medium text-foreground">
-              <Icon aria-hidden className="size-5 shrink-0 text-primary-text" />
-              {t(`proof.${key}`)}
+          ).map(([Icon, key], i) => (
+            <li key={key}>
+              <Reveal
+                delay={i * 80}
+                className="flex items-center gap-3 text-body font-medium text-foreground"
+              >
+                <Icon aria-hidden className="size-5 shrink-0 text-primary-text" />
+                {t(`proof.${key}`)}
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -222,14 +228,18 @@ export function LandingPage() {
             'grid gap-8 rounded-card md:grid-cols-2 md:items-center md:gap-16',
           )}
         >
-          <div className="flex flex-col gap-4">
+          <Reveal className="flex flex-col gap-4">
             <Eyebrow>{t('ai.eyebrow')}</Eyebrow>
             <SectionTitle id="ai-title">{t('ai.title')}</SectionTitle>
             <p className="text-body text-muted-foreground md:text-h2 md:font-normal">
               {t('ai.lead')}
             </p>
-          </div>
-          <div className="flex flex-col gap-5 rounded-card border border-border bg-card p-6 shadow-card md:p-8">
+          </Reveal>
+          <Reveal
+            from="right"
+            delay={150}
+            className="flex flex-col gap-5 rounded-card border border-border bg-card p-6 shadow-card md:p-8"
+          >
             <span
               aria-hidden
               className="flex size-12 items-center justify-center rounded-full bg-palette-violet text-glyph-light"
@@ -237,23 +247,25 @@ export function LandingPage() {
               <Sparkles className="size-6" />
             </span>
             <CheckList items={[t('ai.p1'), t('ai.p2'), t('ai.p3')]} />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Promises */}
       <section aria-labelledby="trust-title" className="border-y border-border bg-card py-16">
         <div className={cn(CONTAINER, 'flex flex-col gap-10')}>
-          <SectionTitle id="trust-title">{t('trust.title')}</SectionTitle>
-          <ul className="grid gap-8 md:grid-cols-3">
+          <Reveal>
+            <SectionTitle id="trust-title">{t('trust.title')}</SectionTitle>
+          </Reveal>
+          <div className="grid gap-8 md:grid-cols-3">
             {(
               [
                 [Gift, 'free', 'bg-palette-emerald'],
                 [Smartphone, 'install', 'bg-palette-blue'],
                 [ShieldCheck, 'data', 'bg-palette-amber'],
               ] as const
-            ).map(([Icon, key, bg]) => (
-              <li key={key} className="flex flex-col gap-3">
+            ).map(([Icon, key, bg], i) => (
+              <Reveal key={key} delay={i * 120} className="flex flex-col gap-3">
                 <span
                   aria-hidden
                   className={cn(
@@ -266,15 +278,17 @@ export function LandingPage() {
                 <h3 className="text-h2 text-foreground">{t(`trust.${key}Title`)}</h3>
                 <p className="text-body text-muted-foreground">{t(`trust.${key}`)}</p>
                 {key === 'data' && <TextLink href="/privacy">{t('trust.privacyLink')}</TextLink>}
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
       <section aria-labelledby="faq-title" className="py-16 md:py-24">
         <div className={cn(CONTAINER, 'grid gap-8 md:grid-cols-3 md:gap-16')}>
-          <SectionTitle id="faq-title">{t('faq.title')}</SectionTitle>
+          <Reveal>
+            <SectionTitle id="faq-title">{t('faq.title')}</SectionTitle>
+          </Reveal>
           <div className="md:col-span-2">
             <Faq items={faq} />
           </div>
@@ -290,13 +304,13 @@ export function FinalCta() {
   const t = useTranslations('landing.final');
   return (
     <section aria-labelledby="final-title" className="px-4 pb-16 md:px-8 md:pb-24">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 rounded-card bg-glyph-dark px-6 dark:bg-card dark:ring-1 dark:ring-border py-14 text-center shadow-modal md:py-20">
+      <Reveal className="mx-auto flex max-w-6xl flex-col items-center gap-5 rounded-card bg-glyph-dark px-6 py-14 text-center shadow-modal md:py-20 dark:bg-card dark:ring-1 dark:ring-border">
         <h2 id="final-title" className="text-display text-balance text-glyph-light md:text-hero">
           {t('title')}
         </h2>
         <p className="text-body text-glyph-light/80 md:text-h2 md:font-normal">{t('lead')}</p>
         <CtaLink href="/signup">{t('cta')}</CtaLink>
-      </div>
+      </Reveal>
     </section>
   );
 }

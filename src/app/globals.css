@@ -336,3 +336,23 @@
 @utility pb-nav {
   padding-bottom: calc(--spacing(24) + env(safe-area-inset-bottom));
 }
+
+/* Marketing pages: content rises into view once as the page scrolls (Reveal + REVEAL_SCRIPT in
+   modules/landing). The script adds `html.reveal` only with motion allowed, so without it — no
+   JavaScript, reduced motion — nothing is ever hidden. */
+html.reveal [data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.reveal [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  translate: 0 32px;
+}
+html.reveal [data-reveal='left']:not([data-shown]) {
+  translate: -56px 0;
+}
+html.reveal [data-reveal='right']:not([data-shown]) {
+  translate: 56px 0;
+}

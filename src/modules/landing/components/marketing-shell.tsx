@@ -22,7 +22,8 @@ export function MarketingShell({
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <MarketingHeader current={current} />
-      <main id="main" className="flex-1">
+      {/* clip: pictures sliding in from a side must not widen the page on phones. */}
+      <main id="main" className="flex-1 overflow-x-clip">
         {children}
       </main>
       <MarketingFooter />

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
-import { MarketingProviders } from '@/modules/landing';
+import { MarketingProviders, REVEAL_SCRIPT } from '@/modules/landing';
 import { SITE_URL } from '@/shared/constants/site';
 import { cn } from '@/shared/lib/utils';
 import { LANDING_LOCALE } from '@/shared/lib/route-access';
@@ -51,6 +51,10 @@ export default async function MarketingLayout({ children, params }: LayoutProps<
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
+      <head>
+        {/* Before the body is parsed, so content waiting to be revealed never flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
+      </head>
       <body>
         <NextIntlClientProvider messages={clientMessages}>
           <MarketingProviders>{children}</MarketingProviders>
