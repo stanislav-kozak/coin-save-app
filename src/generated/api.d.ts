@@ -383,6 +383,26 @@ export interface paths {
         patch: operations["WalletsController_update"];
         trace?: never;
     };
+    "/api/spaces/{spaceId}/wallets/{walletId}/adjust-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set the current balance
+         * @description Adds one ADJUSTMENT transaction for the difference, dated now; nothing when the balance already matches. Past periods keep their balances, unlike changing initialBalance.
+         */
+        post: operations["WalletsController_adjustBalance"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/spaces/{spaceId}/wallets/{walletId}/archive": {
         parameters: {
             query?: never;
@@ -853,7 +873,7 @@ export interface components {
          * @description Stable machine-readable code; localize on the client
          * @enum {string}
          */
-        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_MODEL_NOT_FOUND" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "AI_CONVERSATION_NOT_FOUND" | "AI_ACTION_NOT_FOUND" | "AI_ACTION_ALREADY_APPLIED" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
+        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "EXPENSE_IS_ADJUSTMENT" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_MODEL_NOT_FOUND" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "AI_CONVERSATION_NOT_FOUND" | "AI_ACTION_NOT_FOUND" | "AI_ACTION_ALREADY_APPLIED" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
         ErrorResponseDto: {
             /** @example 404 */
             statusCode: number;
@@ -1108,6 +1128,14 @@ export interface components {
             currency?: components["schemas"]["Currency"];
             name?: string;
         };
+        AdjustBalanceDto: {
+            /**
+             * @description The balance the wallet should have now, in its currency. Up to 4 decimal places; may be negative
+             * @example 1250.5
+             */
+            targetBalance: number;
+            note?: string;
+        };
         CreateCategoryDto: {
             /**
              * @description Emoji or icon id
@@ -1181,20 +1209,20 @@ export interface components {
             note?: string;
         };
         /**
-         * @description TRANSFER moves money between two wallets: not an expense or income, excluded from totals, categories and budgets
+         * @description TRANSFER moves money between two wallets: not an expense or income, excluded from totals, categories and budgets. ADJUSTMENT corrects a wallet balance: signed amount (negative lowers it), no category, excluded from totals the same way; it can be deleted but not edited
          * @enum {string}
          */
-        TransactionType: "EXPENSE" | "INCOME" | "TRANSFER";
+        TransactionType: "EXPENSE" | "INCOME" | "TRANSFER" | "ADJUSTMENT";
         ExpenseResponseDto: {
             id: string;
             spaceId: string;
             walletId: string;
             categoryId: string | null;
-            /** @description TRANSFER moves money between two wallets: not an expense or income, excluded from totals, categories and budgets */
+            /** @description TRANSFER moves money between two wallets: not an expense or income, excluded from totals, categories and budgets. ADJUSTMENT corrects a wallet balance: signed amount (negative lowers it), no category, excluded from totals the same way; it can be deleted but not edited */
             type: components["schemas"]["TransactionType"];
             /**
              * Format: decimal
-             * @description In walletCurrency
+             * @description In walletCurrency; negative only for an ADJUSTMENT
              * @example 1250.5
              */
             amount: string;
@@ -1419,7 +1447,7 @@ export interface components {
             /** @description TRANSFER only: destination wallet currency */
             toWalletCurrency: string | null;
             categoryId: string | null;
-            /** @description Empty for a TRANSFER */
+            /** @description Empty for a TRANSFER or an ADJUSTMENT */
             categoryName: string;
             createdById: string;
             createdByName: string;
@@ -2973,6 +3001,86 @@ export interface operations {
             };
         };
     };
+    WalletsController_adjustBalance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                walletId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdjustBalanceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletResponseDto"];
+                };
+            };
+            /** @description Codes: VALIDATION_ERROR */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: WALLET_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: WALLET_ARCHIVED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: CURRENCY_API_UNAVAILABLE */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
     WalletsController_archive: {
         parameters: {
             query?: never;
@@ -3509,7 +3617,7 @@ export interface operations {
                 tz?: string;
                 walletId?: string;
                 categoryId?: string;
-                type?: "EXPENSE" | "INCOME" | "TRANSFER";
+                type?: "EXPENSE" | "INCOME" | "TRANSFER" | "ADJUSTMENT";
                 from?: string;
                 to?: string;
             };
@@ -3787,7 +3895,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponseDto"];
                 };
             };
-            /** @description Codes: WALLET_ARCHIVED, CATEGORY_ARCHIVED, EXPENSE_IS_TRANSFER */
+            /** @description Codes: WALLET_ARCHIVED, CATEGORY_ARCHIVED, EXPENSE_IS_TRANSFER, EXPENSE_IS_ADJUSTMENT */
             409: {
                 headers: {
                     [name: string]: unknown;
