@@ -6,8 +6,13 @@ import { WalletDialog } from './wallet-dialog';
 
 const patch = vi.fn();
 const get = vi.fn();
+const post = vi.fn();
 vi.mock('@/shared/lib/api-client', () => ({
-  api: { PATCH: (...a: unknown[]) => patch(...a), GET: (...a: unknown[]) => get(...a) },
+  api: {
+    PATCH: (...a: unknown[]) => patch(...a),
+    GET: (...a: unknown[]) => get(...a),
+    POST: (...a: unknown[]) => post(...a),
+  },
 }));
 const notify = vi.fn();
 vi.mock('@/shared/ui/toaster', () => ({ notify: (...a: unknown[]) => notify(...a) }));
@@ -26,6 +31,7 @@ const mono = {
 
 beforeEach(() => {
   patch.mockReset();
+  post.mockReset();
   get.mockReset();
   get.mockImplementation(async (path: string) =>
     path === '/api/currencies/rate'
@@ -254,5 +260,49 @@ describe('WalletDialog', () => {
   it('has nothing to darken on a color-only circle', () => {
     renderWithProviders(<WalletDialog spaceId="sp1" wallet={mono} open onOpenChange={vi.fn()} />);
     expect(screen.getByRole('switch', { name: 'Темна іконка' })).toBeDisabled();
+  });
+
+  it('sets the current balance as an adjustment, showing the difference first', async () => {
+    post.mockResolvedValue({ data: { ...mono, balance: '1250.5' } });
+    const onOpenChange = vi.fn();
+    const { queryClient } = renderDialog(onOpenChange);
+    const invalidate = vi.spyOn(queryClient, 'invalidateQueries');
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Встановити баланс' }));
+    const target = screen.getByLabelText('Фактичний баланс');
+    expect(target).toHaveValue('1000');
+    // Unchanged: nothing to record yet.
+    expect(screen.getByText('Баланс уже такий, нічого не зміниться')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Встановити баланс' })).toBeDisabled();
+    await user.clear(target);
+    await user.type(target, '1 250,50');
+    expect(screen.getByText(/Коригування: \+250,50\s₴/)).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Нотатка'), 'Звірка');
+    await user.click(screen.getByRole('button', { name: 'Встановити баланс' }));
+    await vi.waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+    expect(post).toHaveBeenCalledWith('/api/spaces/{spaceId}/wallets/{walletId}/adjust-balance', {
+      params: { path: { spaceId: 'sp1', walletId: 'w1' } },
+      body: { targetBalance: 1250.5, note: 'Звірка' },
+    });
+    expect(notify).toHaveBeenCalledWith('Баланс оновлено');
+    for (const name of ['wallets', 'expenses', 'analytics']) {
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: [name, 'sp1'] });
+    }
+  });
+
+  it('accepts a negative balance and asks for one when the field is empty', async () => {
+    renderDialog();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Встановити баланс' }));
+    const target = screen.getByLabelText('Фактичний баланс');
+    await user.clear(target);
+    await user.click(screen.getByRole('button', { name: 'Встановити баланс' }));
+    expect(await screen.findByText('Вкажіть баланс')).toBeInTheDocument();
+    expect(post).not.toHaveBeenCalled();
+    await user.type(target, '-200');
+    expect(screen.getByText(/Коригування: [-−]1\s?200,00\s₴/)).toBeInTheDocument();
+    // Cancel goes back to the wallet form.
+    await user.click(screen.getByRole('button', { name: 'Скасувати' }));
+    expect(screen.getByLabelText('Назва')).toHaveValue('Mono');
   });
 });

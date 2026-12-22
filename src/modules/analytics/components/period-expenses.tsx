@@ -5,12 +5,14 @@ import { useState } from 'react';
 import type { components } from '@/generated/api';
 import { useCategories } from '@/modules/categories';
 import {
+  AdjustmentDialog,
   ExpenseEditDialog,
   ExpenseRow,
   groupByDay,
   TransferDialog,
   type EditableExpense,
   type EditableTransfer,
+  type ViewableAdjustment,
 } from '@/modules/expenses';
 
 type Item = components['schemas']['AnalyticsExpenseItemDto'];
@@ -27,6 +29,9 @@ export function PeriodExpenses({ spaceId, items }: { spaceId: string; items: Ite
   const groups = groupByDay(items, now);
   const [editing, setEditing] = useState<EditableExpense | null>(null);
   const [editingTransfer, setEditingTransfer] = useState<EditableTransfer | null>(null);
+  const [viewing, setViewing] = useState<(ViewableAdjustment & { walletName: string }) | null>(
+    null,
+  );
 
   return (
     <section aria-labelledby="period-list-title" className="flex flex-col gap-3">
@@ -52,6 +57,13 @@ export function PeriodExpenses({ spaceId, items }: { spaceId: string; items: Ite
                     transfer={{ from: e.walletName, to: e.toWalletName ?? '' }}
                     onOpen={() => setEditingTransfer(e)}
                   />
+                ) : e.type === 'ADJUSTMENT' ? (
+                  <ExpenseRow
+                    key={e.id}
+                    expense={e}
+                    wallet={e.walletName}
+                    onOpen={() => setViewing(e)}
+                  />
                 ) : (
                   <ExpenseRow
                     key={e.id}
@@ -73,6 +85,15 @@ export function PeriodExpenses({ spaceId, items }: { spaceId: string; items: Ite
           transfer={editingTransfer}
           open
           onOpenChange={(open) => !open && setEditingTransfer(null)}
+        />
+      ) : null}
+      {viewing ? (
+        <AdjustmentDialog
+          key={viewing.id}
+          spaceId={spaceId}
+          adjustment={viewing}
+          wallet={viewing.walletName}
+          onClose={() => setViewing(null)}
         />
       ) : null}
       {editing ? (

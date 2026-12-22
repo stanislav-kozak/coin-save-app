@@ -69,7 +69,8 @@
     "AI_MODEL_NOT_FOUND": "The provider couldn't find this model. Choose another one in your profile.",
     "AI_CONVERSATION_NOT_FOUND": "Chat not found — it may have been deleted.",
     "AI_ACTION_ALREADY_APPLIED": "This suggestion is already applied.",
-    "AI_ACTION_NOT_FOUND": "This suggestion is gone."
+    "AI_ACTION_NOT_FOUND": "This suggestion is gone.",
+    "EXPENSE_IS_ADJUSTMENT": "A balance adjustment can’t be edited, only deleted"
   },
   "auth": {
     "brand": {
@@ -601,7 +602,8 @@
     "walletSaved": "Wallet saved",
     "categorySaved": "Category saved",
     "recurringSaved": "Recurring payment saved",
-    "transferSaved": "Transfer saved"
+    "transferSaved": "Transfer saved",
+    "balanceSet": "Balance updated"
   },
   "calendar": {
     "next": "Next month",
@@ -1137,5 +1139,26 @@
     "accept": "Accept",
     "decline": "Decline",
     "settings": "Cookie settings"
+  },
+  "adjustments": {
+    "row": "Balance adjustment",
+    "title": "Balance adjustment",
+    "details": "{amount} · {wallet} · {date}",
+    "explain": "An adjustment can’t be edited, only deleted. The wallet balance then goes back to what it was.",
+    "delete": "Delete adjustment",
+    "set": "Set balance",
+    "current": "The wallet shows {balance}. Enter what’s really there and we’ll record the difference as a separate adjustment. Past periods stay as they are.",
+    "target": "Actual balance",
+    "note": "Note",
+    "difference": "Adjustment: {amount}",
+    "same": "The balance already matches, nothing will change",
+    "submit": "Set balance",
+    "cancel": "Cancel",
+    "validation": {
+      "targetRequired": "Enter the balance",
+      "amountInvalid": "Enter an amount, e.g. 1250.50",
+      "amountTooLarge": "That’s too much even for us — check the amount",
+      "noteTooLong": "500 characters at most"
+    }
   }
 }

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/shared/lib/api-client';
-import type { CreateWalletValues, UpdateWalletValues } from '../schemas';
+import type { AdjustBalanceValues, CreateWalletValues, UpdateWalletValues } from '../schemas';
 
 /** Active wallets by default; `includeArchived` (settings) also lists archived ones to restore. */
 export function useWallets(spaceId: string, { includeArchived = false } = {}) {
@@ -90,5 +90,26 @@ export function useUnarchiveWallet(spaceId: string) {
       return data;
     },
     onSuccess: invalidate,
+  });
+}
+
+/** Sets the current balance: one ADJUSTMENT record for the difference, shown in the lists. */
+export function useAdjustBalance(spaceId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, body }: { id: string; body: AdjustBalanceValues }) => {
+      const { data, error } = await api.POST(
+        '/api/spaces/{spaceId}/wallets/{walletId}/adjust-balance',
+        { params: { path: { spaceId, walletId: id } }, body },
+      );
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () =>
+      Promise.all(
+        ['wallets', 'expenses', 'analytics'].map((name) =>
+          queryClient.invalidateQueries({ queryKey: [name, spaceId] }),
+        ),
+      ),
   });
 }
