@@ -954,7 +954,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Confirm a proposed change (SET_BALANCE, ADD_INCOME) */
+        /** Confirm a proposed change (SET_BALANCE, ADD_INCOME, ADD_EXPENSE from a photo, DELETE_CATEGORY, SET_SPACE_CURRENCY) */
         post: operations["AiAssistantController_apply"];
         delete?: never;
         options?: never;
@@ -1058,7 +1058,7 @@ export interface components {
          * @description Stable machine-readable code; localize on the client
          * @enum {string}
          */
-        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "EXPENSE_IS_ADJUSTMENT" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_MODEL_NOT_FOUND" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "AI_CONVERSATION_NOT_FOUND" | "AI_ACTION_NOT_FOUND" | "AI_ACTION_ALREADY_APPLIED" | "AI_PROVIDER_TOOLS_UNSUPPORTED" | "OAUTH_REQUEST_NOT_FOUND" | "OAUTH_GRANT_NOT_FOUND" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
+        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "EXPENSE_IS_ADJUSTMENT" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_MODEL_NOT_FOUND" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "AI_CONVERSATION_NOT_FOUND" | "AI_ACTION_NOT_FOUND" | "AI_ACTION_ALREADY_APPLIED" | "AI_PROVIDER_TOOLS_UNSUPPORTED" | "AI_IMAGE_UNSUPPORTED" | "OAUTH_REQUEST_NOT_FOUND" | "OAUTH_GRANT_NOT_FOUND" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
         ErrorResponseDto: {
             /** @example 404 */
             statusCode: number;
@@ -1781,7 +1781,7 @@ export interface components {
             delta: string;
         };
         /** @enum {string} */
-        AiActionType: "SET_LIMIT" | "SPLIT_CATEGORY" | "CREATE_CATEGORY" | "CREATE_WALLET" | "CREATE_RECURRING" | "SET_BALANCE" | "ADD_INCOME" | "ARCHIVE_CATEGORY" | "UNARCHIVE_CATEGORY" | "DELETE_CATEGORY" | "RENAME_SPACE" | "SET_SPACE_CURRENCY";
+        AiActionType: "SET_LIMIT" | "SPLIT_CATEGORY" | "CREATE_CATEGORY" | "CREATE_WALLET" | "CREATE_RECURRING" | "SET_BALANCE" | "ADD_INCOME" | "ARCHIVE_CATEGORY" | "UNARCHIVE_CATEGORY" | "DELETE_CATEGORY" | "RENAME_SPACE" | "SET_SPACE_CURRENCY" | "ADD_EXPENSE";
         /** @enum {string} */
         AiActionStatus: "PENDING" | "APPLIED";
         AiSplitPartDto: {
@@ -1872,6 +1872,18 @@ export interface components {
             /** @description Omit to use the key saved last, or the free local model when there is none */
             provider?: components["schemas"]["AiProvider"];
         };
+        AiAssistantMessageRequestDto: {
+            /** @description The request; may be empty only when images are attached */
+            content?: string;
+            /**
+             * @description IANA time zone for day boundaries of from/to (the browser's zone). Defaults to Europe/Kyiv.
+             * @default Europe/Kyiv
+             * @example Europe/Kyiv
+             */
+            tz: string;
+            /** @description Omit to use the key saved last. The local model (OLLAMA) cannot use tools: AI_PROVIDER_TOOLS_UNSUPPORTED */
+            provider?: components["schemas"]["AiProvider"];
+        };
         AiAssistantActionDto: {
             id: string;
             type: components["schemas"]["AiActionType"];
@@ -1880,6 +1892,8 @@ export interface components {
             walletId: string | null;
             /** @description The category acted on or created; null once deleted */
             categoryId: string | null;
+            /** @description ADD_EXPENSE/ADD_INCOME: the transaction recorded; null while proposed and once it is deleted */
+            expenseId: string | null;
             /** @description CREATE_RECURRING: the payment created */
             recurringId: string | null;
             /** @description CREATE_*: name of what was created */
@@ -1888,7 +1902,7 @@ export interface components {
             categoryName: string | null;
             /**
              * Format: decimal
-             * @description SET_LIMIT/CREATE_CATEGORY: limit; CREATE_WALLET: initial balance; SET_BALANCE: target balance; ADD_INCOME/CREATE_RECURRING: amount
+             * @description SET_LIMIT/CREATE_CATEGORY: limit; CREATE_WALLET: initial balance; SET_BALANCE: target balance; ADD_INCOME/ADD_EXPENSE/CREATE_RECURRING: amount
              * @example 1250.5
              */
             amount: string | null;
@@ -1901,14 +1915,14 @@ export interface components {
             /** @example UAH */
             currency: string | null;
             /**
-             * @description ADD_INCOME: day received; CREATE_RECURRING: start date
+             * @description ADD_INCOME/ADD_EXPENSE: the day; CREATE_RECURRING: start date
              * @example 2026-12-22
              */
             date: string | null;
             /** @description CREATE_RECURRING */
             dayOfMonth: number | null;
             /**
-             * @description CREATE_RECURRING: expense or income; ADD_INCOME: INCOME
+             * @description CREATE_RECURRING: expense or income; ADD_INCOME: INCOME; ADD_EXPENSE: EXPENSE
              * @enum {string|null}
              */
             transactionType: "EXPENSE" | "INCOME" | null;
@@ -1918,11 +1932,14 @@ export interface components {
             recurringCount: number | null;
             /** @description RENAME_SPACE: the name before (the new one is in name); SET_SPACE_CURRENCY: the currency before (the new one is in currency) */
             previousValue: string | null;
+            /** @description ADD_EXPENSE/ADD_INCOME: the note recorded with it */
+            note: string | null;
             /** Format: date-time */
             appliedAt: string | null;
         };
-        AiAssistantMessageRequestDto: {
-            content: string;
+        AiAssistantMessageFormDto: {
+            /** @description The request; may be empty only when images are attached */
+            content?: string;
             /**
              * @description IANA time zone for day boundaries of from/to (the browser's zone). Defaults to Europe/Kyiv.
              * @default Europe/Kyiv
@@ -1931,6 +1948,8 @@ export interface components {
             tz: string;
             /** @description Omit to use the key saved last. The local model (OLLAMA) cannot use tools: AI_PROVIDER_TOOLS_UNSUPPORTED */
             provider?: components["schemas"]["AiProvider"];
+            /** @description JPEG, PNG, WebP or GIF, at most 5 MB each (convert HEIC to JPEG first). Sent to the model only, never stored. Expenses read from them come as cards to confirm. */
+            images?: string[];
         };
         AiAssistantConversationDto: {
             id: string;
@@ -1948,6 +1967,8 @@ export interface components {
             role: components["schemas"]["AiMessageRole"];
             /** @description Plain text */
             content: string;
+            /** @description USER: photos that were attached (not kept, so not shown) */
+            imageCount: number;
             actions: components["schemas"]["AiAssistantActionDto"][];
             /** Format: date-time */
             createdAt: string;
@@ -5651,7 +5672,8 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AiAssistantMessageRequestDto"];
+                "application/json": components["schemas"]["AiAssistantMessageFormDto"];
+                "multipart/form-data": components["schemas"]["AiAssistantMessageFormDto"];
             };
         };
         responses: {
@@ -5664,7 +5686,7 @@ export interface operations {
                     "text/event-stream": string;
                 };
             };
-            /** @description Codes: VALIDATION_ERROR, AI_PROVIDER_NOT_CONFIGURED, AI_PROVIDER_KEY_NOT_FOUND, AI_PROVIDER_TOOLS_UNSUPPORTED */
+            /** @description Codes: VALIDATION_ERROR, AI_PROVIDER_NOT_CONFIGURED, AI_PROVIDER_KEY_NOT_FOUND, AI_PROVIDER_TOOLS_UNSUPPORTED, AI_IMAGE_UNSUPPORTED */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -5689,6 +5711,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
                 };
             };
         };
@@ -5801,7 +5832,8 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AiAssistantMessageRequestDto"];
+                "application/json": components["schemas"]["AiAssistantMessageFormDto"];
+                "multipart/form-data": components["schemas"]["AiAssistantMessageFormDto"];
             };
         };
         responses: {
@@ -5814,7 +5846,7 @@ export interface operations {
                     "text/event-stream": string;
                 };
             };
-            /** @description Codes: VALIDATION_ERROR, AI_PROVIDER_NOT_CONFIGURED, AI_PROVIDER_KEY_NOT_FOUND, AI_PROVIDER_TOOLS_UNSUPPORTED */
+            /** @description Codes: VALIDATION_ERROR, AI_PROVIDER_NOT_CONFIGURED, AI_PROVIDER_KEY_NOT_FOUND, AI_PROVIDER_TOOLS_UNSUPPORTED, AI_IMAGE_UNSUPPORTED */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -5843,6 +5875,15 @@ export interface operations {
             };
             /** @description Codes: AI_CONVERSATION_NOT_FOUND */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            413: {
                 headers: {
                     [name: string]: unknown;
                 };

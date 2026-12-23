@@ -27,6 +27,8 @@ const base: AssistantAction = {
   transactionCount: null,
   recurringCount: null,
   previousValue: null,
+  note: null,
+  expenseId: null,
   appliedAt: '2026-12-23T10:00:00Z',
 };
 const act = (id: string, extra: Partial<AssistantAction>) => ({ ...base, id, ...extra });
@@ -185,5 +187,53 @@ describe('AssistantActions', () => {
     render([act('u1', { type: 'SPLIT_CATEGORY', status: 'PENDING', appliedAt: null })]);
     expect(screen.queryByText('Зроблено:', { exact: false })).toBeNull();
     expect(screen.getByRole('button', { name: 'Підтвердити' })).toBeInTheDocument();
+  });
+  it('records a typed expense as done, and a receipt expense as a card with its note and day', () => {
+    vi.setSystemTime(new Date(2026, 11, 23, 12));
+    render([
+      act('e1', {
+        type: 'ADD_EXPENSE',
+        amount: '85',
+        categoryName: 'Кафе',
+        walletName: 'Mono',
+        date: '2026-12-23',
+        transactionType: 'EXPENSE',
+      }),
+      act('e2', {
+        type: 'ADD_EXPENSE',
+        status: 'PENDING',
+        amount: '412.5',
+        categoryName: 'Продукти',
+        walletName: 'Mono',
+        date: '2026-12-21',
+        note: 'Сільпо: молоко, хліб',
+        transactionType: 'EXPENSE',
+        appliedAt: null,
+      }),
+      act('e3', { type: 'ADD_EXPENSE', amount: '40', walletName: 'Готівка', date: '2026-12-23' }),
+    ]);
+    expect(screen.getByText(/^Витрата 85\s₴ · «Кафе» · «Mono»$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Витрата 412,50\s₴ · «Продукти» · «Mono»$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Сільпо: молоко, хліб · 21 груд\. · Пропозиція/)).toBeInTheDocument();
+    expect(screen.getByText(/^Витрата 40\s₴ з «Готівка» · без категорії$/)).toBeInTheDocument();
+    expect(screen.getAllByText('Зроблено:', { exact: false })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: 'Підтвердити' })).toHaveLength(1);
+    vi.useRealTimers();
+  });
+
+  it('shows the note of an income', () => {
+    render([
+      act('i2', {
+        type: 'ADD_INCOME',
+        status: 'PENDING',
+        amount: '40000',
+        walletName: 'Mono',
+        categoryName: 'Зарплата',
+        note: 'Грудень',
+        date: '2026-12-23',
+        appliedAt: null,
+      }),
+    ]);
+    expect(screen.getByText(/^Зарплата · Грудень · 23 груд\. · Пропозиція/)).toBeInTheDocument();
   });
 });

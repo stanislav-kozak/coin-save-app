@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useId } from 'react';
 import { getErrorCode } from '@/shared/lib/api-error';
 import { formatMoney } from '@/shared/lib/money';
+import { dayKey } from '@/shared/lib/periods';
 import { Button } from '@/shared/ui/button';
 import { useConfirmAssistantAction } from '../../api/assistant-queries';
 import { isProposal, type AssistantAction } from '../../lib/assistant';
@@ -18,6 +19,9 @@ const dayOf = (key: string, locale: string) => {
     new Date(y!, m! - 1, d!),
   );
 };
+
+/** The parts that are there, «a · b», or null when none is. */
+const joined = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ') || null;
 
 /** The action in one line, and a second line with details when there are any. */
 export function useAssistantActionText(action: AssistantAction): {
@@ -82,10 +86,19 @@ export function useAssistantActionText(action: AssistantAction): {
     case 'ADD_INCOME':
       return {
         label: t('addIncome', { wallet, amount: money(action.amount, true) }),
-        details:
-          [category, action.date ? dayOf(action.date, locale) : null].filter(Boolean).join(' · ') ||
-          null,
+        details: joined([category, action.note, action.date ? dayOf(action.date, locale) : null]),
       };
+    case 'ADD_EXPENSE': {
+      const amount = money(action.amount);
+      // A typed expense is today's: its date only matters when it's another day (a receipt's).
+      const otherDay = action.date && action.date.slice(0, 10) !== dayKey(new Date());
+      return {
+        label: category
+          ? t('addExpense', { amount, category, wallet })
+          : t('addExpenseNoCategory', { amount, wallet }),
+        details: joined([action.note, otherDay ? dayOf(action.date!, locale) : null]),
+      };
+    }
     case 'ARCHIVE_CATEGORY':
       return { label: t('archiveCategory', { category }), details: null };
     case 'UNARCHIVE_CATEGORY':
