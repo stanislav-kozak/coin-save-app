@@ -161,7 +161,7 @@ function MoreFeatures({ current }: { current: FeatureSlug }) {
 
 export function PrivacyPage() {
   const t = useTranslations('landing.privacy');
-  const items = ['store', 'never', 'sell', 'cookies', 'ai', 'export'] as const;
+  const items = ['store', 'never', 'sell', 'cookies', 'ai', 'apps', 'export'] as const;
   return (
     <MarketingShell>
       <article className={cn(CONTAINER, 'flex max-w-3xl flex-col gap-8 py-12 md:py-20')}>

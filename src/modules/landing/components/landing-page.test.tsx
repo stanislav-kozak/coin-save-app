@@ -76,7 +76,7 @@ describe('LandingPage', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: false }));
     const { container } = render(wrap(<LandingPage />));
     const faq = jsonLd(container).find((d) => d['@type'] === 'FAQPage');
-    expect(faq.mainEntity).toHaveLength(8);
+    expect(faq.mainEntity).toHaveLength(9);
     for (const q of faq.mainEntity) expect(screen.getByText(q.name)).toBeInTheDocument();
   });
 });
