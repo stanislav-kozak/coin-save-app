@@ -11,13 +11,35 @@ import type { AiCompletion } from '../../lib/providers';
 /** After this long, say an answer can take a while (a slow model, a long period). */
 const SLOW_AFTER_MS = 10_000;
 
-export function UserMessage({ content }: { content: string }) {
+type UserMessageProps = {
+  content: string;
+  /** Photos sent with it, while their previews are still at hand (the message is on its way). */
+  images?: { url: string; alt: string }[];
+  /** A line about photos that can't be shown any more (a saved message: «📷 2 фото»). */
+  note?: string | null;
+};
+
+export function UserMessage({ content, images = [], note }: UserMessageProps) {
   const t = useTranslations('ai.advisor');
   return (
     <li className="flex justify-end">
-      <div className="max-w-4/5 rounded-card bg-primary/10 px-4 py-3">
+      <div className="flex max-w-4/5 flex-col gap-2 rounded-card bg-primary/10 px-4 py-3">
         <span className="sr-only">{t('you')}: </span>
-        <p className="text-body break-words whitespace-pre-wrap">{content}</p>
+        {images.length > 0 ? (
+          <div className="flex flex-wrap justify-end gap-2">
+            {images.map((image) => (
+              // eslint-disable-next-line @next/next/no-img-element -- a local blob preview
+              <img
+                key={image.url}
+                src={image.url}
+                alt={image.alt}
+                className="size-20 rounded-control object-cover"
+              />
+            ))}
+          </div>
+        ) : null}
+        {note ? <p className="text-caption text-muted-foreground">{note}</p> : null}
+        {content ? <p className="text-body break-words whitespace-pre-wrap">{content}</p> : null}
       </div>
     </li>
   );

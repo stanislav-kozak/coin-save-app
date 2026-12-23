@@ -17,6 +17,15 @@ export function getErrorCode(error: unknown): ErrorMessageKey {
   ) {
     return 'TOO_MANY_REQUESTS';
   }
+  // Too large an upload: the proxy may answer before the API does, without our error shape.
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'statusCode' in error &&
+    error.statusCode === 413
+  ) {
+    return 'PAYLOAD_TOO_LARGE';
+  }
   if (
     typeof error === 'object' &&
     error !== null &&

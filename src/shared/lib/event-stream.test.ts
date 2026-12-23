@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 import { createEventParser, postEventStream, type StreamEvent } from './event-stream';
 
@@ -62,6 +63,19 @@ describe('postEventStream', () => {
     expect(req.method).toBe('POST');
     expect(await req.json()).toEqual({ a: 1 });
     expect(onEvent).toHaveBeenCalledWith({ event: 'text', data: { delta: 'x' } });
+  });
+
+  it('sends a FormData as multipart, with its own boundary', async () => {
+    const fetchImpl = vi.fn<(req: Request) => Promise<Response>>(async () => sse(''));
+    const form = new FormData();
+    form.append('content', 'чек');
+    form.append('images', new Blob(['x'], { type: 'image/jpeg' }), 'receipt-1.jpg');
+    await postEventStream(fetchImpl, 'http://localhost/api/x', form, { onEvent: vi.fn() });
+    const req = fetchImpl.mock.calls[0]![0];
+    expect(req.headers.get('content-type')).toMatch(/^multipart\/form-data; boundary=/);
+    const sent = await req.formData();
+    expect(sent.get('content')).toBe('чек');
+    expect((sent.get('images') as File).name).toBe('receipt-1.jpg');
   });
 
   it('throws the API error of a plain JSON answer before the stream', async () => {

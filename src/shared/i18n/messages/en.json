@@ -73,7 +73,9 @@
     "EXPENSE_IS_ADJUSTMENT": "A balance adjustment can’t be edited, only deleted",
     "OAUTH_REQUEST_NOT_FOUND": "The connection request has expired. Start the connection again in the app",
     "OAUTH_GRANT_NOT_FOUND": "This app is already disconnected",
-    "AI_PROVIDER_TOOLS_UNSUPPORTED": "The local model can’t make changes. Add an OpenAI, Anthropic or Google key"
+    "AI_PROVIDER_TOOLS_UNSUPPORTED": "The local model can’t make changes. Add an OpenAI, Anthropic or Google key",
+    "AI_IMAGE_UNSUPPORTED": "Couldn’t read the photo: try a JPEG or PNG",
+    "PAYLOAD_TOO_LARGE": "The file is too large: up to 5 MB"
   },
   "auth": {
     "brand": {
@@ -900,8 +902,7 @@
         "expense": "Coffee 85 from Mono",
         "category": "Create a “Gifts” category with a 2000 limit",
         "income": "Add a 40,000 salary to Mono",
-        "balance": "There’s 1500 in cash now, set that balance",
-        "recurring": "Netflix 300 monthly on the 5th from Mono"
+        "balance": "There’s 1500 in cash now, set that balance"
       },
       "placeholder": "What should change in the budget?",
       "thinking": "The assistant is thinking…",
@@ -938,6 +939,24 @@
         "setSpaceCurrency": "Space main currency: {previous} → {currency}",
         "setSpaceCurrencyCount": "Re-converted: {count, plural, one {# transaction} other {# transactions}}",
         "proposal": "A proposal: applied once you confirm"
+      },
+      "photos": {
+        "chip": "Snap a receipt",
+        "attach": "Add a receipt photo",
+        "full": "Up to 3 photos",
+        "listLabel": "Photos for the message",
+        "photo": "Photo {n}",
+        "preparing": "Preparing the photo…",
+        "remove": "Remove photo {n}",
+        "count": "📷 {count, plural, one {# photo} other {# photos}}",
+        "placeholder": "What should I do with it? Text is optional",
+        "privacy": "The photo goes to your AI provider for this answer only and is never stored. Location data is removed from it.",
+        "problems": {
+          "unsupported": "This file doesn’t look like a photo: choose a JPEG, PNG or WebP",
+          "heic": "This browser can’t open HEIC photos: save it as a JPEG, or open CoinSave in Safari",
+          "tooLarge": "The photo is too large even after compressing: choose another one",
+          "tooMany": "Up to {max} photos in one message"
+        }
       }
     }
   },
@@ -1191,7 +1210,7 @@
       "cookiesTitle": "Cookies",
       "cookies": "The cookies needed to keep you signed in and remember your language. And, only if you allow it, Google Analytics cookies that count visits to these public pages — nothing from inside the app is sent to Google, and nothing is used for ads.",
       "aiTitle": "AI advisor and assistant",
-      "ai": "Both are optional. When you ask the advisor or the assistant something, your message and what it needs from the budget are sent to the AI provider you chose, with your own key: totals and limits per category, wallet names and balances, recurring payments for the assistant, and — for the advisor — the number of members and the country, if you set one. Saved notes, member names and single purchases are never sent: to pick a category for a new expense, the assistant only learns how many similar expenses went to each category. The assistant changes only what you ask for, and balances, income, deleting a category or the space’s currency only after you confirm. Your chats are visible only to you, and you can delete them at any time. The key is stored encrypted.",
+      "ai": "Both are optional. When you ask the advisor or the assistant something, your message (and a receipt photo, if you attach one) and what it needs from the budget are sent to the AI provider you chose, with your own key: totals and limits per category, wallet names and balances, recurring payments for the assistant, and — for the advisor — the number of members and the country, if you set one. Saved notes, member names and single purchases are never sent: to pick a category for a new expense, the assistant only learns how many similar expenses went to each category. Receipt photos are never stored, and their location data is removed in your browser before sending. The assistant changes only what you ask for, and balances, income, expenses from receipts, deleting a category or the space’s currency only after you confirm. Your chats are visible only to you, and you can delete them at any time. The key is stored encrypted.",
       "appsTitle": "Connected apps",
       "apps": "If you connect an app such as Claude, it gets access to the one space you choose, and only after you allow it on our page. It can read that space and make the same changes the assistant can. You can see and disconnect every app in Profile → Connected apps; it loses access at once.",
       "exportTitle": "Your data, any time",

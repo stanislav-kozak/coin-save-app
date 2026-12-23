@@ -25,6 +25,13 @@ describe('getErrorCode', () => {
     ).toBe('TOO_MANY_REQUESTS');
   });
 
+  it('maps a too large upload to PAYLOAD_TOO_LARGE, with or without our error shape', () => {
+    expect(getErrorCode({ statusCode: 413, code: 'HTTP_ERROR', message: 'HTTP 413' })).toBe(
+      'PAYLOAD_TOO_LARGE',
+    );
+    expect(getErrorCode({ statusCode: 413, message: 'File too large' })).toBe('PAYLOAD_TOO_LARGE');
+  });
+
   it("keeps an AI provider's own rate limit apart from ours", () => {
     expect(getErrorCode({ statusCode: 429, code: 'AI_RATE_LIMITED', message: 'x' })).toBe(
       'AI_RATE_LIMITED',

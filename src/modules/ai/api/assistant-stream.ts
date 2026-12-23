@@ -5,8 +5,22 @@ import type { AssistantAction } from '../lib/assistant';
 import { assistantChatKey, assistantChatsKey, fetchAssistantChat } from './assistant-queries';
 import { useChatStream, type ChatStreamState } from './chat-stream';
 
-export type AssistantTarget =
-  { kind: 'new'; question: string } | { kind: 'ask'; conversationId: string; question: string };
+/** A photo sent with a message: the prepared JPEG and its preview. */
+export type SentImage = { id: string; blob: Blob; url: string };
+
+export type AssistantTarget = (
+  { kind: 'new'; question: string } | { kind: 'ask'; conversationId: string; question: string }
+) & { images: SentImage[] };
+
+/** JSON as before; with photos, a multipart form (the same fields, plus `images`). */
+function messageBody(question: string, images: SentImage[]) {
+  if (images.length === 0) return { content: question, tz: userTimeZone() };
+  const form = new FormData();
+  if (question) form.append('content', question);
+  form.append('tz', userTimeZone());
+  images.forEach((image, i) => form.append('images', image.blob, `receipt-${i + 1}.jpg`));
+  return form;
+}
 
 export type AssistantStreamState = ChatStreamState<AssistantTarget, AssistantAction>;
 
@@ -23,7 +37,7 @@ export function useAssistantStream(spaceId: string) {
         target.kind === 'new'
           ? base
           : `${base}/${encodeURIComponent(target.conversationId)}/messages`,
-      body: { content: target.question, tz: userTimeZone() },
+      body: messageBody(target.question, target.images),
     }),
     listKey: assistantChatsKey(spaceId),
     detailKey: (id) => assistantChatKey(spaceId, id),
@@ -36,9 +50,13 @@ export function useAssistantStream(spaceId: string) {
     },
   });
 
-  const start = useCallback((question: string) => run({ kind: 'new', question }), [run]);
+  const start = useCallback(
+    (question: string, images: SentImage[] = []) => run({ kind: 'new', question, images }),
+    [run],
+  );
   const ask = useCallback(
-    (conversationId: string, question: string) => run({ kind: 'ask', conversationId, question }),
+    (conversationId: string, question: string, images: SentImage[] = []) =>
+      run({ kind: 'ask', conversationId, question, images }),
     [run],
   );
   return { state, last, start, ask, stop, dismiss };
