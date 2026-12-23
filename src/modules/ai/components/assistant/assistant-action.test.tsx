@@ -28,6 +28,7 @@ const base: AssistantAction = {
   recurringCount: null,
   previousValue: null,
   note: null,
+  expenseId: null,
   appliedAt: '2026-12-23T10:00:00Z',
 };
 const act = (id: string, extra: Partial<AssistantAction>) => ({ ...base, id, ...extra });

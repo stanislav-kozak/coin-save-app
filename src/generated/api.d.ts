@@ -1892,6 +1892,8 @@ export interface components {
             walletId: string | null;
             /** @description The category acted on or created; null once deleted */
             categoryId: string | null;
+            /** @description ADD_EXPENSE/ADD_INCOME: the transaction recorded; null while proposed and once it is deleted */
+            expenseId: string | null;
             /** @description CREATE_RECURRING: the payment created */
             recurringId: string | null;
             /** @description CREATE_*: name of what was created */
