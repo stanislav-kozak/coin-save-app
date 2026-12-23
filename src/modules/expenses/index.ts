@@ -12,3 +12,4 @@ export { groupByDay } from './lib/group-by-day';
 export { ExpenseEditDialog, type EditableExpense } from './components/expense-edit-dialog';
 export { useDeleteExpense, useUpdateExpense } from './api/expenses-mutations';
 export { TransferDialog, type EditableTransfer } from './components/transfer-dialog';
+export { AdjustmentDialog, type ViewableAdjustment } from './components/adjustment-dialog';

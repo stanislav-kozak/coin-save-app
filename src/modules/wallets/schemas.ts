@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { SUPPORTED_CURRENCIES } from '@/shared/constants/currencies';
+import { noteField } from '@/shared/lib/form-fields';
 
 const AMOUNT = /^-?\d+([.,]\d{1,4})?$/; // server precision: 4 decimal places
 const LIMIT = 1_000_000_000;
@@ -44,3 +45,13 @@ export const updateWalletSchema = createWalletSchema
       .transform((v) => (v === undefined ? undefined : v || null)),
   });
 export type UpdateWalletValues = z.output<typeof updateWalletSchema>;
+
+/** «Встановити баланс»: the balance the wallet really has; the server records the difference. */
+export const adjustBalanceSchema = z.object({
+  targetBalance: z
+    .string()
+    .refine((v) => v.trim() !== '', { error: 'targetRequired', abort: true })
+    .pipe(amountField),
+  note: noteField,
+});
+export type AdjustBalanceValues = z.output<typeof adjustBalanceSchema>;

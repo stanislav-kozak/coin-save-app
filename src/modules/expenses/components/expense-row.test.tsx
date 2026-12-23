@@ -62,4 +62,21 @@ describe('ExpenseRow', () => {
     );
     expect(screen.getByText(/отримано 24,00\s\$ · Обмін/)).toBeInTheDocument();
   });
+
+  it('shows a balance adjustment with its own sign, neutral and without a category', () => {
+    renderWithProviders(
+      <ul>
+        <ExpenseRow expense={{ ...base, amount: '-250.5', type: 'ADJUSTMENT' }} />
+        <ExpenseRow expense={{ ...base, id: 'e2', amount: '100', type: 'ADJUSTMENT' }} />
+      </ul>,
+    );
+    expect(screen.getAllByText('Коригування балансу')).toHaveLength(2);
+    expect(screen.queryByText('Без категорії')).toBeNull();
+    const lowered = screen.getByText(/250,50/);
+    expect(lowered.textContent).toMatch(/^[-−]/);
+    expect(lowered).not.toHaveClass('text-success');
+    const raised = screen.getByText(/100,00/);
+    expect(raised.textContent).toMatch(/^\+/);
+    expect(raised).not.toHaveClass('text-success');
+  });
 });

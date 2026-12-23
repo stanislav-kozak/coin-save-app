@@ -23,8 +23,11 @@ import { notify } from '@/shared/ui/toaster';
 /** The fields both record shapes share (ExpenseResponseDto, AnalyticsExpenseItemDto). */
 export type EditableExpense = {
   id: string;
-  /** Lists route transfers to TransferDialog; the shared record type still carries the value. */
-  type: 'EXPENSE' | 'INCOME' | 'TRANSFER';
+  /**
+   * Lists route transfers to TransferDialog and adjustments to AdjustmentDialog; the shared record
+   * type still carries the values.
+   */
+  type: 'EXPENSE' | 'INCOME' | 'TRANSFER' | 'ADJUSTMENT';
   amount: string;
   walletId: string;
   categoryId: string | null;

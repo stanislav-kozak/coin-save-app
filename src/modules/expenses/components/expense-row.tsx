@@ -1,4 +1,4 @@
-import { ArrowLeftRight } from 'lucide-react';
+import { ArrowLeftRight, Scale } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatMoney } from '@/shared/lib/money';
 import { cn } from '@/shared/lib/utils';
@@ -7,7 +7,8 @@ import { EntityIcon } from '@/shared/ui/entity-icon';
 type Props = {
   expense: {
     id: string;
-    type: 'EXPENSE' | 'INCOME' | 'TRANSFER';
+    type: 'EXPENSE' | 'INCOME' | 'TRANSFER' | 'ADJUSTMENT';
+    /** Signed for an ADJUSTMENT (negative lowered the balance), positive otherwise. */
     amount: string;
     walletCurrency: string;
     /** Transfers: the received amount, in the target wallet's currency. */
@@ -29,16 +30,19 @@ type Props = {
 
 /**
  * Figma 8:161. Amount in the wallet's currency; incomes in green with "+". A transfer is neutral (no
- * sign): «from → to», with the received amount when the currencies differ.
+ * sign): «from → to», with the received amount when the currencies differ. A balance adjustment is
+ * neutral too, with its own sign and no category.
  */
 export function ExpenseRow({ expense, category, wallet, transfer, onOpen, isNew }: Props) {
   const te = useTranslations('expenses.edit');
   const t = useTranslations('categories');
   const tt = useTranslations('transfers');
+  const ta = useTranslations('adjustments');
   const locale = useLocale();
   const isIncome = expense.type === 'INCOME';
   const isTransfer = expense.type === 'TRANSFER';
-  const signed = isIncome || isTransfer ? expense.amount : `-${expense.amount}`;
+  const isAdjustment = expense.type === 'ADJUSTMENT';
+  const signed = isIncome || isTransfer || isAdjustment ? expense.amount : `-${expense.amount}`;
   const received =
     isTransfer &&
     expense.toAmount &&
@@ -51,12 +55,12 @@ export function ExpenseRow({ expense, category, wallet, transfer, onOpen, isNew 
   const caption = [received, expense.note].filter(Boolean).join(' · ');
   const content = (
     <>
-      {isTransfer ? (
+      {isTransfer || isAdjustment ? (
         <span
           aria-hidden
           className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"
         >
-          <ArrowLeftRight className="size-4" />
+          {isTransfer ? <ArrowLeftRight className="size-4" /> : <Scale className="size-4" />}
         </span>
       ) : (
         <EntityIcon
@@ -70,7 +74,9 @@ export function ExpenseRow({ expense, category, wallet, transfer, onOpen, isNew 
         <span className="block truncate text-body font-medium">
           {isTransfer && transfer
             ? tt('row', transfer)
-            : (category?.name ?? (isIncome ? t('income') : t('uncategorized')))}
+            : isAdjustment
+              ? ta('row')
+              : (category?.name ?? (isIncome ? t('income') : t('uncategorized')))}
         </span>
         {caption || wallet ? (
           <span className="block truncate text-caption text-muted-foreground">

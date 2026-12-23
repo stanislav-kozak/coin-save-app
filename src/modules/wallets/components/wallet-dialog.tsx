@@ -17,6 +17,7 @@ import { Dialog, DialogContent } from '@/shared/ui/dialog';
 import { FormField } from '@/shared/ui/form-field';
 import { Input } from '@/shared/ui/input';
 import { useArchiveWallet, useUpdateWallet } from '../api/wallets-queries';
+import { AdjustBalanceForm } from './adjust-balance-form';
 import { updateWalletSchema, type UpdateWalletValues } from '../schemas';
 import { CurrencyPreview } from './currency-preview';
 import { WalletIconPicker } from './wallet-icon-picker';
@@ -44,13 +45,15 @@ const SELECT =
   'h-10 w-full rounded-control border border-input bg-card px-3 text-field md:text-body text-foreground outline-none focus-visible:border-primary';
 
 /**
- * Edit a wallet's name, color, initial balance and currency; archive it (spec §4.3: wallets with
+ * Edit a wallet's name, color, initial balance and currency; set its current balance (an
+ * adjustment record, past periods unchanged); archive it (spec §4.3: wallets with
  * history are archived, never deleted). A new currency converts the whole wallet at today's rate on
  * the server, after a confirmation. Remount (`key`) per wallet for a fresh form.
  */
 export function WalletDialog({ spaceId, wallet, open, onOpenChange }: Props) {
   const t = useTranslations('wallets');
   const tt = useTranslations('toasts');
+  const ta = useTranslations('adjustments');
   const te = useTranslations('errors');
   const locale = useLocale();
   // The response types the code as a plain string; it's always one of the supported ones.
@@ -59,6 +62,8 @@ export function WalletDialog({ spaceId, wallet, open, onOpenChange }: Props) {
   const archive = useArchiveWallet(spaceId);
   // Archiving, or a currency change waiting with its body: both ask first.
   const [confirm, setConfirm] = useState<null | 'archive' | Body>(null);
+  // «Встановити баланс» replaces the form while open.
+  const [adjusting, setAdjusting] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const busy = update.isPending || archive.isPending;
 
@@ -112,7 +117,14 @@ export function WalletDialog({ spaceId, wallet, open, onOpenChange }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent title={t('edit.title')} closeLabel={t('close')}>
-        {confirm && confirm !== 'archive' ? (
+        {adjusting ? (
+          <AdjustBalanceForm
+            spaceId={spaceId}
+            wallet={wallet}
+            onCancel={() => setAdjusting(false)}
+            onDone={() => onOpenChange(false)}
+          />
+        ) : confirm && confirm !== 'archive' ? (
           <div className="flex flex-col gap-4">
             <p className="text-body text-foreground">
               {t('edit.confirmCurrency', {
@@ -275,6 +287,9 @@ export function WalletDialog({ spaceId, wallet, open, onOpenChange }: Props) {
             {alert}
             <Button type="submit" disabled={busy || (changing && !rate.data)}>
               {t('edit.save')}
+            </Button>
+            <Button type="button" variant="secondary" onClick={() => setAdjusting(true)}>
+              {ta('set')}
             </Button>
             <Button type="button" variant="secondary" onClick={() => setConfirm('archive')}>
               {t('edit.archive')}
