@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { StatusPanel } from '@/modules/auth';
+import { pendingConsent } from '@/modules/connections';
 import { useRouter } from '@/shared/i18n/navigation';
 import { getErrorCode } from '@/shared/lib/api-error';
 import { Button } from '@/shared/ui/button';
@@ -28,6 +29,12 @@ export function SpaceRedirect({ section }: { section?: 'recurring' } = {}) {
     if (!spaces.data || spaces.isFetching) return;
     // An invitation opened before signing in finishes first (it adds the space to land on). Only
     // now that the session is confirmed — otherwise a dead session would bounce login ↔ accept.
+    // An app's connection request opened before signing in goes back to its consent page.
+    const consent = pendingConsent.get();
+    if (consent) {
+      router.replace(`/oauth/consent?request=${encodeURIComponent(consent)}`);
+      return;
+    }
     const invitation = pendingInvitation.get();
     if (invitation) {
       router.replace(`/invitations/accept?token=${encodeURIComponent(invitation)}`);

@@ -10,6 +10,8 @@ export const PUBLIC_PATHS = [
   '/styleguide',
   // An email link: it must keep its token while signed out (the page sends to login itself).
   '/invitations/accept',
+  // An app's connection request (OAuth): the page keeps it across login itself, like invitations.
+  '/oauth/consent',
   // The public, search-indexed marketing pages (English only).
   '/welcome',
   '/features',

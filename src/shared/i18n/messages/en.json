@@ -70,7 +70,9 @@
     "AI_CONVERSATION_NOT_FOUND": "Chat not found — it may have been deleted.",
     "AI_ACTION_ALREADY_APPLIED": "This suggestion is already applied.",
     "AI_ACTION_NOT_FOUND": "This suggestion is gone.",
-    "EXPENSE_IS_ADJUSTMENT": "A balance adjustment can’t be edited, only deleted"
+    "EXPENSE_IS_ADJUSTMENT": "A balance adjustment can’t be edited, only deleted",
+    "OAUTH_REQUEST_NOT_FOUND": "The connection request has expired. Start the connection again in the app",
+    "OAUTH_GRANT_NOT_FOUND": "This app is already disconnected"
   },
   "auth": {
     "brand": {
@@ -592,7 +594,8 @@
       "changePassword": "Change password",
       "sent": "We sent a link to change your password to {email}"
     },
-    "ai": "AI"
+    "ai": "AI",
+    "connectedApps": "Connected apps"
   },
   "toasts": {
     "expenseAdded": "Expense added",
@@ -603,7 +606,8 @@
     "categorySaved": "Category saved",
     "recurringSaved": "Recurring payment saved",
     "transferSaved": "Transfer saved",
-    "balanceSet": "Balance updated"
+    "balanceSet": "Balance updated",
+    "appDisconnected": "App disconnected"
   },
   "calendar": {
     "next": "Next month",
@@ -1159,6 +1163,57 @@
       "amountInvalid": "Enter an amount, e.g. 1250.50",
       "amountTooLarge": "That’s too much even for us — check the amount",
       "noteTooLong": "500 characters at most"
+    }
+  },
+  "connections": {
+    "consent": {
+      "title": "{app} wants to connect to CoinSave",
+      "host": "After you answer, you’ll go back to <b>{host}</b>. The app names itself; this address is what you can trust.",
+      "localhost": "This is an app on this computer. Only continue if you just started the connection yourself.",
+      "abilitiesTitle": "In the space you choose, the app will be able to:",
+      "abilities": {
+        "read": "see wallets, categories, expenses and analytics",
+        "create": "create categories, wallets and recurring payments",
+        "limits": "change category limits",
+        "balance": "set wallet balances",
+        "income": "add income"
+      },
+      "space": "Space",
+      "noSpaces": "You don’t have a space yet. Create one, then start the connection again in the app.",
+      "createSpace": "Create a space",
+      "allow": "Allow",
+      "deny": "Deny",
+      "returning": "Taking you back to the app…",
+      "revokeHint": "You can disconnect the app at any time: Profile → Connected apps.",
+      "loading": "Loading the request…",
+      "expiredTitle": "This link has expired",
+      "expiredText": "A connection request lasts 10 minutes and works once. Start the connection again in your app.",
+      "failedTitle": "Couldn’t load the request",
+      "retry": "Try again",
+      "home": "Go home"
+    },
+    "apps": {
+      "empty": "No apps are connected yet. Connect Claude to manage your budget in a chat: it will see the space and can add categories, wallets and income.",
+      "space": "Space: {space}",
+      "since": "Connected {date}",
+      "lastUsed": "last used {date}",
+      "neverUsed": "not used yet",
+      "disconnect": "Disconnect",
+      "disconnectApp": "Disconnect {app}",
+      "confirmTitle": "Disconnect app",
+      "confirmText": "{app} will lose access to “{space}” right away. You can connect it again at any time."
+    },
+    "help": {
+      "title": "How to connect Claude",
+      "intro": "CoinSave works as a connector for Claude and other apps that support MCP.",
+      "url": "Connector address",
+      "appsTitle": "claude.ai and Claude Desktop",
+      "apps1": "Open Settings → Connectors → Add custom connector.",
+      "apps2": "Paste the connector address and confirm.",
+      "apps3": "Sign in to CoinSave, choose a space and click “Allow”.",
+      "code": "Claude Code",
+      "copy": "Copy",
+      "copied": "Copied"
     }
   }
 }
