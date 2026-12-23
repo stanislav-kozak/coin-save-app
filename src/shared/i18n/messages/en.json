@@ -1017,13 +1017,14 @@
       "alt": "CoinSaveKeeper wallets: Monobank and Cash in hryvnias, Savings of $4,850 in US dollars, each in its own currency"
     },
     "ai": {
-      "eyebrow": "AI budget advisor",
-      "title": "An AI advisor that knows your budget",
-      "lead": "Ask it to look at a month and it answers in plain language: what grew, what shrank and what to change. Keep asking follow-up questions, and apply a suggestion — a new category limit or a split — in one tap. Bring your own OpenAI, Anthropic or Google key.",
-      "p1": "Only totals and limits are sent — never notes, member names or single purchases",
-      "p2": "Nothing changes until you tap Apply on a suggestion",
-      "p3": "Advice takes prices in your country into account",
-      "p4": "Optional: everything else works without a key"
+      "eyebrow": "AI advisor and assistant",
+      "title": "AI that knows your budget, and helps run it",
+      "lead": "Ask the advisor to look at a month and it answers in plain language: what grew, what shrank and what to change. Or tell the assistant on the main screen what you need — “create a Gifts category with a 2000 limit”, “add my salary to Mono” — and it does it. Bring your own OpenAI, Anthropic or Google key.",
+      "p1": "The assistant creates categories, wallets, recurring payments and limits from a chat",
+      "p2": "Balances and income change only after you confirm",
+      "p3": "Only totals and limits are sent — never notes, member names or single purchases",
+      "p4": "Works with Claude too: add CoinSaveKeeper as a connector",
+      "p5": "Optional: everything else works without a key"
     },
     "trust": {
       "title": "Simple promises",
@@ -1039,7 +1040,11 @@
       "title": "Questions families ask",
       "free": {
         "q": "Is CoinSaveKeeper really free?",
-        "a": "Yes. Creating an account, inviting your family and using every feature on this page costs nothing. The only optional extra is the AI advisor, which uses your own AI provider key — any AI usage is billed by that provider, not by us."
+        "a": "Yes. Creating an account, inviting your family and using every feature on this page costs nothing. The only optional extras are the AI advisor and assistant, which use your own AI provider key — any AI usage is billed by that provider, not by us."
+      },
+      "claude": {
+        "q": "Can I manage my budget from Claude?",
+        "a": "Yes. In Claude (claude.ai, Claude Desktop or Claude Code) add a custom connector with the address https://app.coinsavekeeper.com/api/mcp. You sign in to CoinSaveKeeper, choose one space and allow access. Claude can then see that space and create categories, wallets and recurring payments, set limits and balances, and add income. Disconnect it any time in Profile → Connected apps."
       },
       "bank": {
         "q": "Do I need to connect my bank?",
@@ -1175,8 +1180,10 @@
       "sell": "Your data is used only to run your budget. It is not sold or shared with advertisers.",
       "cookiesTitle": "Cookies",
       "cookies": "The cookies needed to keep you signed in and remember your language. And, only if you allow it, Google Analytics cookies that count visits to these public pages — nothing from inside the app is sent to Google, and nothing is used for ads.",
-      "aiTitle": "AI advisor",
-      "ai": "The AI advisor is optional. When you start an analysis or ask a question, your question and the budget’s totals — spending and limits per category, the number of members and the country, if you set one — are sent to the AI provider you chose, with your own key. Notes, member names and single purchases are never sent. Your chats are visible only to you, and you can delete them at any time. The key is stored encrypted.",
+      "aiTitle": "AI advisor and assistant",
+      "ai": "Both are optional. When you ask the advisor or the assistant something, your message and what it needs from the budget are sent to the AI provider you chose, with your own key: totals and limits per category, wallet names and balances, and — for the advisor — the number of members and the country, if you set one. Notes, member names and single purchases are never sent. The assistant changes only what you ask for, and balances or income only after you confirm. Your chats are visible only to you, and you can delete them at any time. The key is stored encrypted.",
+      "appsTitle": "Connected apps",
+      "apps": "If you connect an app such as Claude, it gets access to the one space you choose, and only after you allow it on our page. It can read that space and make the same changes the assistant can. You can see and disconnect every app in Profile → Connected apps; it loses access at once.",
       "exportTitle": "Your data, any time",
       "export": "Export your expenses to CSV whenever you like. Space members see only the spaces they belong to."
     }

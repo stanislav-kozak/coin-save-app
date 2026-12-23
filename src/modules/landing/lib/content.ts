@@ -73,6 +73,7 @@ export const FEATURE_SHOTS: Record<FeatureSlug, [Shot, Shot, Shot]> = {
 /** The landing FAQ, in order (copy: `landing.faq.<key>.q/a`). */
 export const FAQ_KEYS = [
   'free',
+  'claude',
   'bank',
   'members',
   'devices',

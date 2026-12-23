@@ -1017,13 +1017,14 @@
       "alt": "CoinSaveKeeper wallets: Monobank and Cash in hryvnias, Savings of $4,850 in US dollars, each in its own currency"
     },
     "ai": {
-      "eyebrow": "AI budget advisor",
-      "title": "An AI advisor that knows your budget",
-      "lead": "Ask it to look at a month and it answers in plain language: what grew, what shrank and what to change. Keep asking follow-up questions, and apply a suggestion — a new category limit or a split — in one tap. Bring your own OpenAI, Anthropic or Google key.",
-      "p1": "Only totals and limits are sent — never notes, member names or single purchases",
-      "p2": "Nothing changes until you tap Apply on a suggestion",
-      "p3": "Advice takes prices in your country into account",
-      "p4": "Optional: everything else works without a key"
+      "eyebrow": "AI-порадник і асистент",
+      "title": "AI, який знає ваш бюджет і допомагає ним керувати",
+      "lead": "Попросіть порадника проаналізувати місяць — і він простими словами скаже, що зросло, що зменшилось і що варто змінити. Або напишіть асистенту на головній, що потрібно — «створи категорію Подарунки з лімітом 2000», «додай зарплату на Mono» — і він це зробить. Потрібен власний ключ OpenAI, Anthropic або Google.",
+      "p1": "Асистент створює категорії, гаманці, регулярні платежі й ліміти просто з чату",
+      "p2": "Баланс і доходи змінюються лише після вашого підтвердження",
+      "p3": "Передаються лише підсумки й ліміти — без нотаток, імен учасників і окремих покупок",
+      "p4": "Працює й із Claude: додайте CoinSaveKeeper як конектор",
+      "p5": "Необов’язково: усе інше працює без ключа"
     },
     "trust": {
       "title": "Simple promises",
@@ -1039,7 +1040,11 @@
       "title": "Questions families ask",
       "free": {
         "q": "Is CoinSaveKeeper really free?",
-        "a": "Yes. Creating an account, inviting your family and using every feature on this page costs nothing. The only optional extra is the AI advisor, which uses your own AI provider key — any AI usage is billed by that provider, not by us."
+        "a": "Так. Створити акаунт, запросити родину й користуватися всіма функціями на цій сторінці — безкоштовно. Єдині необов’язкові доповнення — AI-порадник і асистент, які працюють з вашим власним ключем AI-провайдера: за використання AI платите провайдеру, не нам."
+      },
+      "claude": {
+        "q": "Чи можна вести бюджет через Claude?",
+        "a": "Так. У Claude (claude.ai, Claude Desktop чи Claude Code) додайте власний конектор з адресою https://app.coinsavekeeper.com/api/mcp. Ви входите в CoinSaveKeeper, обираєте один простір і дозволяєте доступ. Після цього Claude бачить цей простір і може створювати категорії, гаманці й регулярні платежі, встановлювати ліміти й баланс, додавати доходи. Відключити можна будь-коли: Профіль → Підключені застосунки."
       },
       "bank": {
         "q": "Do I need to connect my bank?",
@@ -1175,8 +1180,10 @@
       "sell": "Your data is used only to run your budget. It is not sold or shared with advertisers.",
       "cookiesTitle": "Cookies",
       "cookies": "The cookies needed to keep you signed in and remember your language. And, only if you allow it, Google Analytics cookies that count visits to these public pages — nothing from inside the app is sent to Google, and nothing is used for ads.",
-      "aiTitle": "AI advisor",
-      "ai": "The AI advisor is optional. When you start an analysis or ask a question, your question and the budget’s totals — spending and limits per category, the number of members and the country, if you set one — are sent to the AI provider you chose, with your own key. Notes, member names and single purchases are never sent. Your chats are visible only to you, and you can delete them at any time. The key is stored encrypted.",
+      "aiTitle": "AI-порадник і асистент",
+      "ai": "Обидва необов’язкові. Коли ви щось питаєте в порадника чи асистента, ваше повідомлення й потрібні йому дані бюджету передаються обраному AI-провайдеру з вашим власним ключем: підсумки й ліміти за категоріями, назви й баланси гаманців, а для порадника — кількість учасників і країна, якщо її вказано. Нотатки, імена учасників і окремі покупки не передаються ніколи. Асистент змінює лише те, про що ви просите, а баланс і доходи — тільки після вашого підтвердження. Чати бачите лише ви й можете видалити їх будь-коли. Ключ зберігається зашифрованим.",
+      "appsTitle": "Підключені застосунки",
+      "apps": "Якщо ви підключаєте застосунок, наприклад Claude, він отримує доступ лише до одного обраного простору і лише після того, як ви дозволите це на нашій сторінці. Він може переглядати цей простір і вносити ті самі зміни, що й асистент. Усі застосунки видно в Профіль → Підключені застосунки; після відключення застосунок одразу втрачає доступ.",
       "exportTitle": "Your data, any time",
       "export": "Export your expenses to CSV whenever you like. Space members see only the spaces they belong to."
     }

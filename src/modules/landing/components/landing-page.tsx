@@ -257,7 +257,7 @@ export function LandingPage() {
             >
               <Sparkles className="size-6" />
             </span>
-            <CheckList items={[t('ai.p1'), t('ai.p2'), t('ai.p3'), t('ai.p4')]} />
+            <CheckList items={[t('ai.p1'), t('ai.p2'), t('ai.p3'), t('ai.p4'), t('ai.p5')]} />
           </Reveal>
         </div>
       </section>
