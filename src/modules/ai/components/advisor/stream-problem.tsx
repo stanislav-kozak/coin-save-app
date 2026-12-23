@@ -5,7 +5,7 @@ import { Link } from '@/shared/i18n/navigation';
 import { getErrorCode } from '@/shared/lib/api-error';
 import { Button } from '@/shared/ui/button';
 import { isNoProviderError } from '../../api/ai-queries';
-import type { StreamState } from '../../api/advisor-stream';
+import type { ChatStreamState } from '../../api/chat-stream';
 
 /** A stopped or failed answer (nothing was saved), with what the user can do next. */
 export function StreamProblem({
@@ -14,7 +14,7 @@ export function StreamProblem({
   onRetry,
 }: {
   spaceId: string;
-  state: StreamState;
+  state: Pick<ChatStreamState<unknown, unknown>, 'phase' | 'error'>;
   onRetry: () => void;
 }) {
   const t = useTranslations('ai.advisor');
@@ -31,10 +31,12 @@ export function StreamProblem({
       </li>
     );
   }
-  if (isNoProviderError(state.error)) {
+  // No key, or only the local model where tools are needed (the assistant): a key fixes both.
+  const tools = getErrorCode(state.error) === 'AI_PROVIDER_TOOLS_UNSUPPORTED';
+  if (isNoProviderError(state.error) || tools) {
     return (
       <li className="flex flex-col items-start gap-3">
-        <p className="text-body">{t('noProvider')}</p>
+        <p className="text-body">{tools ? t('toolsUnsupported') : t('noProvider')}</p>
         <Button asChild size="s">
           <Link href={keyLink}>{t('addKey')}</Link>
         </Button>

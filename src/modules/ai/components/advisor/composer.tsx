@@ -16,13 +16,26 @@ type Props = {
   onStop: () => void;
   /** An answer is on its way: sending waits, the button stops it instead. */
   busy: boolean;
+  /** Default: the advisor's «Запитайте про свої витрати…». */
+  placeholder?: string;
+  /** The longest message the server accepts (default: the advisor's). */
+  max?: number;
 };
 
-export function Composer({ value, onChange, onSend, onStop, busy }: Props) {
+export function Composer({
+  value,
+  onChange,
+  onSend,
+  onStop,
+  busy,
+  placeholder,
+  max = QUESTION_MAX,
+}: Props) {
   const t = useTranslations('ai.advisor');
   const ref = useRef<HTMLTextAreaElement>(null);
   const question = value.trim();
-  const tooLong = value.length > QUESTION_MAX;
+  const tooLong = value.length > max;
+  const hint = placeholder ?? t('placeholder');
   const canSend = !busy && question.length > 0 && !tooLong;
 
   const submit = (e?: FormEvent) => {
@@ -45,8 +58,8 @@ export function Composer({ value, onChange, onSend, onStop, busy }: Props) {
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={onKeyDown}
-          placeholder={t('placeholder')}
-          aria-label={t('placeholder')}
+          placeholder={hint}
+          aria-label={hint}
           aria-invalid={tooLong || undefined}
           className="field-sizing-content max-h-32 min-h-8 flex-1 resize-none bg-transparent px-2 py-1 text-field text-foreground outline-none placeholder:text-muted-foreground md:text-body"
         />
@@ -70,14 +83,14 @@ export function Composer({ value, onChange, onSend, onStop, busy }: Props) {
           </button>
         )}
       </div>
-      {value.length >= COUNTER_FROM ? (
+      {value.length >= max - (QUESTION_MAX - COUNTER_FROM) ? (
         <span
           className={cn(
             'self-end text-caption',
             tooLong ? 'text-destructive' : 'text-muted-foreground',
           )}
         >
-          {t('counter', { count: value.length, max: QUESTION_MAX })}
+          {t('counter', { count: value.length, max })}
         </span>
       ) : null}
     </form>

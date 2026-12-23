@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { rectSortingStrategy, SortableContext } from '@dnd-kit/sortable';
+import { AssistantLauncher } from '@/modules/ai';
 import { CategoriesGrid, useCategories } from '@/modules/categories';
 import { RecentExpenses, useExpenseLauncher } from '@/modules/expenses';
 import { useWallets, WalletsPanel } from '@/modules/wallets';
@@ -83,8 +84,9 @@ export function Dashboard({ spaceId }: { spaceId: string }) {
         Phones and tablets (< 1024): one column — month, wallets, categories, recent.
         1024–1439: wallets with the recent list under them on the left, categories on the right.
         1440+ (the design width): three columns; the wallets one keeps room for a whole balance.
+        Bottom padding: room for the floating assistant button, so it never covers the last row.
       */}
-      <main className="grid items-start gap-8 px-4 py-6 md:px-6 md:pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:px-8 xl:px-16 min-[90rem]:grid-cols-[minmax(21.5rem,1fr)_minmax(0,2fr)_minmax(0,1fr)]">
+      <main className="grid items-start gap-8 px-4 pt-6 pb-20 md:px-6 md:pb-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:px-8 xl:px-16 min-[90rem]:grid-cols-[minmax(21.5rem,1fr)_minmax(0,2fr)_minmax(0,1fr)]">
         <MonthCard spaceId={spaceId} />
         <InstallBanner />
         <div className="min-w-0 lg:col-start-1 lg:row-start-2">
@@ -131,6 +133,7 @@ export function Dashboard({ spaceId }: { spaceId: string }) {
           <RecentExpenses spaceId={spaceId} />
         </div>
       </main>
+      <AssistantLauncher spaceId={spaceId} />
     </DndProvider>
   );
 }

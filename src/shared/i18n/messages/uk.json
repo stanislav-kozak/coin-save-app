@@ -72,7 +72,8 @@
     "AI_ACTION_NOT_FOUND": "Цієї поради вже немає.",
     "EXPENSE_IS_ADJUSTMENT": "Коригування балансу не редагується — його можна лише видалити",
     "OAUTH_REQUEST_NOT_FOUND": "Запит на підключення застарів. Почніть підключення ще раз у застосунку",
-    "OAUTH_GRANT_NOT_FOUND": "Цей застосунок уже відключено"
+    "OAUTH_GRANT_NOT_FOUND": "Цей застосунок уже відключено",
+    "AI_PROVIDER_TOOLS_UNSUPPORTED": "Локальна модель не вміє вносити зміни — додайте ключ OpenAI, Anthropic або Google"
   },
   "auth": {
     "brand": {
@@ -883,6 +884,50 @@
         "applying": "Застосовуємо…",
         "applied": "Застосовано",
         "categoryDeleted": "Категорію видалено"
+      },
+      "toolsUnsupported": "Асистенту потрібен ключ OpenAI, Anthropic або Google: локальна модель не вміє вносити зміни."
+    },
+    "assistant": {
+      "open": "Асистент",
+      "title": "Асистент",
+      "author": "Асистент",
+      "newChat": "Новий чат",
+      "history": "Історія",
+      "back": "До чату",
+      "intro": "Пишіть звичайними словами — асистент сам створить категорії, гаманці й регулярні платежі та змінить ліміти. Баланс і доходи він лише запропонує, а ви підтвердите.",
+      "suggestionsLabel": "Приклади",
+      "suggestions": {
+        "category": "Створи категорію «Подарунки» з лімітом 2000",
+        "income": "Додай зарплату 40 000 на Mono",
+        "balance": "На готівці зараз 1500 — постав такий баланс",
+        "recurring": "Netflix 300 щомісяця 5-го з Mono"
+      },
+      "placeholder": "Що зробити в бюджеті?",
+      "thinking": "Асистент думає…",
+      "privacy": "Асистент бачить гаманці, категорії й ліміти цього простору. Нотатки та окремі записи в модель не передаються.",
+      "historyEmpty": "Тут з’являться ваші чати з асистентом.",
+      "deleteChat": "Видалити чат: {preview}",
+      "deleteTitle": "Видалити чат",
+      "deleteText": "Чат зникне з історії. Зміни, які асистент уже зробив, залишаться.",
+      "delete": "Видалити",
+      "notFound": "Чат не знайдено — можливо, його видалили.",
+      "action": {
+        "done": "Зроблено",
+        "confirm": "Підтвердити",
+        "confirming": "Застосовуємо…",
+        "applied": "Застосовано",
+        "createCategory": "Створено категорію «{name}»",
+        "createCategoryLimit": "Створено категорію «{name}» · ліміт {amount}",
+        "setLimit": "Ліміт «{category}»: {previous} → {amount}",
+        "setLimitNew": "Ліміт «{category}»: {amount}",
+        "removeLimit": "Ліміт «{category}» знято",
+        "createWallet": "Створено гаманець «{name}» · {amount}",
+        "createRecurring": "Регулярний платіж «{name}» · {amount} щомісяця, {day}-го",
+        "recurringFrom": "з {date} · {wallet}",
+        "setBalance": "Баланс «{wallet}»: {previous} → {amount}",
+        "addIncome": "Дохід {amount} на «{wallet}»",
+        "addIncomeDetails": "{category} · {date}",
+        "proposal": "Пропозиція — застосується після підтвердження"
       }
     }
   },

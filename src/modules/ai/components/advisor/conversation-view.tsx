@@ -7,8 +7,9 @@ import { SectionError } from '@/shared/ui/section-error';
 import { LoadingRegion, Skeleton } from '@/shared/ui/skeleton';
 import { useConversation } from '../../api/advisor-queries';
 import type { useAdvisorStream } from '../../api/advisor-stream';
-import { periodTitle, type AdvisorPeriod } from '../../lib/advisor';
+import { periodTitle, type AdvisorPeriod, type AiAction } from '../../lib/advisor';
 import { Composer } from './composer';
+import { ActionCard } from './action-card';
 import { AssistantMessage, Thinking, UserMessage } from './messages';
 import { StreamProblem } from './stream-problem';
 
@@ -100,9 +101,9 @@ export function ConversationView({ spaceId, conversationId, stream, onBack, onRe
         <AssistantMessage
           key={m.id}
           content={m.content}
-          actions={m.actions}
-          spaceId={spaceId}
-          conversationId={conversationId}
+          actions={
+            <ActionList actions={m.actions} spaceId={spaceId} conversationId={conversationId} />
+          }
           meta={i === lastAssistant && last?.conversationId === conversationId ? last.meta : null}
         />
       ),
@@ -132,11 +133,15 @@ export function ConversationView({ spaceId, conversationId, stream, onBack, onRe
           ) : (
             <AssistantMessage
               content={state.text}
-              actions={state.actions}
-              spaceId={spaceId}
-              conversationId={conversationId ?? ''}
+              actions={
+                <ActionList
+                  actions={state.actions}
+                  spaceId={spaceId}
+                  conversationId={conversationId ?? ''}
+                  pending
+                />
+              }
               streaming={state.phase === 'streaming'}
-              pending
             />
           )
         ) : null}
@@ -157,5 +162,33 @@ export function ConversationView({ spaceId, conversationId, stream, onBack, onRe
         </div>
       ) : null}
     </div>
+  );
+}
+
+/** The advisor's proposals under an answer; `pending` while it isn't saved yet. */
+function ActionList({
+  actions,
+  spaceId,
+  conversationId,
+  pending = false,
+}: {
+  actions: AiAction[];
+  spaceId: string;
+  conversationId: string;
+  pending?: boolean;
+}) {
+  if (actions.length === 0) return null;
+  return (
+    <ul className="flex flex-col gap-2">
+      {actions.map((action) => (
+        <ActionCard
+          key={action.id}
+          action={action}
+          spaceId={spaceId}
+          conversationId={conversationId}
+          pending={pending}
+        />
+      ))}
+    </ul>
   );
 }
