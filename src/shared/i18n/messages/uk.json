@@ -927,6 +927,14 @@
         "setBalance": "Баланс «{wallet}»: {previous} → {amount}",
         "addIncome": "Дохід {amount} на «{wallet}»",
         "addIncomeDetails": "{category} · {date}",
+        "archiveCategory": "Категорію «{category}» перенесено в архів",
+        "unarchiveCategory": "Категорію «{category}» відновлено з архіву",
+        "deleteCategory": "Видалення категорії «{category}»",
+        "deleteCategoryLeft": "Без категорії залишаться: {transactions, plural, one {# запис} few {# записи} many {# записів} other {# запису}}{recurring, plural, =0 {} one { · # регулярний платіж} few { · # регулярні платежі} many { · # регулярних платежів} other { · # регулярного платежу}}",
+        "deleteCategoryEmpty": "Записів у категорії немає",
+        "renameSpace": "Простір перейменовано: «{previous}» → «{name}»",
+        "setSpaceCurrency": "Основна валюта простору: {previous} → {currency}",
+        "setSpaceCurrencyCount": "Перерахунок: {count, plural, one {# запис} few {# записи} many {# записів} other {# запису}}",
         "proposal": "Пропозиція — застосується після підтвердження"
       }
     }

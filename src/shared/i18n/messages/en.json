@@ -927,6 +927,14 @@
         "setBalance": "“{wallet}” balance: {previous} → {amount}",
         "addIncome": "Income {amount} to “{wallet}”",
         "addIncomeDetails": "{category} · {date}",
+        "archiveCategory": "“{category}” moved to the archive",
+        "unarchiveCategory": "“{category}” restored from the archive",
+        "deleteCategory": "Delete category “{category}”",
+        "deleteCategoryLeft": "Left without a category: {transactions, plural, one {# transaction} other {# transactions}}{recurring, plural, =0 {} one { · # recurring payment} other { · # recurring payments}}",
+        "deleteCategoryEmpty": "No transactions in this category",
+        "renameSpace": "Space renamed: “{previous}” → “{name}”",
+        "setSpaceCurrency": "Space main currency: {previous} → {currency}",
+        "setSpaceCurrencyCount": "Re-converted: {count, plural, one {# transaction} other {# transactions}}",
         "proposal": "A proposal: applied once you confirm"
       }
     }

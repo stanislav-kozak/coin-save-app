@@ -24,6 +24,9 @@ const base: AssistantAction = {
   date: null,
   dayOfMonth: null,
   transactionType: null,
+  transactionCount: null,
+  recurringCount: null,
+  previousValue: null,
   appliedAt: '2026-12-23T10:00:00Z',
 };
 const act = (id: string, extra: Partial<AssistantAction>) => ({ ...base, id, ...extra });
@@ -128,5 +131,59 @@ describe('AssistantActions', () => {
     expect(screen.getByText('Застосовано')).toBeInTheDocument();
     expect(screen.queryByText(/Пропозиція/)).toBeNull();
     expect(screen.queryByRole('button')).toBeNull();
+  });
+  it('describes the category and space actions the assistant did at once', () => {
+    render([
+      act('a1', { type: 'ARCHIVE_CATEGORY', categoryName: 'Кафе' }),
+      act('a2', { type: 'UNARCHIVE_CATEGORY', categoryName: 'Хобі' }),
+      act('a3', { type: 'RENAME_SPACE', name: 'Родина', previousValue: 'Тест UAH' }),
+    ]);
+    expect(screen.getByText('Категорію «Кафе» перенесено в архів')).toBeInTheDocument();
+    expect(screen.getByText('Категорію «Хобі» відновлено з архіву')).toBeInTheDocument();
+    expect(screen.getByText('Простір перейменовано: «Тест UAH» → «Родина»')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('asks to confirm deleting a category and changing the currency, with what they touch', () => {
+    render([
+      act('d1', {
+        type: 'DELETE_CATEGORY',
+        status: 'PENDING',
+        categoryName: 'Кафе',
+        transactionCount: 12,
+        recurringCount: 2,
+        appliedAt: null,
+      }),
+      act('d2', {
+        type: 'DELETE_CATEGORY',
+        status: 'PENDING',
+        categoryName: 'Хобі',
+        transactionCount: 0,
+        recurringCount: 0,
+        appliedAt: null,
+      }),
+      act('c1', {
+        type: 'SET_SPACE_CURRENCY',
+        status: 'PENDING',
+        currency: 'EUR',
+        previousValue: 'UAH',
+        transactionCount: 341,
+        appliedAt: null,
+      }),
+    ]);
+    expect(screen.getByText('Видалення категорії «Кафе»')).toBeInTheDocument();
+    expect(
+      screen.getByText(/^Без категорії залишаться: 12 записів · 2 регулярні платежі · Пропозиція/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/^Записів у категорії немає · Пропозиція/)).toBeInTheDocument();
+    expect(screen.getByText('Основна валюта простору: UAH → EUR')).toBeInTheDocument();
+    expect(screen.getByText(/^Перерахунок: 341 запис · Пропозиція/)).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Підтвердити' })).toHaveLength(3);
+  });
+
+  it('never shows a pending action of an unknown type as done', () => {
+    render([act('u1', { type: 'SPLIT_CATEGORY', status: 'PENDING', appliedAt: null })]);
+    expect(screen.queryByText('Зроблено:', { exact: false })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Підтвердити' })).toBeInTheDocument();
   });
 });

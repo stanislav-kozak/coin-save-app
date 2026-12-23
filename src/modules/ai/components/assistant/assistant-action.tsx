@@ -86,6 +86,36 @@ export function useAssistantActionText(action: AssistantAction): {
           [category, action.date ? dayOf(action.date, locale) : null].filter(Boolean).join(' · ') ||
           null,
       };
+    case 'ARCHIVE_CATEGORY':
+      return { label: t('archiveCategory', { category }), details: null };
+    case 'UNARCHIVE_CATEGORY':
+      return { label: t('unarchiveCategory', { category }), details: null };
+    case 'DELETE_CATEGORY': {
+      const transactions = action.transactionCount ?? 0;
+      const recurring = action.recurringCount ?? 0;
+      return {
+        label: t('deleteCategory', { category }),
+        details:
+          transactions + recurring > 0
+            ? t('deleteCategoryLeft', { transactions, recurring })
+            : t('deleteCategoryEmpty'),
+      };
+    }
+    case 'RENAME_SPACE':
+      return {
+        label: t('renameSpace', { previous: action.previousValue ?? '—', name }),
+        details: null,
+      };
+    case 'SET_SPACE_CURRENCY':
+      return {
+        label: t('setSpaceCurrency', {
+          previous: action.previousValue ?? '—',
+          currency: action.currency ?? '—',
+        }),
+        details: action.transactionCount
+          ? t('setSpaceCurrencyCount', { count: action.transactionCount })
+          : null,
+      };
     default:
       // The advisor's types never come here; an unknown new one shows its name rather than nothing.
       return { label: name || action.type, details: null };
@@ -101,8 +131,8 @@ type Props = {
 };
 
 /**
- * What the assistant did (a ✓ line) or proposes (a card the user confirms: balances and income are
- * never changed without them).
+ * What the assistant did (a ✓ line) or proposes (a card the user confirms: balances, income,
+ * deleting a category and the space's currency are never changed without them).
  */
 export function AssistantActionItem({ action, spaceId, conversationId, pending = false }: Props) {
   const t = useTranslations('ai.assistant.action');

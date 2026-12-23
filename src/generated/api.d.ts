@@ -1781,7 +1781,7 @@ export interface components {
             delta: string;
         };
         /** @enum {string} */
-        AiActionType: "SET_LIMIT" | "SPLIT_CATEGORY" | "CREATE_CATEGORY" | "CREATE_WALLET" | "CREATE_RECURRING" | "SET_BALANCE" | "ADD_INCOME";
+        AiActionType: "SET_LIMIT" | "SPLIT_CATEGORY" | "CREATE_CATEGORY" | "CREATE_WALLET" | "CREATE_RECURRING" | "SET_BALANCE" | "ADD_INCOME" | "ARCHIVE_CATEGORY" | "UNARCHIVE_CATEGORY" | "DELETE_CATEGORY" | "RENAME_SPACE" | "SET_SPACE_CURRENCY";
         /** @enum {string} */
         AiActionStatus: "PENDING" | "APPLIED";
         AiSplitPartDto: {
@@ -1912,6 +1912,12 @@ export interface components {
              * @enum {string|null}
              */
             transactionType: "EXPENSE" | "INCOME" | null;
+            /** @description DELETE_CATEGORY: transactions left without a category; SET_SPACE_CURRENCY: transactions re-converted (counted at proposal, recounted when applied) */
+            transactionCount: number | null;
+            /** @description DELETE_CATEGORY: recurring payments left without a category */
+            recurringCount: number | null;
+            /** @description RENAME_SPACE: the name before (the new one is in name); SET_SPACE_CURRENCY: the currency before (the new one is in currency) */
+            previousValue: string | null;
             /** Format: date-time */
             appliedAt: string | null;
         };
