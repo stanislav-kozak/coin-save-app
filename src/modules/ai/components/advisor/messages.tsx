@@ -2,12 +2,11 @@
 
 import { Sparkles } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { BrandMark } from '@/shared/ui/brand-mark';
-import { parseAdvisorText, type AiAction } from '../../lib/advisor';
+import { parseAdvisorText } from '../../lib/advisor';
 import { formatDuration, formatUsd } from '../../lib/format';
 import type { AiCompletion } from '../../lib/providers';
-import { ActionCard } from './action-card';
 
 /** After this long, say an answer can take a while (a slow model, a long period). */
 const SLOW_AFTER_MS = 10_000;
@@ -26,24 +25,21 @@ export function UserMessage({ content }: { content: string }) {
 
 type AssistantProps = {
   content: string;
-  actions: AiAction[];
-  spaceId: string;
-  conversationId: string;
-  /** Still arriving: a caret at the end, actions not applicable yet. */
+  /** What the answer proposes or did, under its text (each chat renders its own). */
+  actions?: ReactNode;
+  /** Still arriving: a caret at the end. */
   streaming?: boolean;
-  /** Not saved yet (streaming or being saved): actions wait. */
-  pending?: boolean;
   meta?: AiCompletion | null;
+  /** Who speaks, for screen readers (default «Порадник»). */
+  author?: string;
 };
 
 export function AssistantMessage({
   content,
   actions,
-  spaceId,
-  conversationId,
   streaming = false,
-  pending = false,
   meta,
+  author,
 }: AssistantProps) {
   const t = useTranslations('ai.advisor');
   return (
@@ -55,21 +51,9 @@ export function AssistantMessage({
         <Sparkles className="size-4" />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <span className="sr-only">{t('advisor')}:</span>
+        <span className="sr-only">{author ?? t('advisor')}:</span>
         <AdvisorText text={content} caret={streaming} />
-        {actions.length > 0 ? (
-          <ul className="flex flex-col gap-2">
-            {actions.map((action) => (
-              <ActionCard
-                key={action.id}
-                action={action}
-                spaceId={spaceId}
-                conversationId={conversationId}
-                pending={pending}
-              />
-            ))}
-          </ul>
-        ) : null}
+        {actions}
         {meta ? <AnswerMeta meta={meta} /> : null}
       </div>
     </li>
@@ -124,8 +108,8 @@ function AnswerMeta({ meta }: { meta: AiCompletion }) {
   return <span className="text-caption text-muted-foreground">{parts.join(' · ')}</span>;
 }
 
-/** Before the first words arrive. */
-export function Thinking() {
+/** Before the first words arrive. `text`: what is happening (default «Аналізуємо витрати…»). */
+export function Thinking({ text }: { text?: string } = {}) {
   const t = useTranslations('ai.advisor');
   const [slow, setSlow] = useState(false);
   useEffect(() => {
@@ -136,7 +120,7 @@ export function Thinking() {
     <li role="status" aria-busy="true" className="flex items-center gap-3">
       <BrandMark size={32} motion="loop" />
       <div className="flex flex-col">
-        <span className="text-body">{t('thinking')}</span>
+        <span className="text-body">{text ?? t('thinking')}</span>
         {slow ? <span className="text-caption text-muted-foreground">{t('slow')}</span> : null}
       </div>
     </li>

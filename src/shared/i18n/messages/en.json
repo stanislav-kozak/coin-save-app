@@ -72,7 +72,8 @@
     "AI_ACTION_NOT_FOUND": "This suggestion is gone.",
     "EXPENSE_IS_ADJUSTMENT": "A balance adjustment can’t be edited, only deleted",
     "OAUTH_REQUEST_NOT_FOUND": "The connection request has expired. Start the connection again in the app",
-    "OAUTH_GRANT_NOT_FOUND": "This app is already disconnected"
+    "OAUTH_GRANT_NOT_FOUND": "This app is already disconnected",
+    "AI_PROVIDER_TOOLS_UNSUPPORTED": "The local model can’t make changes. Add an OpenAI, Anthropic or Google key"
   },
   "auth": {
     "brand": {
@@ -883,6 +884,50 @@
         "applying": "Applying…",
         "applied": "Applied",
         "categoryDeleted": "Category deleted"
+      },
+      "toolsUnsupported": "The assistant needs an OpenAI, Anthropic or Google key: the local model can’t make changes."
+    },
+    "assistant": {
+      "open": "Assistant",
+      "title": "Assistant",
+      "author": "Assistant",
+      "newChat": "New chat",
+      "history": "History",
+      "back": "Back to chat",
+      "intro": "Just say what you need: the assistant creates categories, wallets and recurring payments and changes limits itself. Balances and income it only proposes, for you to confirm.",
+      "suggestionsLabel": "Examples",
+      "suggestions": {
+        "category": "Create a “Gifts” category with a 2000 limit",
+        "income": "Add a 40,000 salary to Mono",
+        "balance": "There’s 1500 in cash now, set that balance",
+        "recurring": "Netflix 300 monthly on the 5th from Mono"
+      },
+      "placeholder": "What should change in the budget?",
+      "thinking": "The assistant is thinking…",
+      "privacy": "The assistant sees this space’s wallets, categories and limits. Notes and single records are never sent to the model.",
+      "historyEmpty": "Your chats with the assistant will show up here.",
+      "deleteChat": "Delete chat: {preview}",
+      "deleteTitle": "Delete chat",
+      "deleteText": "The chat disappears from history. Changes the assistant already made stay.",
+      "delete": "Delete",
+      "notFound": "Chat not found — it may have been deleted.",
+      "action": {
+        "done": "Done",
+        "confirm": "Confirm",
+        "confirming": "Applying…",
+        "applied": "Applied",
+        "createCategory": "Created category “{name}”",
+        "createCategoryLimit": "Created category “{name}” · limit {amount}",
+        "setLimit": "“{category}” limit: {previous} → {amount}",
+        "setLimitNew": "“{category}” limit: {amount}",
+        "removeLimit": "“{category}” limit removed",
+        "createWallet": "Created wallet “{name}” · {amount}",
+        "createRecurring": "Recurring “{name}” · {amount} monthly on day {day}",
+        "recurringFrom": "from {date} · {wallet}",
+        "setBalance": "“{wallet}” balance: {previous} → {amount}",
+        "addIncome": "Income {amount} to “{wallet}”",
+        "addIncomeDetails": "{category} · {date}",
+        "proposal": "A proposal: applied once you confirm"
       }
     }
   },
