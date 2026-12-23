@@ -11,9 +11,20 @@ export const ASSISTANT_MESSAGE_MAX = 2000;
 /** Example requests on an empty chat (keys of `ai.assistant.suggestions`). */
 export const SUGGESTIONS = ['category', 'income', 'balance', 'recurring'] as const;
 
-/** Proposals the user confirms; everything else the assistant has already done. */
+/** Types the assistant only proposes; the user confirms them. Everything else is done at once. */
+const PROPOSAL_TYPES: ReadonlySet<AssistantAction['type']> = new Set([
+  'SET_BALANCE',
+  'ADD_INCOME',
+  'DELETE_CATEGORY',
+  'SET_SPACE_CURRENCY',
+]);
+
+/**
+ * A proposal card rather than a done line. Still pending counts too: a proposal type added on the
+ * server later must never look as if it were already done.
+ */
 export const isProposal = (action: AssistantAction) =>
-  action.type === 'SET_BALANCE' || action.type === 'ADD_INCOME';
+  PROPOSAL_TYPES.has(action.type) || action.status === 'PENDING';
 
 /**
  * The chat the panel opens with: the latest one if it was used today (the user is likely still in

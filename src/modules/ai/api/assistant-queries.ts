@@ -70,7 +70,7 @@ export function useDeleteAssistantChat(spaceId: string) {
 }
 
 /** What a confirmed proposal can change: balances, records, totals. */
-const MONEY_KEYS = ['wallets', 'expenses', 'analytics', 'categories'];
+const MONEY_KEYS = ['wallets', 'expenses', 'analytics', 'categories', 'recurring', 'spaces'];
 
 /** Confirms a proposal (SET_BALANCE / ADD_INCOME); the reply carries the real previous balance. */
 export function useConfirmAssistantAction(spaceId: string, conversationId: string) {
