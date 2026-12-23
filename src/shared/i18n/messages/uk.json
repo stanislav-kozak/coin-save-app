@@ -897,6 +897,7 @@
       "intro": "Пишіть звичайними словами — асистент сам створить категорії, гаманці й регулярні платежі та змінить ліміти. Баланс і доходи він лише запропонує, а ви підтвердите.",
       "suggestionsLabel": "Приклади",
       "suggestions": {
+        "expense": "Кава 85 з Mono",
         "category": "Створи категорію «Подарунки» з лімітом 2000",
         "income": "Додай зарплату 40 000 на Mono",
         "balance": "На готівці зараз 1500 — постав такий баланс",
@@ -926,7 +927,8 @@
         "recurringFrom": "з {date} · {wallet}",
         "setBalance": "Баланс «{wallet}»: {previous} → {amount}",
         "addIncome": "Дохід {amount} на «{wallet}»",
-        "addIncomeDetails": "{category} · {date}",
+        "addExpense": "Витрата {amount} · «{category}» · «{wallet}»",
+        "addExpenseNoCategory": "Витрата {amount} з «{wallet}» · без категорії",
         "archiveCategory": "Категорію «{category}» перенесено в архів",
         "unarchiveCategory": "Категорію «{category}» відновлено з архіву",
         "deleteCategory": "Видалення категорії «{category}»",

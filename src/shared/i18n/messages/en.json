@@ -897,6 +897,7 @@
       "intro": "Just say what you need: the assistant creates categories, wallets and recurring payments and changes limits itself. Balances and income it only proposes, for you to confirm.",
       "suggestionsLabel": "Examples",
       "suggestions": {
+        "expense": "Coffee 85 from Mono",
         "category": "Create a “Gifts” category with a 2000 limit",
         "income": "Add a 40,000 salary to Mono",
         "balance": "There’s 1500 in cash now, set that balance",
@@ -926,7 +927,8 @@
         "recurringFrom": "from {date} · {wallet}",
         "setBalance": "“{wallet}” balance: {previous} → {amount}",
         "addIncome": "Income {amount} to “{wallet}”",
-        "addIncomeDetails": "{category} · {date}",
+        "addExpense": "Expense {amount} · “{category}” · “{wallet}”",
+        "addExpenseNoCategory": "Expense {amount} from “{wallet}” · uncategorized",
         "archiveCategory": "“{category}” moved to the archive",
         "unarchiveCategory": "“{category}” restored from the archive",
         "deleteCategory": "Delete category “{category}”",
