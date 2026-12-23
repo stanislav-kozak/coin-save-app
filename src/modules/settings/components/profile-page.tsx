@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { AiSettings } from '@/modules/ai';
+import { ConnectedApps } from '@/modules/connections';
 import { AccountSection } from './account-section';
 import { PreferencesSection } from './preferences-section';
 import { SecuritySection } from './security-section';
@@ -17,6 +18,9 @@ export function ProfilePage() {
       <PreferencesSection />
       <SettingsSection id="ai" title={t('ai')}>
         <AiSettings />
+      </SettingsSection>
+      <SettingsSection id="connected-apps" title={t('connectedApps')}>
+        <ConnectedApps />
       </SettingsSection>
       <SecuritySection />
     </main>

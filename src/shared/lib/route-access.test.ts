@@ -73,4 +73,9 @@ describe('the landing', () => {
     expect(getLandingRewrite('/uk', false)).toBeNull();
     expect(getLandingRewrite('/en/login', false)).toBeNull();
   });
+
+  it('lets an app connection request through without a session, so it can keep the request', () => {
+    expect(getLoginRedirect('/en/oauth/consent', false)).toBeNull();
+    expect(getLoginRedirect('/oauth/consent', false)).toBeNull();
+  });
 });

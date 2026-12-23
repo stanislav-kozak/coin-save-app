@@ -21,6 +21,7 @@ vi.mock('@/shared/i18n/navigation', () => ({
 }));
 // The AI card's body has its own tests (modules/ai); here only that the profile shows it.
 vi.mock('@/modules/ai', () => ({ AiSettings: () => null }));
+vi.mock('@/modules/connections', () => ({ ConnectedApps: () => null }));
 const setTheme = vi.fn();
 vi.mock('next-themes', () => ({ useTheme: () => ({ resolvedTheme: 'light', setTheme }) }));
 
@@ -41,7 +42,13 @@ describe('ProfilePage', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Профіль' })).toBeInTheDocument();
     expect(await screen.findByText('me@x.y')).toBeInTheDocument();
     expect(screen.getByText('СК')).toBeInTheDocument();
-    for (const name of ['Особисті дані', 'Мова та тема', 'AI', 'Безпека']) {
+    for (const name of [
+      'Особисті дані',
+      'Мова та тема',
+      'AI',
+      'Підключені застосунки',
+      'Безпека',
+    ]) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
     }
   });

@@ -70,4 +70,13 @@ describe('SpaceRedirect', () => {
     await screen.findByRole('alert');
     expect(replace).not.toHaveBeenCalled();
   });
+
+  it('returns to an app connection request opened before signing in, before an invitation', async () => {
+    localStorage.setItem('coinsave.pendingConsent', 'req 1');
+    localStorage.setItem('coinsave.pendingInvitation', 'tok');
+    get.mockResolvedValue({ data: [{ id: 'a' }] });
+    renderWithProviders(<SpaceRedirect />);
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledWith('/oauth/consent?request=req%201'));
+    expect(replace).toHaveBeenCalledTimes(1);
+  });
 });
