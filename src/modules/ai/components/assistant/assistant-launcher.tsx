@@ -1,7 +1,7 @@
 'use client';
 
 import { useQueryClient } from '@tanstack/react-query';
-import { History, MessageSquarePlus, Sparkles } from 'lucide-react';
+import { Camera, History, MessageSquarePlus, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/shared/lib/utils';
@@ -14,13 +14,14 @@ import {
   useAssistantChat,
   useAssistantChats,
 } from '../../api/assistant-queries';
-import { useAssistantStream } from '../../api/assistant-stream';
+import { useAssistantStream, type SentImage } from '../../api/assistant-stream';
 import { ASSISTANT_MESSAGE_MAX, chatToResume, SUGGESTIONS } from '../../lib/assistant';
 import { Composer } from '../advisor/composer';
 import { AssistantMessage, Thinking, UserMessage } from '../advisor/messages';
 import { StreamProblem } from '../advisor/stream-problem';
 import { AssistantActions } from './assistant-action';
 import { AssistantHistory } from './assistant-history';
+import { AttachButton, AttachmentStrip, useAttachments } from './attachments';
 
 const HEADER_BUTTON =
   'flex size-9 items-center justify-center rounded-control text-muted-foreground outline-none hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-primary';
@@ -43,6 +44,7 @@ export function AssistantLauncher({ spaceId }: { spaceId: string }) {
   // On opening: resume today's chat once the list is in.
   const [resuming, setResuming] = useState(false);
   const [draft, setDraft] = useState('');
+  const photos = useAttachments();
   const list = useAssistantChats(spaceId, open);
   const detail = useAssistantChat(spaceId, chatId);
   const stream = useAssistantStream(spaceId);
@@ -102,20 +104,29 @@ export function AssistantLauncher({ spaceId }: { spaceId: string }) {
     setChatId(id);
     setView('chat');
     setDraft('');
+    photos.clear();
   };
 
-  const send = async (question: string) => {
+  const send = async (question: string, images: SentImage[]) => {
     setDraft('');
-    const result = chatId ? await stream.ask(chatId, question) : await stream.start(question);
-    if (result) setChatId(result.conversationId);
-    // Stopped or failed: the question goes back to be sent again.
-    else setDraft((d) => d || question);
+    const result = chatId
+      ? await stream.ask(chatId, question, images)
+      : await stream.start(question, images);
+    if (result) {
+      setChatId(result.conversationId);
+      photos.release(images);
+    } else {
+      // Stopped or failed: the question and its photos go back to be sent again.
+      setDraft((d) => d || question);
+      photos.restore(images);
+    }
   };
 
   const retry = () => {
     if (!target) return;
     setDraft('');
-    void send(target.question);
+    photos.withdraw(target.images);
+    void send(target.question, target.images);
   };
 
   let history;
@@ -129,6 +140,14 @@ export function AssistantLauncher({ spaceId }: { spaceId: string }) {
               {t('suggestionsLabel')}
             </span>
             <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={photos.pick}
+                className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-left text-caption text-foreground outline-none hover:border-primary hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                <Camera aria-hidden className="size-4 text-muted-foreground" />
+                {t('photos.chip')}
+              </button>
               {SUGGESTIONS.map((key) => (
                 <button
                   key={key}
@@ -163,7 +182,11 @@ export function AssistantLauncher({ spaceId }: { spaceId: string }) {
   } else {
     history = messages.map((m, i) =>
       m.role === 'USER' ? (
-        <UserMessage key={m.id} content={m.content} />
+        <UserMessage
+          key={m.id}
+          content={m.content}
+          note={m.imageCount > 0 ? t('photos.count', { count: m.imageCount }) : null}
+        />
       ) : (
         <AssistantMessage
           key={m.id}
@@ -182,7 +205,15 @@ export function AssistantLauncher({ spaceId }: { spaceId: string }) {
     <>
       <ul className="flex flex-col gap-6" aria-busy={live || undefined}>
         {history}
-        {live ? <UserMessage content={target!.question} /> : null}
+        {live ? (
+          <UserMessage
+            content={target!.question}
+            images={target!.images.map((image, i) => ({
+              url: image.url,
+              alt: t('photos.photo', { n: i + 1 }),
+            }))}
+          />
+        ) : null}
         {live ? (
           state.phase === 'waiting' ? (
             <Thinking text={t('thinking')} />
@@ -262,16 +293,30 @@ export function AssistantLauncher({ spaceId }: { spaceId: string }) {
         footer={
           view === 'chat' && canWrite && !resuming ? (
             <div className="flex flex-col gap-2">
+              {photos.fileInput}
               <Composer
                 value={draft}
                 onChange={setDraft}
-                onSend={(q) => void send(q)}
+                onSend={(q) => void send(q, photos.take())}
                 onStop={stream.stop}
                 busy={busy}
-                placeholder={t('placeholder')}
+                placeholder={photos.items.length ? t('photos.placeholder') : t('placeholder')}
                 max={ASSISTANT_MESSAGE_MAX}
+                leading={<AttachButton onPick={photos.pick} full={photos.full} />}
+                above={
+                  <AttachmentStrip
+                    items={photos.items}
+                    problem={photos.problem}
+                    onRemove={photos.remove}
+                  />
+                }
+                hasAttachments={photos.ready.length > 0}
+                sendBlocked={photos.processing}
+                onFiles={photos.add}
               />
-              <p className="text-caption text-muted-foreground">{t('privacy')}</p>
+              <p className="text-caption text-muted-foreground">
+                {photos.items.length ? t('photos.privacy') : t('privacy')}
+              </p>
             </div>
           ) : null
         }

@@ -17,6 +17,24 @@ vi.mock('@/shared/lib/api-client', () => ({
   },
   apiFetch: (...a: unknown[]) => apiFetch(...a),
 }));
+// jsdom's FormData can't go into a Request (undici): keep the form, send a marker instead.
+const sent = vi.hoisted(() => ({ forms: [] as FormData[] }));
+vi.mock('@/shared/lib/event-stream', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@/shared/lib/event-stream')>();
+  return {
+    ...real,
+    postEventStream: (...[f, url, body, opts]: Parameters<typeof real.postEventStream>) => {
+      if (body instanceof FormData) sent.forms.push(body);
+      return real.postEventStream(f, url, body instanceof FormData ? { form: true } : body, opts);
+    },
+  };
+});
+// No canvas in jsdom: a photo is "prepared" as it is.
+const prepare = vi.hoisted(() => vi.fn());
+vi.mock('../../lib/prepare-image', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../lib/prepare-image')>()),
+  prepareImage: (file: Blob) => prepare(file),
+}));
 vi.mock('@/shared/i18n/navigation', () => ({
   Link: ({ href, children }: { href: string; children: ReactNode }) => (
     <a href={href}>{children}</a>
@@ -74,6 +92,12 @@ let details: Record<string, object> = {};
 beforeEach(() => {
   chats = [];
   details = {};
+  sent.forms = [];
+  prepare.mockReset();
+  prepare.mockImplementation(async (file: Blob) => new Blob([file], { type: 'image/jpeg' }));
+  let n = 0;
+  URL.createObjectURL = vi.fn(() => `blob:preview-${++n}`);
+  URL.revokeObjectURL = vi.fn();
   for (const m of [get, post, del, apiFetch]) m.mockReset();
   get.mockImplementation(
     async (path: string, init?: { params: { path: Record<string, string> } }) => {
@@ -240,5 +264,125 @@ describe('AssistantLauncher', () => {
     expect(
       await within(panel).findByText(/^Створено категорію «Подарунки» · ліміт 2\s000\s₴$/),
     ).toBeInTheDocument();
+  });
+  describe('receipt photos', () => {
+    const photo = (name = 'receipt.jpg') => new File(['jpeg'], name, { type: 'image/jpeg' });
+    const fileInput = () => document.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const expense = {
+      ...created,
+      id: 'e1',
+      type: 'ADD_EXPENSE',
+      status: 'PENDING',
+      categoryName: 'Продукти',
+      walletName: 'Mono',
+      amount: '412.5',
+      date: '2026-12-21',
+      note: 'Сільпо: молоко, хліб',
+      transactionType: 'EXPENSE',
+      appliedAt: null,
+    };
+
+    it('sends a photo without text, shows it on its way, and a 📷 note once saved', async () => {
+      const { user, panel } = await openPanel();
+      await within(panel).findByText(/Пишіть звичайними словами/);
+      const send = within(panel).getByRole('button', { name: 'Надіслати' });
+      expect(send).toBeDisabled();
+
+      await user.upload(fileInput(), photo());
+      expect(await within(panel).findByRole('img', { name: 'Фото 1' })).toBeInTheDocument();
+      expect(
+        within(panel).getByRole('textbox', { name: 'Що з цим зробити? Можна й без тексту' }),
+      ).toBeInTheDocument();
+      expect(within(panel).getByText(/Геодані з фото прибираються/)).toBeInTheDocument();
+
+      const stream = openStream();
+      apiFetch.mockResolvedValue(stream.response);
+      await user.click(send);
+      await waitFor(() => expect(apiFetch).toHaveBeenCalledOnce());
+      const form = sent.forms[0]!;
+      expect(form.get('content')).toBeNull();
+      expect(form.get('tz')).toEqual(expect.any(String));
+      expect(form.getAll('images')).toHaveLength(1);
+      expect((form.get('images') as File).name).toBe('receipt-1.jpg');
+      // The composer is empty again; the photo now shows in the message on its way.
+      expect(within(panel).queryByRole('button', { name: 'Прибрати фото 1' })).toBeNull();
+      expect(within(panel).getByRole('img', { name: 'Фото 1' })).toBeInTheDocument();
+
+      stream.send('start', { conversationId: 'c7', messageId: 'm7' });
+      stream.send('action', expense);
+      details.c7 = {
+        ...chat('c7', '📷'),
+        messages: [
+          { id: 'u7', role: 'USER', content: '', imageCount: 1, actions: [], createdAt: today },
+          {
+            id: 'a7',
+            role: 'ASSISTANT',
+            content: 'Ось витрати з чека.',
+            imageCount: 0,
+            actions: [expense],
+            createdAt: today,
+          },
+        ],
+      };
+      chats = [chat('c7', '📷')];
+      stream.send('done', done);
+      stream.close();
+      expect(await within(panel).findByText('📷 1 фото')).toBeInTheDocument();
+      expect(within(panel).queryByRole('img', { name: 'Фото 1' })).toBeNull();
+      expect(within(panel).getByRole('button', { name: 'Підтвердити' })).toBeInTheDocument();
+      expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:preview-1');
+    });
+
+    it('puts the photo back when the server refuses it', async () => {
+      const { user, panel } = await openPanel();
+      await within(panel).findByText(/Пишіть звичайними словами/);
+      await user.upload(fileInput(), photo());
+      await within(panel).findByRole('img', { name: 'Фото 1' });
+      apiFetch.mockResolvedValue(
+        Response.json(
+          { statusCode: 400, code: 'AI_IMAGE_UNSUPPORTED', message: 'x' },
+          { status: 400 },
+        ),
+      );
+      await user.click(within(panel).getByRole('button', { name: 'Надіслати' }));
+      expect(
+        await within(panel).findByText('Не вдалося прочитати фото — спробуйте JPEG або PNG'),
+      ).toBeInTheDocument();
+      expect(within(panel).getByRole('button', { name: 'Прибрати фото 1' })).toBeInTheDocument();
+      expect(URL.revokeObjectURL).not.toHaveBeenCalled();
+    });
+
+    it('takes three photos at most, and says why a file was refused', async () => {
+      const { user, panel } = await openPanel();
+      await within(panel).findByText(/Пишіть звичайними словами/);
+      await user.upload(fileInput(), [
+        photo('1.jpg'),
+        photo('2.jpg'),
+        photo('3.jpg'),
+        photo('4.jpg'),
+      ]);
+      expect(
+        await within(panel).findByText('Не більше 3 фото в одному повідомленні'),
+      ).toBeInTheDocument();
+      expect(await within(panel).findAllByRole('img', { name: /^Фото \d$/ })).toHaveLength(3);
+      expect(within(panel).getByRole('button', { name: 'Не більше 3 фото' })).toBeDisabled();
+
+      await user.click(within(panel).getByRole('button', { name: 'Прибрати фото 2' }));
+      const { ImageError } = await import('../../lib/prepare-image');
+      prepare.mockRejectedValueOnce(new ImageError('heic'));
+      await user.upload(fileInput(), photo('IMG_1.heic'));
+      expect(
+        await within(panel).findByText(/Цей браузер не відкриває фото HEIC/),
+      ).toBeInTheDocument();
+      expect(within(panel).getAllByRole('img', { name: /^Фото \d$/ })).toHaveLength(2);
+    });
+
+    it('opens the file picker from the receipt chip on an empty chat', async () => {
+      const { user, panel } = await openPanel();
+      const click = vi.spyOn(HTMLInputElement.prototype, 'click');
+      await user.click(await within(panel).findByRole('button', { name: 'Сфотографуйте чек' }));
+      expect(click).toHaveBeenCalled();
+      click.mockRestore();
+    });
   });
 });

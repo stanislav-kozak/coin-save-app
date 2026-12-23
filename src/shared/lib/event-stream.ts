@@ -57,7 +57,7 @@ const httpError = (statusCode: number) => ({
 });
 
 /**
- * POSTs JSON and reads the answer as server-sent events (EventSource can't POST). Errors before the
+ * POSTs JSON (or a `FormData`, for files) and reads the answer as server-sent events (EventSource can't POST). Errors before the
  * stream starts come back as plain JSON and are thrown as that API error. Aborting `signal` cancels
  * the request (an AbortError is thrown).
  */
@@ -72,8 +72,12 @@ export async function postEventStream(
   const res = await fetchImpl(
     new Request(href, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-      body: JSON.stringify(body),
+      // FormData sets its own multipart Content-Type (with the boundary).
+      headers:
+        body instanceof FormData
+          ? { Accept: 'text/event-stream' }
+          : { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+      body: body instanceof FormData ? body : JSON.stringify(body),
       credentials: 'same-origin',
       signal,
     }),

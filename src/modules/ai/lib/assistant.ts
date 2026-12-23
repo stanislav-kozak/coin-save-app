@@ -9,7 +9,7 @@ export type AssistantAction = components['schemas']['AiAssistantActionDto'];
 export const ASSISTANT_MESSAGE_MAX = 2000;
 
 /** Example requests on an empty chat (keys of `ai.assistant.suggestions`). */
-export const SUGGESTIONS = ['expense', 'category', 'income', 'balance', 'recurring'] as const;
+export const SUGGESTIONS = ['expense', 'category', 'income', 'balance'] as const;
 
 /** Types the assistant only proposes; the user confirms them. Everything else is done at once. */
 const PROPOSAL_TYPES: ReadonlySet<AssistantAction['type']> = new Set([
