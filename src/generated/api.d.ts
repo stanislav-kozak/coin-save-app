@@ -865,6 +865,191 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/spaces/{spaceId}/ai/assistant/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AiAssistantController_list"];
+        put?: never;
+        /**
+         * Start an assistant chat with a first request
+         * @description Streams the answer as server-sent events (`text/event-stream`); read it
+         *     with fetch() and a stream reader (EventSource cannot POST). Events, each
+         *     `event: <name>` + `data: <JSON>`:
+         *     - `start` AiStreamStartEventDto, first;
+         *     - `text` AiStreamTextEventDto, the next piece of the answer;
+         *     - `action` AiAssistantActionDto: a change already made (APPLIED, the
+         *       usual realtime events are emitted too) or proposed (PENDING: enable
+         *       its confirm button after `done`);
+         *     - `done` AiCompletionResponseDto (full text, tokens, cost), last;
+         *     - `error` ErrorResponseDto, last, instead of `done`. The chat is saved
+         *       only if changes were already made (they stay made).
+         *     Errors before the stream starts (no key, local model) are plain JSON
+         *     responses with the status codes listed.
+         */
+        post: operations["AiAssistantController_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/spaces/{spaceId}/ai/assistant/conversations/{conversationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AiAssistantController_get"];
+        put?: never;
+        post?: never;
+        delete: operations["AiAssistantController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/spaces/{spaceId}/ai/assistant/conversations/{conversationId}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send the next request in the chat
+         * @description Streams the answer as server-sent events (`text/event-stream`); read it
+         *     with fetch() and a stream reader (EventSource cannot POST). Events, each
+         *     `event: <name>` + `data: <JSON>`:
+         *     - `start` AiStreamStartEventDto, first;
+         *     - `text` AiStreamTextEventDto, the next piece of the answer;
+         *     - `action` AiAssistantActionDto: a change already made (APPLIED, the
+         *       usual realtime events are emitted too) or proposed (PENDING: enable
+         *       its confirm button after `done`);
+         *     - `done` AiCompletionResponseDto (full text, tokens, cost), last;
+         *     - `error` ErrorResponseDto, last, instead of `done`. The chat is saved
+         *       only if changes were already made (they stay made).
+         *     Errors before the stream starts (no key, local model) are plain JSON
+         *     responses with the status codes listed.
+         */
+        post: operations["AiAssistantController_ask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/spaces/{spaceId}/ai/assistant/conversations/{conversationId}/actions/{actionId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm a proposed change (SET_BALANCE, ADD_INCOME) */
+        post: operations["AiAssistantController_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/oauth/requests/{requestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What an app asks for, for the consent page */
+        get: operations["OAuthConsentController_getRequest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/oauth/requests/{requestId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Let the app act as the user in one space
+         * @description Then navigate the browser to redirectUrl.
+         */
+        post: operations["OAuthConsentController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/oauth/requests/{requestId}/deny": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refuse; then navigate the browser to redirectUrl */
+        post: operations["OAuthConsentController_deny"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/oauth/grants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Connected apps */
+        get: operations["OAuthConsentController_listGrants"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/oauth/grants/{grantId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Disconnect an app: all its tokens stop working */
+        delete: operations["OAuthConsentController_deleteGrant"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -873,7 +1058,7 @@ export interface components {
          * @description Stable machine-readable code; localize on the client
          * @enum {string}
          */
-        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "EXPENSE_IS_ADJUSTMENT" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_MODEL_NOT_FOUND" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "AI_CONVERSATION_NOT_FOUND" | "AI_ACTION_NOT_FOUND" | "AI_ACTION_ALREADY_APPLIED" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
+        ErrorCode: "EMAIL_ALREADY_EXISTS" | "EMAIL_DELIVERY_FAILED" | "INVALID_CREDENTIALS" | "EMAIL_NOT_VERIFIED" | "INVALID_VERIFICATION_TOKEN" | "INVALID_REFRESH_TOKEN" | "REFRESH_TOKEN_REUSE_DETECTED" | "INVALID_RESET_TOKEN" | "FORBIDDEN_NOT_MEMBER" | "FORBIDDEN_NOT_OWNER" | "SPACE_NOT_FOUND" | "MEMBER_NOT_FOUND" | "ALREADY_MEMBER" | "INVALID_INVITATION_TOKEN" | "INVITATION_EMAIL_MISMATCH" | "INVITATION_NOT_FOUND" | "CANNOT_REMOVE_LAST_OWNER" | "WALLET_NOT_FOUND" | "CATEGORY_NOT_FOUND" | "CATEGORY_NAME_TAKEN" | "INVALID_REORDER" | "CURRENCY_API_UNAVAILABLE" | "CURRENCY_NOT_SUPPORTED" | "EXPENSE_NOT_FOUND" | "INVALID_OCCURRED_AT" | "INVALID_RECURRING_DATE_RANGE" | "WALLET_ARCHIVED" | "CATEGORY_ARCHIVED" | "INVALID_PERIOD" | "RECURRING_NOT_FOUND" | "NEXT_PAYMENT_DATE_IN_PAST" | "TRANSFER_NOT_FOUND" | "TRANSFER_SAME_WALLET" | "TRANSFER_AMOUNT_MISMATCH" | "EXPENSE_IS_TRANSFER" | "EXPENSE_IS_ADJUSTMENT" | "AI_PROVIDER_NOT_CONFIGURED" | "AI_PROVIDER_KEY_NOT_FOUND" | "AI_INVALID_API_KEY" | "AI_MODEL_NOT_FOUND" | "AI_RATE_LIMITED" | "AI_PROVIDER_ERROR" | "AI_CONVERSATION_NOT_FOUND" | "AI_ACTION_NOT_FOUND" | "AI_ACTION_ALREADY_APPLIED" | "AI_PROVIDER_TOOLS_UNSUPPORTED" | "OAUTH_REQUEST_NOT_FOUND" | "OAUTH_GRANT_NOT_FOUND" | "VALIDATION_ERROR" | "HTTP_ERROR" | "INTERNAL_ERROR";
         ErrorResponseDto: {
             /** @example 404 */
             statusCode: number;
@@ -1596,7 +1781,7 @@ export interface components {
             delta: string;
         };
         /** @enum {string} */
-        AiActionType: "SET_LIMIT" | "SPLIT_CATEGORY";
+        AiActionType: "SET_LIMIT" | "SPLIT_CATEGORY" | "CREATE_CATEGORY" | "CREATE_WALLET" | "CREATE_RECURRING" | "SET_BALANCE" | "ADD_INCOME";
         /** @enum {string} */
         AiActionStatus: "PENDING" | "APPLIED";
         AiSplitPartDto: {
@@ -1686,6 +1871,139 @@ export interface components {
             content: string;
             /** @description Omit to use the key saved last, or the free local model when there is none */
             provider?: components["schemas"]["AiProvider"];
+        };
+        AiAssistantActionDto: {
+            id: string;
+            type: components["schemas"]["AiActionType"];
+            status: components["schemas"]["AiActionStatus"];
+            /** @description The wallet acted on or created; null once deleted */
+            walletId: string | null;
+            /** @description The category acted on or created; null once deleted */
+            categoryId: string | null;
+            /** @description CREATE_RECURRING: the payment created */
+            recurringId: string | null;
+            /** @description CREATE_*: name of what was created */
+            name: string | null;
+            walletName: string | null;
+            categoryName: string | null;
+            /**
+             * Format: decimal
+             * @description SET_LIMIT/CREATE_CATEGORY: limit; CREATE_WALLET: initial balance; SET_BALANCE: target balance; ADD_INCOME/CREATE_RECURRING: amount
+             * @example 1250.5
+             */
+            amount: string | null;
+            /**
+             * Format: decimal
+             * @description SET_LIMIT: the limit before; SET_BALANCE: the balance before
+             * @example 1250.5
+             */
+            previousAmount: string | null;
+            /** @example UAH */
+            currency: string | null;
+            /**
+             * @description ADD_INCOME: day received; CREATE_RECURRING: start date
+             * @example 2026-12-22
+             */
+            date: string | null;
+            /** @description CREATE_RECURRING */
+            dayOfMonth: number | null;
+            /**
+             * @description CREATE_RECURRING: expense or income; ADD_INCOME: INCOME
+             * @enum {string|null}
+             */
+            transactionType: "EXPENSE" | "INCOME" | null;
+            /** Format: date-time */
+            appliedAt: string | null;
+        };
+        AiAssistantMessageRequestDto: {
+            content: string;
+            /**
+             * @description IANA time zone for day boundaries of from/to (the browser's zone). Defaults to Europe/Kyiv.
+             * @default Europe/Kyiv
+             * @example Europe/Kyiv
+             */
+            tz: string;
+            /** @description Omit to use the key saved last. The local model (OLLAMA) cannot use tools: AI_PROVIDER_TOOLS_UNSUPPORTED */
+            provider?: components["schemas"]["AiProvider"];
+        };
+        AiAssistantConversationDto: {
+            id: string;
+            /** @example Europe/Kyiv */
+            timeZone: string;
+            /** @description Start of the first question, for the list */
+            preview: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AiAssistantMessageDto: {
+            id: string;
+            role: components["schemas"]["AiMessageRole"];
+            /** @description Plain text */
+            content: string;
+            actions: components["schemas"]["AiAssistantActionDto"][];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AiAssistantConversationDetailDto: {
+            id: string;
+            /** @example Europe/Kyiv */
+            timeZone: string;
+            /** @description Start of the first question, for the list */
+            preview: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            messages: components["schemas"]["AiAssistantMessageDto"][];
+        };
+        OAuthSpaceChoiceDto: {
+            id: string;
+            name: string;
+            role: components["schemas"]["Role"];
+        };
+        OAuthAuthorizationRequestDto: {
+            id: string;
+            /** @description Self-declared by the app when it registered: show it together with redirectHost */
+            clientName: string;
+            clientUri: string | null;
+            /** @description Where the user is sent back after answering */
+            redirectUri: string;
+            /**
+             * @description Host of redirectUri: show it prominently
+             * @example claude.ai
+             */
+            redirectHost: string;
+            /** @description The app runs on this computer (localhost redirect): any local program could claim this name, warn the user */
+            isLocalhost: boolean;
+            /** @example coinsave */
+            scope: string;
+            /** Format: date-time */
+            expiresAt: string;
+            /** @description The spaces the user can give access to (one per approval) */
+            spaces: components["schemas"]["OAuthSpaceChoiceDto"][];
+        };
+        OAuthApproveRequestDto: {
+            /** @description The one space the app may act in */
+            spaceId: string;
+        };
+        OAuthRedirectDto: {
+            /** @description Navigate the browser here (window.location) to finish */
+            redirectUrl: string;
+        };
+        OAuthGrantDto: {
+            id: string;
+            clientName: string;
+            clientUri: string | null;
+            spaceId: string;
+            spaceName: string;
+            /** @example coinsave */
+            scope: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            lastUsedAt: string | null;
         };
     };
     responses: never;
@@ -5268,6 +5586,538 @@ export interface operations {
             };
             /** @description Codes: AI_ACTION_ALREADY_APPLIED, CATEGORY_NAME_TAKEN */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAssistantController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiAssistantConversationDto"][];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAssistantController_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiAssistantMessageRequestDto"];
+            };
+        };
+        responses: {
+            /** @description Server-sent events, see the description */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description Codes: VALIDATION_ERROR, AI_PROVIDER_NOT_CONFIGURED, AI_PROVIDER_KEY_NOT_FOUND, AI_PROVIDER_TOOLS_UNSUPPORTED */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAssistantController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiAssistantConversationDetailDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAssistantController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAssistantController_ask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiAssistantMessageRequestDto"];
+            };
+        };
+        responses: {
+            /** @description Server-sent events, see the description */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description Codes: VALIDATION_ERROR, AI_PROVIDER_NOT_CONFIGURED, AI_PROVIDER_KEY_NOT_FOUND, AI_PROVIDER_TOOLS_UNSUPPORTED */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_CONVERSATION_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AiAssistantController_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                conversationId: string;
+                actionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiAssistantActionDto"];
+                };
+            };
+            /** @description Codes: VALIDATION_ERROR */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_CONVERSATION_NOT_FOUND, AI_ACTION_NOT_FOUND, WALLET_NOT_FOUND, CATEGORY_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: AI_ACTION_ALREADY_APPLIED, WALLET_ARCHIVED, CATEGORY_ARCHIVED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: CURRENCY_API_UNAVAILABLE */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    OAuthConsentController_getRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthAuthorizationRequestDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: OAUTH_REQUEST_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    OAuthConsentController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OAuthApproveRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthRedirectDto"];
+                };
+            };
+            /** @description Codes: VALIDATION_ERROR */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: FORBIDDEN_NOT_MEMBER */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: OAUTH_REQUEST_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    OAuthConsentController_deny: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthRedirectDto"];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: OAUTH_REQUEST_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    OAuthConsentController_listGrants: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OAuthGrantDto"][];
+                };
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    OAuthConsentController_deleteGrant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Codes: HTTP_ERROR */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Codes: OAUTH_GRANT_NOT_FOUND */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
